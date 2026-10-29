@@ -1,7 +1,9 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/splash/splash_screen.dart';
+import '../theme/theme_gallery_screen.dart';
 import '../widgets/placeholder_screen.dart';
 import 'app_routes.dart';
 import 'app_shell.dart';
@@ -15,6 +17,12 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
   return GoRouter(
     initialLocation: initialLocation,
     routes: <RouteBase>[
+      if (kDebugMode)
+        GoRoute(
+          path: AppRoutes.themeGallery,
+          builder: (BuildContext context, GoRouterState state) =>
+              const ThemeGalleryScreen(),
+        ),
       GoRoute(
         path: AppRoutes.splash,
         builder: (BuildContext context, GoRouterState state) =>

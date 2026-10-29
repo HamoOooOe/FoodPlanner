@@ -13,4 +13,7 @@ abstract final class AppRoutes {
   static const String profile = '/profile';
   static const String options = '/options';
   static const String sync = '/sync';
+
+  /// Debug-only (registered only when `kDebugMode`).
+  static const String themeGallery = '/dev/theme-gallery';
 }
