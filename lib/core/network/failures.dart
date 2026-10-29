@@ -9,7 +9,8 @@ sealed class Failure {
   final Object? cause;
 
   @override
-  String toString() => '$runtimeType: $message${cause != null ? ' (Cause: $cause)' : ''}';
+  String toString() =>
+      '$runtimeType: $message${cause != null ? ' (Cause: $cause)' : ''}';
 }
 
 /// Failure thrown when remote API / HTTP call returns an error.

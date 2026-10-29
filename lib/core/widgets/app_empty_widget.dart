@@ -27,11 +27,7 @@ class AppEmptyWidget extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            Icon(
-              icon,
-              size: 56,
-              color: theme.colorScheme.outline,
-            ),
+            Icon(icon, size: 56, color: theme.colorScheme.outline),
             const SizedBox(height: 16),
             Text(
               title,
@@ -50,10 +46,7 @@ class AppEmptyWidget extends StatelessWidget {
             ),
             if (actionLabel != null && onAction != null) ...<Widget>[
               const SizedBox(height: 20),
-              OutlinedButton(
-                onPressed: onAction,
-                child: Text(actionLabel!),
-              ),
+              OutlinedButton(onPressed: onAction, child: Text(actionLabel!)),
             ],
           ],
         ),

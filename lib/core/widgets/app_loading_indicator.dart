@@ -2,10 +2,7 @@ import 'package:flutter/material.dart';
 
 /// Reusable full-screen or boxed loading indicator widget.
 class AppLoadingIndicator extends StatelessWidget {
-  const AppLoadingIndicator({
-    super.key,
-    this.message,
-  });
+  const AppLoadingIndicator({super.key, this.message});
 
   final String? message;
 

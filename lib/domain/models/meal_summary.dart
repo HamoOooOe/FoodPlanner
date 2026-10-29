@@ -10,11 +10,7 @@ class MealSummary {
   final String name;
   final String thumbnail;
 
-  MealSummary copyWith({
-    String? id,
-    String? name,
-    String? thumbnail,
-  }) {
+  MealSummary copyWith({String? id, String? name, String? thumbnail}) {
     return MealSummary(
       id: id ?? this.id,
       name: name ?? this.name,

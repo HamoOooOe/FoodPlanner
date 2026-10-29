@@ -42,7 +42,8 @@ class UserEntity {
           isAnonymous == other.isAnonymous;
 
   @override
-  int get hashCode => Object.hash(id, email, displayName, photoUrl, isAnonymous);
+  int get hashCode =>
+      Object.hash(id, email, displayName, photoUrl, isAnonymous);
 
   @override
   String toString() =>

@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 /// App color definitions adhering to Material 3 styling.
 abstract final class AppColors {
   // Brand Colors (Warm Culinary / Amber & Terracotta Accent)
-  static const Color primary = Color(0xFFE65100); // Deep Orange / Culinary Amber
+  static const Color primary = Color(
+    0xFFE65100,
+  ); // Deep Orange / Culinary Amber
   static const Color onPrimary = Colors.white;
   static const Color primaryContainer = Color(0xFFFFDBCF);
   static const Color onPrimaryContainer = Color(0xFF380D00);

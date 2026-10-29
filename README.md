@@ -1,18 +1,22 @@
-# foodplanner
+# Food Planner
 
-DEPI Graduation Project
+Android app (Flutter / Dart) to discover recipes from [TheMealDB](https://www.themealdb.com/api.php), save favorites that work offline, back them up to Firebase, and plan the week in an in-app calendar with reminders. DEPI graduation project.
 
-## Getting Started
+## Stack
+Flutter (Material 3), Riverpod (Notifier/AsyncNotifier + DI), go_router, Dio + Retrofit, Drift, Firebase Auth + Firestore.
 
-This project is a starting point for a Flutter application.
+## Run
+```
+flutter pub get
+flutter run
+```
+Checks before every PR: `dart format .` , `flutter analyze` , `flutter test`.
 
-A few resources to get you started if this is your first Flutter project:
+## Team
+Mohamed (tech lead), Abd Alrahman, Mina, Youssef, Amr.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Docs
+- [CONTRIBUTING.md](CONTRIBUTING.md): branches, PRs, shared-file rules
+- [AGENTS.md](AGENTS.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): architecture and coding rules
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
-"# FoodPlanner" 
+> TheMealDB test key `1` is for development and education only; a public release needs a supporter key.

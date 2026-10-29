@@ -63,14 +63,14 @@ class Meal {
 
   @override
   int get hashCode => Object.hash(
-        id,
-        name,
-        category,
-        area,
-        instructions,
-        thumbnail,
-        youtubeUrl,
-      );
+    id,
+    name,
+    category,
+    area,
+    instructions,
+    thumbnail,
+    youtubeUrl,
+  );
 
   @override
   String toString() =>

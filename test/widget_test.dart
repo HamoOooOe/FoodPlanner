@@ -1,30 +1,35 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:foodplanner/main.dart';
+import 'package:foodplanner/app.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('splash goes to the 5-tab shell', (WidgetTester tester) async {
+    await tester.pumpWidget(const ProviderScope(child: FoodPlannerApp()));
+    expect(find.text('Food Planner'), findsOneWidget);
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pumpAndSettle();
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    expect(find.byType(NavigationBar), findsOneWidget);
+    for (final label in <String>[
+      'Home',
+      'Search',
+      'Favorites',
+      'Planner',
+      'Profile',
+    ]) {
+      expect(find.text(label), findsWidgets);
+    }
+  });
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  testWidgets('tapping a tab switches the screen', (WidgetTester tester) async {
+    await tester.pumpWidget(const ProviderScope(child: FoodPlannerApp()));
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Favorites'));
+    await tester.pumpAndSettle();
+    expect(find.byIcon(Icons.construction_outlined), findsOneWidget);
   });
 }

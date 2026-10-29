@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "286197138485",
+    "project_id": "food-planner36",
+    "storage_bucket": "food-planner36.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:286197138485:android:7c0f7d073fc402b3819d7c",
+        "android_client_info": {
+          "package_name": "com.example.foodplanner"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "286197138485-ph7nien30nln11vcfsbfl002a8ipvv8l.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.foodplanner",
+            "certificate_hash": "ec8f9941ce28907e77f4632fbff87c03a0db8b12"
+          }
+        },
+        {
+          "client_id": "286197138485-7hbvg71of2qnk6vhvrgj5fu6f5ltejd5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBCPHMoNarFJZSkbx-got9tfzcmXzQdzqE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "286197138485-7hbvg71of2qnk6vhvrgj5fu6f5ltejd5.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

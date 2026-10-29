@@ -50,15 +50,15 @@ class PlannedMeal {
 
   @override
   int get hashCode => Object.hash(
-        id,
-        mealId,
-        mealName,
-        mealThumbnail,
-        date.year,
-        date.month,
-        date.day,
-        mealType,
-      );
+    id,
+    mealId,
+    mealName,
+    mealThumbnail,
+    date.year,
+    date.month,
+    date.day,
+    mealType,
+  );
 
   @override
   String toString() =>
