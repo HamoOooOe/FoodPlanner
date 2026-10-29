@@ -22,6 +22,14 @@
           }
         },
         {
+          "client_id": "286197138485-kiapd9ag0h7064gc2kl2i0eot5g2s9t9.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.foodplanner",
+            "certificate_hash": "36b18c95b8cb187f14c8cef62d5b149081b5b3a1"
+          }
+        },
+        {
           "client_id": "286197138485-ph7nien30nln11vcfsbfl002a8ipvv8l.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
