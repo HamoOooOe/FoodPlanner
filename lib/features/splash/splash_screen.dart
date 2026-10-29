@@ -2,17 +2,23 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lottie/lottie.dart';
 
 import '../../core/router/app_routes.dart';
+import '../../core/theme/app_spacing.dart';
 
-/// Splash screen (MOCK): a short animated logo, then goes to Home.
+/// Splash screen: plays the Lottie animation for at least [duration]
+/// (2-3 s), then goes to Home.
 ///
-/// TODO(MO): replace the animated icon with the Lottie asset from the design
-/// system, and route by auth state once Abd Alrahman's AuthRepository lands
-/// (logged in -> Home, guest/first run -> Login).
+/// TODO(MO): route by auth state once Abd Alrahman's AuthRepository lands
+/// (logged in -> Home, guest/first run -> Login) - Sprint 2.
 class SplashScreen extends StatefulWidget {
-  const SplashScreen({super.key, this.duration = const Duration(seconds: 2)});
+  const SplashScreen({
+    super.key,
+    this.duration = const Duration(milliseconds: 2500),
+  });
 
+  /// Minimum time the splash stays on screen before navigating.
   final Duration duration;
 
   @override
@@ -21,10 +27,9 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _controller = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 900),
-  )..forward();
+  static const String _asset = 'assets/lottie/splash.json';
+
+  late final AnimationController _controller = AnimationController(vsync: this);
   Timer? _timer;
 
   @override
@@ -48,30 +53,37 @@ class _SplashScreenState extends State<SplashScreen>
     return Scaffold(
       backgroundColor: theme.colorScheme.primary,
       body: Center(
-        child: FadeTransition(
-          opacity: _controller,
-          child: ScaleTransition(
-            scale: Tween<double>(begin: 0.8, end: 1).animate(
-              CurvedAnimation(parent: _controller, curve: Curves.easeOutBack),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            SizedBox(
+              width: 220,
+              height: 220,
+              child: Lottie.asset(
+                _asset,
+                controller: _controller,
+                onLoaded: (LottieComposition composition) {
+                  _controller
+                    ..duration = composition.duration
+                    ..forward();
+                },
+                errorBuilder:
+                    (BuildContext context, Object error, StackTrace? stack) =>
+                        Icon(
+                          Icons.restaurant_menu,
+                          size: 88,
+                          color: theme.colorScheme.onPrimary,
+                        ),
+              ),
             ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                Icon(
-                  Icons.restaurant_menu,
-                  size: 88,
-                  color: theme.colorScheme.onPrimary,
-                ),
-                const SizedBox(height: 16),
-                Text(
-                  'Food Planner',
-                  style: theme.textTheme.headlineMedium?.copyWith(
-                    color: theme.colorScheme.onPrimary,
-                  ),
-                ),
-              ],
+            const SizedBox(height: AppSpacing.md),
+            Text(
+              'Food Planner',
+              style: theme.textTheme.headlineMedium?.copyWith(
+                color: theme.colorScheme.onPrimary,
+              ),
             ),
-          ),
+          ],
         ),
       ),
     );
