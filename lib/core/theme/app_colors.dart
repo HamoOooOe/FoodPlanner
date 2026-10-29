@@ -1,38 +1,50 @@
 import 'package:flutter/material.dart';
 
-/// App color definitions adhering to Material 3 styling.
+/// Design-system color tokens (source: DEPI design canvas, tokens.css).
+/// Warm editorial food-magazine palette: paprika accent, sage support,
+/// saffron highlight, cream canvas.
 abstract final class AppColors {
-  // Brand Colors (Warm Culinary / Amber & Terracotta Accent)
-  static const Color primary = Color(
-    0xFFE65100,
-  ); // Deep Orange / Culinary Amber
-  static const Color onPrimary = Colors.white;
-  static const Color primaryContainer = Color(0xFFFFDBCF);
-  static const Color onPrimaryContainer = Color(0xFF380D00);
+  // ---- Light ----
+  static const Color canvas = Color(0xFFFAF6F0);
+  static const Color surface = Color(0xFFFFFFFF);
+  static const Color surfaceSunk = Color(0xFFF1EBE1);
+  static const Color hairline = Color.fromRGBO(36, 28, 22, 0.13);
+  static const Color hairlineStrong = Color.fromRGBO(36, 28, 22, 0.22);
+  static const Color ink = Color(0xFF241C16);
+  static const Color inkSecondary = Color(0xFF6B6057);
+  static const Color inkTertiary = Color(0xFF94897C);
+  static const Color onAccent = Color(0xFFFFF8F1);
+  static const Color accent = Color(0xFFC4552F); // paprika
+  static const Color accentPress = Color(0xFFA8451F);
+  static const Color accentWash = Color(0xFFF4DFD2);
+  static const Color support = Color(0xFF6B7A5A); // sage
+  static const Color supportWash = Color(0xFFE4E8DA);
+  static const Color highlight = Color(0xFFD9A441); // saffron
+  static const Color highlightWash = Color(0xFFF5E6C3);
+  static const Color error = Color(0xFFA63A2A);
+  static const Color errorWash = Color(0xFFF1DAD3);
 
-  static const Color secondary = Color(0xFF2E7D32); // Fresh Herb Green
-  static const Color onSecondary = Colors.white;
-  static const Color secondaryContainer = Color(0xFFA5D6A7);
-  static const Color onSecondaryContainer = Color(0xFF00390E);
+  // ---- Dark ----
+  static const Color canvasDark = Color(0xFF14100D);
+  static const Color surfaceDark = Color(0xFF1E1813);
+  static const Color surfaceSunkDark = Color(0xFF100D0A);
+  static const Color hairlineDark = Color.fromRGBO(242, 235, 226, 0.12);
+  static const Color hairlineStrongDark = Color.fromRGBO(242, 235, 226, 0.22);
+  static const Color inkDark = Color(0xFFF2EBE2);
+  static const Color inkSecondaryDark = Color(0xFFB3A89A);
+  static const Color inkTertiaryDark = Color(0xFF7D7264);
+  static const Color onAccentDark = Color(0xFF1B0F09);
+  static const Color accentDark = Color(0xFFE07A50);
+  static const Color accentPressDark = Color(0xFFEC9068);
+  static const Color accentWashDark = Color.fromRGBO(224, 122, 80, 0.16);
+  static const Color supportDark = Color(0xFF93A480);
+  static const Color supportWashDark = Color.fromRGBO(147, 164, 128, 0.16);
+  static const Color highlightDark = Color(0xFFE6B65C);
+  static const Color highlightWashDark = Color.fromRGBO(230, 182, 92, 0.16);
+  static const Color errorDark = Color(0xFFE0715C);
+  static const Color errorWashDark = Color.fromRGBO(224, 113, 92, 0.16);
 
-  static const Color tertiary = Color(0xFFF57C00);
-  static const Color onTertiary = Colors.white;
-
-  // Neutral Colors (Light)
-  static const Color backgroundLight = Color(0xFFFBFBFB);
-  static const Color surfaceLight = Colors.white;
-  static const Color onSurfaceLight = Color(0xFF1C1B1F);
-  static const Color outlineLight = Color(0xFF79747E);
-
-  // Neutral Colors (Dark)
-  static const Color backgroundDark = Color(0xFF121212);
-  static const Color surfaceDark = Color(0xFF1E1E1E);
-  static const Color onSurfaceDark = Color(0xFFE6E1E5);
-  static const Color outlineDark = Color(0xFF938F99);
-
-  // Status Colors
-  static const Color error = Color(0xFFBA1A1A);
-  static const Color onError = Colors.white;
-  static const Color success = Color(0xFF2E7D32);
-  static const Color warning = Color(0xFFF9A825);
+  // ---- Status (shared) ----
+  static const Color success = support;
+  static const Color warning = highlight;
 }

@@ -48,6 +48,7 @@ dependencies:
   # UI
   lottie: ^3.2.0
   cached_network_image: ^3.4.1
+  google_fonts: ^6.2.1
 
   # NOTE: drift, retrofit, firebase_*, google_sign_in, workmanager, etc. are
   # added by their owners in their own tiny PRs (see CONTRIBUTING.md).
