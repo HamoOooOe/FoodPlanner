@@ -2,7 +2,7 @@
 
 ## Tech Stack & Architecture Pattern
 - **Framework:** Flutter & Dart (Material 3)
-- **State Management:** Riverpod (`Notifier` / `AsyncNotifier` as ViewModels)
+- **State Management:** flutter_bloc (`Cubit` as ViewModel, `RepositoryProvider` for DI)
 - **Architecture:** Feature-First Layered Architecture (MVVM + Repository Pattern)
 - **Networking:** Dio + Retrofit
 - **Local Database:** Drift
@@ -15,8 +15,8 @@
 - `lib/features/`: Screen-first modules (`splash`, `auth`, `home`, `search`, `meal_list`, `meal_details`, `favorites`, `planner`, `profile`, `options`, `sync`).
 
 ## Strict Coding Laws
-1. **Screens must never call Dio, Drift, or Firebase directly.** They talk exclusively to Notifiers/ViewModels.
+1. **Screens must never call Dio, Drift, or Firebase directly.** They talk exclusively to Cubits/ViewModels.
 2. **Feature state representation:** Every feature state must explicitly expose: `Loading`, `Data`, `Empty`, or `Error` (with a typed failure).
-3. **Dependency Injection:** Use Riverpod providers and constructor injection—strictly **no static singletons**.
+3. **Dependency Injection:** Use `RepositoryProvider` (composition root in `lib/main.dart`) and constructor injection—strictly **no static singletons**.
 4. **Domain Purity:** `lib/domain/` contains pure Dart code. No data source imports, no flutter/UI dependencies.
 5. **Strict Analysis:** Strict casts, strict inference, and strict raw types are strictly enforced.

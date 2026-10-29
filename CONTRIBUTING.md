@@ -18,14 +18,14 @@ Reviewer buddies: Abd Alrahman <-> Mina, Youssef <-> Amr. Mohamed reviews everyt
 Conventional Commits: `feat(auth): ...`, `fix(favorites): ...`, `test:`, `docs:`, `chore:`, `refactor:`.
 
 ## Architecture rules
-See [AGENTS.md](AGENTS.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). In short: screens talk only to Notifiers; repositories are injected via Riverpod providers in `lib/core/di/providers.dart`; `lib/domain/` is pure Dart.
+See [AGENTS.md](AGENTS.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). In short: screens talk only to Cubits; repositories are injected with `RepositoryProvider` in `lib/main.dart`; `lib/domain/` is pure Dart.
 
 ## Shared files
 | File | Rule |
 |---|---|
 | `pubspec.yaml` | Add a package in a tiny PR of its own and merge the same day; everyone then pulls `develop`. |
 | `lib/core/router/` | Mohamed owns it. Swap only the placeholder of your own route. |
-| `lib/core/di/providers.dart` | Replace only the provider of the repository you own, when the real one is ready. |
+| `lib/main.dart` | Replace only the `RepositoryProvider` line(s) of the repository you own, when the real one is ready. |
 | `lib/domain/**` | Change only through a `contract-change` issue; Mohamed edits. |
 | `lib/data/local/**` | Mina only. Ask her for a column or table. |
 | `lib/core/theme/**` | Mohamed. Tokens only. |

@@ -3,7 +3,7 @@
 Android app (Flutter / Dart) to discover recipes from [TheMealDB](https://www.themealdb.com/api.php), save favorites that work offline, back them up to Firebase, and plan the week in an in-app calendar with reminders. DEPI graduation project.
 
 ## Stack
-Flutter (Material 3), Riverpod (Notifier/AsyncNotifier + DI), go_router, Dio + Retrofit, Drift, Firebase Auth + Firestore.
+Flutter (Material 3), flutter_bloc (Cubit as ViewModel + RepositoryProvider DI), go_router, Dio + Retrofit, Drift, Firebase Auth + Firestore.
 
 ## Run
 ```
