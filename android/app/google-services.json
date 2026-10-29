@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "286197138485-jl7r816lvlv0oe8go3ebbfc7tle1olbj.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.foodplanner",
+            "certificate_hash": "a1765d9463835a1f8f8d296e384a2c5302c7665a"
+          }
+        },
+        {
           "client_id": "286197138485-ph7nien30nln11vcfsbfl002a8ipvv8l.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
