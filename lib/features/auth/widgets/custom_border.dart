@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:foodplanner/utils/app_sizes.dart';
 
 class CustomBorder extends StatelessWidget {
-  String text;
-   CustomBorder({super.key,required this.text});
+  final String text;
+   const CustomBorder({super.key,required this.text});
   @override
   Widget build(BuildContext context) {
     return Row(
