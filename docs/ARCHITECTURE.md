@@ -1,30 +1,33 @@
 # Architecture
 
-Feature-first layered architecture: **UI -> Notifier (ViewModel) -> Repository -> data source**.
+Feature-first layered architecture: **UI -> Cubit (ViewModel) -> Repository -> data source**.
 
 ```
 lib/
-  core/      theme, router, di (providers), connectivity, network (failures, endpoints), shared widgets
+  core/      theme, router, state (shared `ViewState`), connectivity, network (failures, endpoints), shared widgets
   domain/    pure Dart models + abstract repository contracts (no Flutter, no data sources)
   data/      implementations: fakes (now), remote (Retrofit/Dio), local (Drift), repositories
   features/  splash, auth, home, search, meal_list, meal_details, favorites, planner, profile, options, sync
 ```
 
 ## Rules
-- Screens never call Dio, Drift or Firebase directly; they watch Notifiers.
+- Screens never call Dio, Drift or Firebase directly; they read Cubits with `BlocBuilder`.
 - Every feature state exposes Loading, Data, Empty or Error (typed `Failure`).
-- Dependency injection with Riverpod providers only (`lib/core/di/providers.dart`); no static singletons.
+- Dependency injection with `RepositoryProvider` only (composition root in `lib/main.dart`) and constructor injection; no static singletons.
 - `lib/domain/` is pure Dart.
 - Strict analysis: strict-casts, strict-inference, strict-raw-types.
 
 ## Fakes first
-All repository providers return in-memory fakes from `lib/data/fakes/` until the real implementation is merged. The owner of a repository swaps only its provider.
+All repositories are in-memory fakes from `lib/data/fakes/`, registered in `lib/main.dart`, until the real implementation is merged. The owner of a repository swaps only its `RepositoryProvider` line.
 
-| Provider | Owner |
+| Dependency | Owner |
 |---|---|
-| `mealRepositoryProvider`, `favoritesRepositoryProvider`, `syncRepositoryProvider` | Mina |
-| `authRepositoryProvider` | Abd Alrahman |
-| `plannerRepositoryProvider`, `connectivityServiceProvider` | Youssef |
+| `MealRepository`, `FavoritesRepository`, `SyncRepository` | Mina |
+| `AuthRepository` | Abd Alrahman |
+| `PlannerRepository`, `ConnectivityService` | Youssef |
 
 ## Navigation
 `go_router` with a `StatefulShellRoute` for the 5 tabs (Home, Search, Favorites, Planner, Profile). Route names live in `lib/core/router/app_routes.dart`.
+
+## State pattern
+Every Cubit extends `Cubit<ViewState<T>>` (`lib/core/state/view_state.dart`): `ViewLoading`, `ViewData`, `ViewEmpty` or `ViewError` (typed `Failure`). The template is `lib/features/home/cubit/meal_of_the_day_cubit.dart` with its `bloc_test` test in `test/features/home/`. Cubits receive repositories through the constructor.

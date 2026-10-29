@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
+import 'app_radius.dart';
+import 'app_spacing.dart';
 import 'app_typography.dart';
 
 /// Material 3 themes built from the design-system tokens.
@@ -157,7 +159,9 @@ abstract final class AppTheme {
           backgroundColor: accent,
           foregroundColor: onAccent,
           minimumSize: const Size(64, 52),
-          padding: const EdgeInsets.symmetric(horizontal: 28),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.lg + AppSpacing.xxs,
+          ),
           shape: pill,
           textStyle: textTheme.titleSmall,
         ),
@@ -166,7 +170,9 @@ abstract final class AppTheme {
         style: OutlinedButton.styleFrom(
           foregroundColor: accent,
           minimumSize: const Size(64, 52),
-          padding: const EdgeInsets.symmetric(horizontal: 28),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.lg + AppSpacing.xxs,
+          ),
           side: BorderSide(color: accent, width: 1.5),
           shape: pill,
           textStyle: textTheme.titleSmall,
@@ -184,21 +190,19 @@ abstract final class AppTheme {
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: AppRadius.mdAll,
           side: BorderSide(color: hairline),
         ),
       ),
       dialogTheme: DialogThemeData(
         backgroundColor: surface,
         surfaceTintColor: Colors.transparent,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        shape: const RoundedRectangleBorder(borderRadius: AppRadius.lgAll),
       ),
       bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: surface,
         surfaceTintColor: Colors.transparent,
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-        ),
+        shape: const RoundedRectangleBorder(borderRadius: AppRadius.lgTop),
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
@@ -206,7 +210,7 @@ abstract final class AppTheme {
         contentTextStyle: textTheme.bodyMedium?.copyWith(
           color: colorScheme.onInverseSurface,
         ),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        shape: const RoundedRectangleBorder(borderRadius: AppRadius.smAll),
       ),
     );
   }

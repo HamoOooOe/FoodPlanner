@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foodplanner/app.dart';
+import 'package:foodplanner/core/router/app_router.dart';
 
 void main() {
   testWidgets('splash goes to the 5-tab shell', (WidgetTester tester) async {
     await tester.pumpWidget(
-      const ProviderScope(child: FoodPlannerApp(googleFonts: false)),
+      FoodPlannerApp(router: buildRouter(), googleFonts: false),
     );
     expect(find.text('Food Planner'), findsOneWidget);
 
@@ -27,7 +27,7 @@ void main() {
 
   testWidgets('tapping a tab switches the screen', (WidgetTester tester) async {
     await tester.pumpWidget(
-      const ProviderScope(child: FoodPlannerApp(googleFonts: false)),
+      FoodPlannerApp(router: buildRouter(), googleFonts: false),
     );
     await tester.pump(const Duration(seconds: 3));
     await tester.pumpAndSettle();

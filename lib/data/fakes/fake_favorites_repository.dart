@@ -51,6 +51,6 @@ class FakeFavoritesRepository implements FavoritesRepository {
     }
   }
 
-  /// Releases the stream controller (call from tests / provider disposal).
+  /// Releases the stream controller (call from tests / on RepositoryProvider disposal).
   Future<void> dispose() => _controller.close();
 }
