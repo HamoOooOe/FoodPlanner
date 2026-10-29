@@ -37,7 +37,7 @@ dependencies:
 
   # State management (Cubit as ViewModel) + DI (RepositoryProvider)
   flutter_bloc: ^9.1.1
-  equatable: ^2.0.7
+  equatable: ^3.0.0
 
   # Navigation (StatefulShellRoute for the 5-tab shell)
   go_router: ^14.8.1
