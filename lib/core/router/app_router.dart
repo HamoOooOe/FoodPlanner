@@ -1,5 +1,4 @@
 import 'package:flutter/widgets.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/splash/splash_screen.dart';
@@ -7,7 +6,7 @@ import '../widgets/placeholder_screen.dart';
 import 'app_routes.dart';
 import 'app_shell.dart';
 
-/// Builds the app router.
+/// Builds the app router: a plain [GoRouter], created once in `main.dart`.
 ///
 /// Ownership: Mohamed owns this file. Feature owners only swap the
 /// `PlaceholderScreen` of THEIR route for their own screen (tiny PR, merged
@@ -111,8 +110,3 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
     ],
   );
 }
-
-/// The router as a provider so tests can override the start location.
-final Provider<GoRouter> routerProvider = Provider<GoRouter>(
-  (Ref ref) => buildRouter(),
-);
