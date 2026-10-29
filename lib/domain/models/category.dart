@@ -40,6 +40,5 @@ class Category {
   int get hashCode => Object.hash(id, name, thumbnail, description);
 
   @override
-  String toString() =>
-      'Category(id: $id, name: $name, thumbnail: $thumbnail)';
+  String toString() => 'Category(id: $id, name: $name, thumbnail: $thumbnail)';
 }

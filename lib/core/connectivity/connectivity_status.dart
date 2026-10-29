@@ -1,9 +1,5 @@
 /// Represents network connectivity state across the application.
-enum ConnectivityStatus {
-  connected,
-  disconnected,
-  unknown,
-}
+enum ConnectivityStatus { connected, disconnected, unknown }
 
 /// Abstract contract for checking and monitoring network connectivity.
 abstract interface class ConnectivityService {

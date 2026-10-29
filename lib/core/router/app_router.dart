@@ -1,0 +1,118 @@
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../features/splash/splash_screen.dart';
+import '../widgets/placeholder_screen.dart';
+import 'app_routes.dart';
+import 'app_shell.dart';
+
+/// Builds the app router.
+///
+/// Ownership: Mohamed owns this file. Feature owners only swap the
+/// `PlaceholderScreen` of THEIR route for their own screen (tiny PR, merged
+/// the same day) - see "Shared files" in the Team Workflow guide.
+GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
+  return GoRouter(
+    initialLocation: initialLocation,
+    routes: <RouteBase>[
+      GoRoute(
+        path: AppRoutes.splash,
+        builder: (BuildContext context, GoRouterState state) =>
+            const SplashScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.login,
+        builder: (BuildContext context, GoRouterState state) =>
+            const PlaceholderScreen(title: 'Login'), // Abd Alrahman
+      ),
+      GoRoute(
+        path: AppRoutes.register,
+        builder: (BuildContext context, GoRouterState state) =>
+            const PlaceholderScreen(title: 'Sign up'), // Abd Alrahman
+      ),
+      StatefulShellRoute.indexedStack(
+        builder: (
+          BuildContext context,
+          GoRouterState state,
+          StatefulNavigationShell shell,
+        ) => AppShell(navigationShell: shell),
+        branches: <StatefulShellBranch>[
+          StatefulShellBranch(
+            routes: <RouteBase>[
+              GoRoute(
+                path: AppRoutes.home,
+                builder: (BuildContext context, GoRouterState state) =>
+                    const PlaceholderScreen(title: 'Home'), // Youssef
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: <RouteBase>[
+              GoRoute(
+                path: AppRoutes.search,
+                builder: (BuildContext context, GoRouterState state) =>
+                    const PlaceholderScreen(title: 'Search'), // Amr
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: <RouteBase>[
+              GoRoute(
+                path: AppRoutes.favorites,
+                builder: (BuildContext context, GoRouterState state) =>
+                    const PlaceholderScreen(title: 'Favorites'), // Mina
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: <RouteBase>[
+              GoRoute(
+                path: AppRoutes.planner,
+                builder: (BuildContext context, GoRouterState state) =>
+                    const PlaceholderScreen(title: 'Planner'), // Youssef
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: <RouteBase>[
+              GoRoute(
+                path: AppRoutes.profile,
+                builder: (BuildContext context, GoRouterState state) =>
+                    const PlaceholderScreen(title: 'Profile'), // Mohamed
+              ),
+            ],
+          ),
+        ],
+      ),
+      GoRoute(
+        // /meal-list?type=category&value=Beef
+        path: AppRoutes.mealList,
+        builder: (BuildContext context, GoRouterState state) => PlaceholderScreen(
+          title: 'Meals',
+          subtitle:
+              '${state.uri.queryParameters['type'] ?? ''} ${state.uri.queryParameters['value'] ?? ''}'
+                  .trim(), // Amr
+        ),
+      ),
+      GoRoute(
+        path: '${AppRoutes.mealDetails}/:id',
+        builder: (BuildContext context, GoRouterState state) =>
+            PlaceholderScreen(
+              title: 'Meal details',
+              subtitle: 'id: ${state.pathParameters['id']}', // Abd Alrahman
+            ),
+      ),
+      GoRoute(
+        path: AppRoutes.options,
+        builder: (BuildContext context, GoRouterState state) =>
+            const PlaceholderScreen(title: 'Options'), // Mohamed
+      ),
+    ],
+  );
+}
+
+/// The router as a provider so tests can override the start location.
+final Provider<GoRouter> routerProvider = Provider<GoRouter>(
+  (Ref ref) => buildRouter(),
+);

@@ -1,17 +1,11 @@
 /// Pure Dart domain model representing a culinary area/cuisine origin.
 class Area {
-  const Area({
-    required this.name,
-  });
+  const Area({required this.name});
 
   final String name;
 
-  Area copyWith({
-    String? name,
-  }) {
-    return Area(
-      name: name ?? this.name,
-    );
+  Area copyWith({String? name}) {
+    return Area(name: name ?? this.name);
   }
 
   @override

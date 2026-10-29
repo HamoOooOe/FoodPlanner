@@ -1,13 +1,10 @@
 import 'package:flutter/material.dart';
+
 import '../network/failures.dart';
 
 /// Reusable typed error presentation widget with retry action.
 class AppErrorWidget extends StatelessWidget {
-  const AppErrorWidget({
-    super.key,
-    required this.failure,
-    this.onRetry,
-  });
+  const AppErrorWidget({super.key, required this.failure, this.onRetry});
 
   final Failure failure;
   final VoidCallback? onRetry;
