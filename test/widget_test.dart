@@ -5,7 +5,9 @@ import 'package:foodplanner/app.dart';
 
 void main() {
   testWidgets('splash goes to the 5-tab shell', (WidgetTester tester) async {
-    await tester.pumpWidget(const ProviderScope(child: FoodPlannerApp()));
+    await tester.pumpWidget(
+      const ProviderScope(child: FoodPlannerApp(googleFonts: false)),
+    );
     expect(find.text('Food Planner'), findsOneWidget);
 
     await tester.pump(const Duration(seconds: 3));
@@ -24,7 +26,9 @@ void main() {
   });
 
   testWidgets('tapping a tab switches the screen', (WidgetTester tester) async {
-    await tester.pumpWidget(const ProviderScope(child: FoodPlannerApp()));
+    await tester.pumpWidget(
+      const ProviderScope(child: FoodPlannerApp(googleFonts: false)),
+    );
     await tester.pump(const Duration(seconds: 3));
     await tester.pumpAndSettle();
 

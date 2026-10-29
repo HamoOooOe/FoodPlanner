@@ -6,15 +6,18 @@ import 'core/theme/app_theme.dart';
 
 /// Root widget: theme + router. Dependencies come from Riverpod providers.
 class FoodPlannerApp extends ConsumerWidget {
-  const FoodPlannerApp({super.key});
+  const FoodPlannerApp({super.key, this.googleFonts = true});
+
+  /// Set to false in tests so the theme never tries to download fonts.
+  final bool googleFonts;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp.router(
       title: 'Food Planner',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.lightTheme,
-      darkTheme: AppTheme.darkTheme,
+      theme: AppTheme.light(googleFonts: googleFonts),
+      darkTheme: AppTheme.dark(googleFonts: googleFonts),
       themeMode: ThemeMode.system,
       routerConfig: ref.watch(routerProvider),
     );
