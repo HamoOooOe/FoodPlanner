@@ -30,8 +30,7 @@ class CustomTextFormField extends StatefulWidget {
     this.onFieldSubmitted,
     this.enabled = true,
     this.autovalidateMode = AutovalidateMode.onUserInteraction,
-  }) :
-       keyboardType = TextInputType.emailAddress,
+  }) : keyboardType = TextInputType.emailAddress,
        textInputAction = TextInputAction.next,
        autofillHints = const [AutofillHints.email],
        prefixIcon = const Icon(Icons.email_outlined),
@@ -49,8 +48,7 @@ class CustomTextFormField extends StatefulWidget {
     this.enabled = true,
     this.autovalidateMode = AutovalidateMode.onUserInteraction,
     this.autofillHints = const [AutofillHints.password],
-  }) :
-       keyboardType = TextInputType.visiblePassword,
+  }) : keyboardType = TextInputType.visiblePassword,
        textInputAction = TextInputAction.done,
        prefixIcon = const Icon(Icons.lock_outline),
        suffixIcon = null,
