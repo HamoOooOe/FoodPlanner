@@ -27,6 +27,8 @@ All repositories are in-memory fakes from `lib/data/fakes/`, registered in `lib/
 | `PlannerRepository`, `ConnectivityService` | Youssef |
 
 ## Navigation
+The shell (`lib/core/router/app_shell.dart`) owns the main app bar: the tab title and the Options menu (About, Logout). Tab screens must NOT add their own AppBar. Screens pushed outside the shell (About, meal details) have their own.
+
 `go_router` with a `StatefulShellRoute` for the 5 tabs (Home, Search, Favorites, Planner, Profile). Route names live in `lib/core/router/app_routes.dart`.
 
 ## State pattern
