@@ -5,6 +5,13 @@ import '../../domain/models/models.dart';
 /// Keep this file small and realistic: it mirrors TheMealDB shapes so screens
 /// built against the fakes behave the same once the real repository is wired.
 abstract final class FakeData {
+  /// Signed-in user shown by the Profile tab until real auth lands.
+  static const UserEntity mockUser = UserEntity(
+    id: 'mock-uid',
+    email: 'mohamed@example.com',
+    displayName: 'Mohamed',
+  );
+
   static const List<Category> categories = <Category>[
     Category(
       id: '1',

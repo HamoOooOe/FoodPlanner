@@ -39,7 +39,8 @@ void main() {
         ),
         // Abd Alrahman: Firebase Auth
         RepositoryProvider<AuthRepository>(
-          create: (BuildContext context) => FakeAuthRepository(),
+          create: (BuildContext context) =>
+              FakeAuthRepository(initialUser: FakeData.mockUser),
           dispose: (AuthRepository repo) =>
               (repo as FakeAuthRepository).dispose(),
         ),

@@ -1,7 +1,11 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../domain/repositories/repositories.dart';
+import '../../features/profile/cubit/profile_cubit.dart';
+import '../../features/profile/profile_screen.dart';
 import '../../features/splash/splash_screen.dart';
 import '../theme/theme_gallery_screen.dart';
 import '../widgets/placeholder_screen.dart';
@@ -86,7 +90,11 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
               GoRoute(
                 path: AppRoutes.profile,
                 builder: (BuildContext context, GoRouterState state) =>
-                    const PlaceholderScreen(title: 'Profile'), // Mohamed
+                    BlocProvider<ProfileCubit>(
+                      create: (BuildContext context) =>
+                          ProfileCubit(context.read<AuthRepository>())..load(),
+                      child: const ProfileScreen(),
+                    ), // Mohamed
               ),
             ],
           ),
