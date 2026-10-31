@@ -4,6 +4,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../domain/repositories/repositories.dart';
+import '../../features/options/about_screen.dart';
+import '../../features/options/cubit/about_cubit.dart';
 import '../../features/profile/cubit/profile_cubit.dart';
 import '../../features/profile/profile_screen.dart';
 import '../../features/splash/splash_screen.dart';
@@ -54,7 +56,10 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
               GoRoute(
                 path: AppRoutes.home,
                 builder: (BuildContext context, GoRouterState state) =>
-                    const PlaceholderScreen(title: 'Home'), // Youssef
+                    const PlaceholderScreen(
+                      title: 'Home',
+                      showAppBar: false,
+                    ), // Youssef
               ),
             ],
           ),
@@ -63,7 +68,10 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
               GoRoute(
                 path: AppRoutes.search,
                 builder: (BuildContext context, GoRouterState state) =>
-                    const PlaceholderScreen(title: 'Search'), // Amr
+                    const PlaceholderScreen(
+                      title: 'Search',
+                      showAppBar: false,
+                    ), // Amr
               ),
             ],
           ),
@@ -72,7 +80,10 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
               GoRoute(
                 path: AppRoutes.favorites,
                 builder: (BuildContext context, GoRouterState state) =>
-                    const PlaceholderScreen(title: 'Favorites'), // Mina
+                    const PlaceholderScreen(
+                      title: 'Favorites',
+                      showAppBar: false,
+                    ), // Mina
               ),
             ],
           ),
@@ -81,7 +92,10 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
               GoRoute(
                 path: AppRoutes.planner,
                 builder: (BuildContext context, GoRouterState state) =>
-                    const PlaceholderScreen(title: 'Planner'), // Youssef
+                    const PlaceholderScreen(
+                      title: 'Planner',
+                      showAppBar: false,
+                    ), // Youssef
               ),
             ],
           ),
@@ -119,9 +133,12 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
             ),
       ),
       GoRoute(
-        path: AppRoutes.options,
+        path: AppRoutes.about,
         builder: (BuildContext context, GoRouterState state) =>
-            const PlaceholderScreen(title: 'Options'), // Mohamed
+            BlocProvider<AboutCubit>(
+              create: (BuildContext context) => AboutCubit()..load(),
+              child: const AboutScreen(),
+            ), // Mohamed
       ),
     ],
   );

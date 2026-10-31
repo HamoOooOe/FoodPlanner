@@ -3,16 +3,24 @@ import 'package:flutter/material.dart';
 /// Temporary screen body used by routes whose real feature is not built yet.
 /// Each owner replaces it with their own screen in their feature folder.
 class PlaceholderScreen extends StatelessWidget {
-  const PlaceholderScreen({super.key, required this.title, this.subtitle});
+  const PlaceholderScreen({
+    super.key,
+    required this.title,
+    this.subtitle,
+    this.showAppBar = true,
+  });
 
   final String title;
   final String? subtitle;
+
+  /// False for the 5 tab screens: the shell owns their app bar.
+  final bool showAppBar;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(title)),
+      appBar: showAppBar ? AppBar(title: Text(title)) : null,
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(24),

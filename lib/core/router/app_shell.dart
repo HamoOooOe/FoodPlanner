@@ -1,16 +1,33 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/options/options_menu.dart';
+
 /// Bottom-navigation shell for the 5 main tabs
 /// (Home, Search, Favorites, Planner, Profile).
+///
+/// The shell owns the app bar (tab title + Options menu), so tab screens
+/// must NOT add their own AppBar.
 class AppShell extends StatelessWidget {
   const AppShell({super.key, required this.navigationShell});
 
   final StatefulNavigationShell navigationShell;
 
+  static const List<String> _titles = <String>[
+    'Home',
+    'Search',
+    'Favorites',
+    'Planner',
+    'Profile',
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        title: Text(_titles[navigationShell.currentIndex]),
+        actions: const <Widget>[OptionsMenu()],
+      ),
       body: navigationShell,
       bottomNavigationBar: NavigationBar(
         selectedIndex: navigationShell.currentIndex,

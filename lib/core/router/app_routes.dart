@@ -11,7 +11,7 @@ abstract final class AppRoutes {
   static const String favorites = '/favorites';
   static const String planner = '/planner';
   static const String profile = '/profile';
-  static const String options = '/options';
+  static const String about = '/about';
   static const String sync = '/sync';
 
   /// Debug-only (registered only when `kDebugMode`).
