@@ -4,6 +4,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../domain/repositories/repositories.dart';
+import '../../features/auth/cubit/auth_cubit.dart';
+import '../../features/auth/login_screen.dart';
+import '../../features/auth/register_screen.dart';
+import '../../features/meal_details/cubit/meal_details_cubit.dart';
+import '../../features/meal_details/meal_details_screen.dart';
 import '../../features/options/about_screen.dart';
 import '../../features/options/cubit/about_cubit.dart';
 import '../../features/profile/cubit/profile_cubit.dart';
@@ -37,12 +42,20 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
       GoRoute(
         path: AppRoutes.login,
         builder: (BuildContext context, GoRouterState state) =>
-            const PlaceholderScreen(title: 'Login'), // Abd Alrahman
+            BlocProvider<AuthCubit>(
+              create: (BuildContext context) =>
+                  AuthCubit(context.read<AuthRepository>()),
+              child: const LoginScreen(),
+            ),
       ),
       GoRoute(
         path: AppRoutes.register,
         builder: (BuildContext context, GoRouterState state) =>
-            const PlaceholderScreen(title: 'Sign up'), // Abd Alrahman
+            BlocProvider<AuthCubit>(
+              create: (BuildContext context) =>
+                  AuthCubit(context.read<AuthRepository>()),
+              child: const RegisterScreen(),
+            ),
       ),
       StatefulShellRoute.indexedStack(
         builder: (
@@ -126,11 +139,15 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
       ),
       GoRoute(
         path: '${AppRoutes.mealDetails}/:id',
-        builder: (BuildContext context, GoRouterState state) =>
-            PlaceholderScreen(
-              title: 'Meal details',
-              subtitle: 'id: ${state.pathParameters['id']}', // Abd Alrahman
-            ),
+        builder: (BuildContext context, GoRouterState state) {
+          final String mealId = state.pathParameters['id'] ?? '';
+          return BlocProvider<MealDetailsCubit>(
+            create: (BuildContext context) =>
+                MealDetailsCubit(context.read<MealRepository>())
+                  ..loadMeal(mealId),
+            child: MealDetailsScreen(mealId: mealId),
+          );
+        },
       ),
       GoRoute(
         path: AppRoutes.about,
