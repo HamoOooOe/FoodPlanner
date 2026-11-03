@@ -46,8 +46,9 @@ class _ProfileBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
-    final String name = user?.displayName ?? 'Guest';
-    final String? email = user?.email;
+    final bool isGuest = user == null || user!.isAnonymous;
+    final String name = isGuest ? 'Guest' : (user?.displayName ?? 'User');
+    final String? email = isGuest ? null : user?.email;
 
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.lg),
@@ -88,9 +89,9 @@ class _ProfileBody extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.sm),
         _ProfileButton(
-          icon: Icons.logout,
-          label: 'Logout',
-          color: theme.colorScheme.error,
+          icon: isGuest ? Icons.login : Icons.logout,
+          label: isGuest ? 'Sign In' : 'Logout',
+          color: isGuest ? theme.colorScheme.primary : theme.colorScheme.error,
           onTap: () => requestLogout(context),
         ),
       ],
