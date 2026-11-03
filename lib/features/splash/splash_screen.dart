@@ -1,17 +1,19 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lottie/lottie.dart';
 
 import '../../core/router/app_routes.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../domain/models/models.dart';
+import '../../domain/repositories/repositories.dart';
 
 /// Splash screen: plays the Lottie animation for at least [duration]
-/// (2-3 s), then goes to Home.
-///
-/// TODO(MO): route by auth state once Abd Alrahman's AuthRepository lands
-/// (logged in -> Home, guest/first run -> Login) - Sprint 2.
+/// (2-3 s), then routes dynamically based on session (Task AB-11):
+/// - User logged in (or guest) -> Home
+/// - No user -> Login
 class SplashScreen extends StatefulWidget {
   const SplashScreen({
     super.key,
@@ -36,7 +38,19 @@ class _SplashScreenState extends State<SplashScreen>
   void initState() {
     super.initState();
     _timer = Timer(widget.duration, () {
-      if (mounted) context.go(AppRoutes.home);
+      if (!mounted) return;
+      AuthRepository? authRepo;
+      try {
+        authRepo = context.read<AuthRepository>();
+      } catch (_) {
+        authRepo = null;
+      }
+      final UserEntity? user = authRepo?.currentUser;
+      if (user != null || authRepo == null) {
+        context.go(AppRoutes.home);
+      } else {
+        context.go(AppRoutes.login);
+      }
     });
   }
 
