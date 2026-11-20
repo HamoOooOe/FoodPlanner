@@ -1,6 +1,6 @@
 /// TheMealDB API endpoints and URL configuration constants.
-abstract final class ApiEndpoints {
-  static const String baseUrl = 'https://www.themealdb.com/api/json/v1/1/';
+  class ApiEndpoints {
+    String baseUrl = 'https://www.themealdb.com/api/json/v1/1/';
 
   // Endpoints
   static const String search = 'search.php';
