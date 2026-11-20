@@ -12,11 +12,10 @@ abstract class LocalDataSourceService {
   Future<int> delete({required String sqlDeleteDb});
 }
 
-
 class LocalDataSourceServiceImpl implements LocalDataSourceService {
   Future<Database>? _db;
 
- Future<Database> get _database => _db ??= intialDb();
+  Future<Database> get _database => _db ??= intialDb();
 
   Future<Database> intialDb() async {
     final dbPath = await getDatabasesPath();
