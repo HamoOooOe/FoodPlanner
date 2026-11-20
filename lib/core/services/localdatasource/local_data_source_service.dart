@@ -12,6 +12,7 @@ abstract class LocalDataSourceService {
   Future<int> delete({required String sqlDeleteDb});
 }
 
+
 class LocalDataSourceServiceImpl implements LocalDataSourceService {
   Future<Database>? _db;
 
