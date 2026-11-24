@@ -34,10 +34,6 @@ class PreferenceManager {
     return manager;
   }
 
-  /// Resets the singleton so the next [init] creates a fresh instance.
-  ///
-  /// **Only for tests** – call this in `setUp` before
-  /// `SharedPreferences.setMockInitialValues`.
   @visibleForTesting
   static void resetForTesting() {
     _instance = null;
