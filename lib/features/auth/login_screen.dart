@@ -13,7 +13,6 @@ import 'widgets/auth_header.dart';
 import 'widgets/auth_submit_button.dart';
 import 'widgets/login_social_and_guest_actions.dart';
 
-/// Pops back to the previous screen (guest upgrade) or goes Home.
 void _leaveAuth(BuildContext context) {
   if (context.canPop()) {
     context.pop();
@@ -22,24 +21,14 @@ void _leaveAuth(BuildContext context) {
   }
 }
 
-class LoginScreen extends StatelessWidget {
+class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
   @override
-  Widget build(BuildContext context) => BlocProvider(
-    create: (ctx) => AuthFormCubit(ctx.read<AuthRepository>()),
-    child: const _LoginView(),
-  );
+  State<LoginScreen> createState() => _LoginScreenState();
 }
 
-class _LoginView extends StatefulWidget {
-  const _LoginView();
-
-  @override
-  State<_LoginView> createState() => _LoginViewState();
-}
-
-class _LoginViewState extends State<_LoginView> {
+class _LoginScreenState extends State<LoginScreen> {
   final _form = GlobalKey<FormState>();
   final _email = TextEditingController();
   final _password = TextEditingController();
@@ -51,72 +40,76 @@ class _LoginViewState extends State<_LoginView> {
     super.dispose();
   }
 
-  void _submit() {
+  void _submit(BuildContext ctx) {
     if (_form.currentState?.validate() ?? false) {
-      context.read<AuthFormCubit>().signIn(_email.text, _password.text);
+      ctx.read<AuthFormCubit>().signIn(_email.text, _password.text);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<AuthFormCubit, AuthFormState>(
-      listener: (context, state) {
-        if (state.success) _leaveAuth(context);
-      },
-      builder: (context, state) => Scaffold(
-        appBar: context.canPop() ? AppBar() : null,
-        body: SafeArea(
-          child: Center(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(AppSpacing.xl),
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 420),
-                child: Form(
-                  key: _form,
-                  child: AutofillGroup(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        const AuthHeader(
-                          title: 'Welcome back',
-                          subtitle: 'Sign in to save favorites and plan your week.',
-                        ),
-                        const SizedBox(height: AppSpacing.xl),
-                        CustomTextFormField(
-                          controller: _email,
-                          enabled: !state.loading,
-                          labelText: 'Email',
-                          prefixIcon: Icons.email_outlined,
-                          keyboardType: TextInputType.emailAddress,
-                          autofillHints: const [AutofillHints.email],
-                          textInputAction: TextInputAction.next,
-                          validator: Validators.email,
-                        ),
-                        const SizedBox(height: AppSpacing.md),
-                        CustomTextFormField(
-                          controller: _password,
-                          enabled: !state.loading,
-                          labelText: 'Password',
-                          prefixIcon: Icons.lock_outline,
-                          isPassword: true,
-                          autofillHints: const [AutofillHints.password],
-                          textInputAction: TextInputAction.done,
-                          onFieldSubmitted: (_) => _submit(),
-                          validator: Validators.password,
-                        ),
-                        AuthErrorBox(error: state.error),
-                        const SizedBox(height: AppSpacing.lg),
-                        AuthSubmitButton(
-                          label: 'Log in',
-                          isLoading: state.loading,
-                          onPressed: _submit,
-                        ),
-                        const SizedBox(height: AppSpacing.md),
-                        LoginSocialAndGuestActions(
-                          isLoading: state.loading,
-                          onLeaveAuth: () => _leaveAuth(context),
-                        ),
-                      ],
+    return BlocProvider(
+      create: (ctx) => AuthFormCubit(ctx.read<AuthRepository>()),
+      child: BlocConsumer<AuthFormCubit, AuthFormState>(
+        listener: (context, state) {
+          if (state.success) _leaveAuth(context);
+        },
+        builder: (context, state) => Scaffold(
+          appBar: context.canPop() ? AppBar() : null,
+          body: SafeArea(
+            child: Center(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(AppSpacing.xl),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 420),
+                  child: Form(
+                    key: _form,
+                    child: AutofillGroup(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          const AuthHeader(
+                            title: 'Welcome back',
+                            subtitle:
+                                'Sign in to save favorites and plan your week.',
+                          ),
+                          const SizedBox(height: AppSpacing.xl),
+                          CustomTextFormField(
+                            controller: _email,
+                            enabled: !state.loading,
+                            labelText: 'Email',
+                            prefixIcon: Icons.email_outlined,
+                            keyboardType: TextInputType.emailAddress,
+                            autofillHints: const [AutofillHints.email],
+                            textInputAction: TextInputAction.next,
+                            validator: Validators.email,
+                          ),
+                          const SizedBox(height: AppSpacing.md),
+                          CustomTextFormField(
+                            controller: _password,
+                            enabled: !state.loading,
+                            labelText: 'Password',
+                            prefixIcon: Icons.lock_outline,
+                            isPassword: true,
+                            autofillHints: const [AutofillHints.password],
+                            textInputAction: TextInputAction.done,
+                            onFieldSubmitted: (_) => _submit(context),
+                            validator: Validators.password,
+                          ),
+                          AuthErrorBox(error: state.error),
+                          const SizedBox(height: AppSpacing.lg),
+                          AuthSubmitButton(
+                            label: 'Log in',
+                            isLoading: state.loading,
+                            onPressed: () => _submit(context),
+                          ),
+                          const SizedBox(height: AppSpacing.md),
+                          LoginSocialAndGuestActions(
+                            isLoading: state.loading,
+                            onLeaveAuth: () => _leaveAuth(context),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
