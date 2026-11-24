@@ -18,13 +18,16 @@ Future<void> main() async {
       options: DefaultFirebaseOptions.currentPlatform,
     );
     firebaseReady = true;
-  } catch (_) {
+  } catch (e) {
+    debugPrint('Firebase initialization skipped or failed: $e');
     firebaseReady = false;
   }
 
   try {
     await Workmanager().initialize(reminderCallbackDispatcher);
-  } catch (_) {}
+  } catch (e) {
+    debugPrint('Workmanager initialization skipped: $e');
+  }
 
   // Initialise the SharedPreferences singleton once — every later access
   // goes through PreferenceManager.instance (no await needed).
