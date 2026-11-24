@@ -33,3 +33,6 @@ flutter test integration_test   # on an emulator
 
 ## Notes
 TheMealDB key `1` is for development and education; a public store release needs a supporter key.
+
+## Contributors
+- **Mina Emad** — Mobile App Developer (Flutter)
