@@ -4,7 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../domain/models/user_and_plan.dart';
-import '../../features/auth/auth_screens.dart';
+import '../../features/auth/login_screen.dart';
+import '../../features/auth/signup_screen.dart';
 import '../../features/favorites/favorites_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/meal_details/meal_details_screen.dart';
