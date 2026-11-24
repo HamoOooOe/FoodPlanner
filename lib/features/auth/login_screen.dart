@@ -5,13 +5,13 @@ import 'package:go_router/go_router.dart';
 import '../../core/router/routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/validators.dart';
+import '../../core/widgets/custom_text_form_field.dart';
 import '../../domain/repositories/repositories.dart';
 import 'auth_form_cubit.dart';
 import 'widgets/auth_error_box.dart';
 import 'widgets/auth_header.dart';
 import 'widgets/auth_submit_button.dart';
 import 'widgets/login_social_and_guest_actions.dart';
-import 'widgets/password_form_field.dart';
 
 /// Pops back to the previous screen (guest upgrade) or goes Home.
 void _leaveAuth(BuildContext context) {
@@ -82,23 +82,27 @@ class _LoginViewState extends State<_LoginView> {
                           subtitle: 'Sign in to save favorites and plan your week.',
                         ),
                         const SizedBox(height: AppSpacing.xl),
-                        TextFormField(
+                        CustomTextFormField(
                           controller: _email,
                           enabled: !state.loading,
+                          labelText: 'Email',
+                          prefixIcon: Icons.email_outlined,
                           keyboardType: TextInputType.emailAddress,
                           autofillHints: const [AutofillHints.email],
                           textInputAction: TextInputAction.next,
-                          decoration: const InputDecoration(
-                            labelText: 'Email',
-                            prefixIcon: Icon(Icons.email_outlined),
-                          ),
                           validator: Validators.email,
                         ),
                         const SizedBox(height: AppSpacing.md),
-                        PasswordFormField(
+                        CustomTextFormField(
                           controller: _password,
                           enabled: !state.loading,
+                          labelText: 'Password',
+                          prefixIcon: Icons.lock_outline,
+                          isPassword: true,
+                          autofillHints: const [AutofillHints.password],
+                          textInputAction: TextInputAction.done,
                           onFieldSubmitted: (_) => _submit(),
+                          validator: Validators.password,
                         ),
                         AuthErrorBox(error: state.error),
                         const SizedBox(height: AppSpacing.lg),

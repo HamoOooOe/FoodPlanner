@@ -6,11 +6,11 @@ import 'package:go_router/go_router.dart';
 import '../../core/router/routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/validators.dart';
+import '../../core/widgets/custom_text_form_field.dart';
 import '../../domain/repositories/repositories.dart';
 import 'auth_form_cubit.dart';
 import 'widgets/auth_error_box.dart';
 import 'widgets/auth_submit_button.dart';
-import 'widgets/password_form_field.dart';
 
 class SignUpScreen extends StatelessWidget {
   const SignUpScreen({super.key});
@@ -83,43 +83,45 @@ class _SignUpViewState extends State<_SignUpView> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        TextFormField(
+                        CustomTextFormField(
                           controller: _name,
                           enabled: !state.loading,
+                          labelText: 'Name',
+                          prefixIcon: Icons.person_outline,
                           textCapitalization: TextCapitalization.words,
                           autofillHints: const [AutofillHints.name],
                           textInputAction: TextInputAction.next,
-                          decoration: const InputDecoration(
-                            labelText: 'Name',
-                            prefixIcon: Icon(Icons.person_outline),
-                          ),
                           validator: Validators.name,
                         ),
                         const SizedBox(height: AppSpacing.md),
-                        TextFormField(
+                        CustomTextFormField(
                           controller: _email,
                           enabled: !state.loading,
+                          labelText: 'Email',
+                          prefixIcon: Icons.email_outlined,
                           keyboardType: TextInputType.emailAddress,
                           autofillHints: const [AutofillHints.email],
                           textInputAction: TextInputAction.next,
-                          decoration: const InputDecoration(
-                            labelText: 'Email',
-                            prefixIcon: Icon(Icons.email_outlined),
-                          ),
                           validator: Validators.email,
                         ),
                         const SizedBox(height: AppSpacing.md),
-                        PasswordFormField(
+                        CustomTextFormField(
                           controller: _password,
                           enabled: !state.loading,
+                          labelText: 'Password',
+                          prefixIcon: Icons.lock_outline,
+                          isPassword: true,
                           autofillHints: const [AutofillHints.newPassword],
                           textInputAction: TextInputAction.next,
+                          validator: Validators.password,
                         ),
                         const SizedBox(height: AppSpacing.md),
-                        PasswordFormField(
+                        CustomTextFormField(
                           controller: _confirm,
                           enabled: !state.loading,
                           labelText: 'Confirm password',
+                          prefixIcon: Icons.lock_outline,
+                          isPassword: true,
                           autofillHints: const [AutofillHints.newPassword],
                           textInputAction: TextInputAction.done,
                           onFieldSubmitted: (_) {
