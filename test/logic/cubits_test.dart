@@ -16,7 +16,7 @@ import 'package:food_planner/features/meal_details/meal_details_cubit.dart';
 import 'package:food_planner/features/meal_list/meal_list_cubit.dart';
 import 'package:food_planner/features/planner/planner_cubit.dart';
 import 'package:food_planner/features/search/search_cubit.dart';
-import 'package:food_planner/features/splash/splash_screen.dart';
+import 'package:food_planner/features/splash/bloc/bloc/splash_cubit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _Areas implements AreaCatalog {
