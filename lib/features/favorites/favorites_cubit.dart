@@ -6,7 +6,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../core/view_state.dart';
 import '../../domain/models/meal.dart';
 import '../../domain/models/auth_state.dart';
-import '../../domain/repositories/repositories.dart';
+import '../../domain/repositories/auth_repository.dart';
+import '../../domain/repositories/favorites_repository.dart';
 import '../../domain/result.dart';
 
 class FavoritesState extends Equatable {

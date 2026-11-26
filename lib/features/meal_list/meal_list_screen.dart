@@ -9,7 +9,7 @@ import '../../core/view_state.dart';
 import '../../core/widgets/fade_up.dart';
 import '../../core/widgets/meal_card.dart';
 import '../../core/widgets/states.dart';
-import '../../domain/repositories/repositories.dart';
+import '../../domain/repositories/meal_repository.dart';
 import 'meal_list_cubit.dart';
 
 /// Route `/meals?type=category|area|ingredient&value=...`

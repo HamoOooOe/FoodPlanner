@@ -13,7 +13,7 @@ import 'package:food_planner/data/sync/in_memory_favorites_store.dart';
 import 'package:food_planner/domain/fakes/fakes.dart';
 import 'package:food_planner/domain/models/meal.dart';
 import 'package:food_planner/domain/models/auth_status.dart';
-import 'package:food_planner/domain/repositories/repositories.dart';
+import 'package:food_planner/domain/models/sync_phase.dart';
 import 'package:food_planner/domain/result.dart';
 
 void main() {

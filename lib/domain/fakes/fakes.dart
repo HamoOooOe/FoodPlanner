@@ -9,7 +9,13 @@ import '../models/meal_summary.dart';
 import '../models/app_user.dart';
 import '../models/auth_state.dart';
 import '../models/planned_meal.dart';
-import '../repositories/repositories.dart';
+import '../models/sync_status.dart';
+import '../repositories/auth_repository.dart';
+import '../repositories/favorites_repository.dart';
+import '../repositories/meal_repository.dart';
+import '../repositories/planner_repository.dart';
+import '../repositories/sync_repository.dart';
+import '../services/reminder_service.dart';
 import '../result.dart';
 
 const fakeMeals = <Meal>[

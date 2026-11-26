@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../domain/repositories/repositories.dart';
+import '../../domain/repositories/auth_repository.dart';
 import '../../domain/result.dart';
 
 class AuthFormState extends Equatable {

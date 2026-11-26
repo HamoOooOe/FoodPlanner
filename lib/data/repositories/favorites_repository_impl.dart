@@ -4,7 +4,7 @@ import 'package:drift/drift.dart';
 
 import '../../domain/models/ingredient.dart';
 import '../../domain/models/meal.dart';
-import '../../domain/repositories/repositories.dart';
+import '../../domain/repositories/favorites_repository.dart';
 import '../../domain/result.dart';
 import '../local/app_database.dart';
 import '../local/daos/favorites_dao.dart';

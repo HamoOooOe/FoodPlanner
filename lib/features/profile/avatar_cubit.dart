@@ -9,7 +9,7 @@ import 'package:path_provider/path_provider.dart';
 import '../../core/prefs/preference_manager.dart';
 
 import '../../domain/models/auth_state.dart';
-import '../../domain/repositories/repositories.dart';
+import '../../domain/repositories/auth_repository.dart';
 
 /// Where a user's avatar path is remembered.
 abstract class AvatarStore {

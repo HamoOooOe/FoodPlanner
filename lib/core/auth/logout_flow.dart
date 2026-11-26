@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../domain/repositories/repositories.dart';
+import '../../domain/repositories/auth_repository.dart';
+import '../../domain/repositories/sync_repository.dart';
 
 /// Signs the user out. Local favorites are KEPT (decision D4): they are scoped
 /// by user id and hidden once signed out. A last backup is attempted but never

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../domain/repositories/repositories.dart';
+import '../../domain/repositories/auth_repository.dart';
 import 'cubit/splash_cubit.dart';
 import 'widgets/splash_view.dart';
 

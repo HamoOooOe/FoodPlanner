@@ -1,6 +1,6 @@
 import '../../domain/models/meal.dart';
 import '../../domain/models/planned_meal.dart';
-import '../../domain/repositories/repositories.dart';
+import '../../domain/repositories/planner_repository.dart';
 import '../../domain/result.dart';
 import '../local/app_database.dart';
 import '../local/daos/planned_dao.dart';

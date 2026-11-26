@@ -1,7 +1,10 @@
 import 'dart:async';
 
 import '../../core/clock.dart';
-import '../../domain/repositories/repositories.dart';
+import '../../domain/models/sync_phase.dart';
+import '../../domain/models/sync_status.dart';
+import '../../domain/repositories/favorites_repository.dart';
+import '../../domain/repositories/sync_repository.dart';
 import '../../domain/result.dart';
 import '../sync/cloud_favorites_store.dart';
 

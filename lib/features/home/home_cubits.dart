@@ -10,7 +10,7 @@ import '../../core/view_state.dart';
 import '../../domain/models/meal.dart';
 import '../../domain/models/meal_category.dart';
 import '../../domain/models/planned_meal.dart';
-import '../../domain/repositories/repositories.dart';
+import '../../domain/repositories/meal_repository.dart';
 import '../../domain/result.dart';
 
 /// Horizontal category row.

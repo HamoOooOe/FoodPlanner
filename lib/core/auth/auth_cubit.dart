@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../domain/models/auth_state.dart';
-import '../../domain/repositories/repositories.dart';
+import '../../domain/repositories/auth_repository.dart';
 
 /// Exposes the [AuthState] to the UI and the router.
 class AuthCubit extends Cubit<AuthState> {

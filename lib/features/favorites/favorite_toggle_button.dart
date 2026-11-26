@@ -8,7 +8,8 @@ import '../../core/auth/require_auth.dart';
 import '../../core/theme/app_theme.dart';
 import '../../domain/models/meal.dart';
 import '../../domain/models/auth_state.dart';
-import '../../domain/repositories/repositories.dart';
+import '../../domain/repositories/favorites_repository.dart';
+import '../../domain/repositories/meal_repository.dart';
 import '../../domain/result.dart';
 
 /// Yes / No confirmation before removing a favorite. Returns `true` on Yes.

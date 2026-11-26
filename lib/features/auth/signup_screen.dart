@@ -7,7 +7,7 @@ import '../../core/router/routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/validators.dart';
 import '../../core/widgets/custom_text_form_field.dart';
-import '../../domain/repositories/repositories.dart';
+import '../../domain/repositories/auth_repository.dart';
 import 'auth_form_cubit.dart';
 import 'widgets/auth_error_box.dart';
 import 'widgets/auth_submit_button.dart';

@@ -6,7 +6,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../core/clock.dart';
 import '../../domain/models/auth_state.dart';
 import '../../domain/models/planned_meal.dart';
-import '../../domain/repositories/repositories.dart';
+import '../../domain/repositories/auth_repository.dart';
+import '../../domain/repositories/planner_repository.dart';
 
 /// First day of the week containing [d]. The week starts on Saturday (D6).
 DateTime weekStartOf(DateTime d) {

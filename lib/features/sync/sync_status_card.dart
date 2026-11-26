@@ -5,7 +5,7 @@ import 'package:intl/intl.dart';
 
 import '../../core/router/routes.dart';
 import '../../core/theme/app_theme.dart';
-import '../../domain/repositories/repositories.dart';
+import '../../domain/models/sync_phase.dart';
 import 'sync_cubit.dart';
 
 /// Idle / syncing / last synced / error with Retry / guest variants.

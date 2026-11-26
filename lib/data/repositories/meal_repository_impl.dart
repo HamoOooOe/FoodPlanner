@@ -5,7 +5,7 @@ import '../../domain/models/ingredient_item.dart';
 import '../../domain/models/meal.dart';
 import '../../domain/models/meal_category.dart';
 import '../../domain/models/meal_summary.dart';
-import '../../domain/repositories/repositories.dart';
+import '../../domain/repositories/meal_repository.dart';
 import '../../domain/result.dart';
 import '../remote/meal_dto.dart';
 import '../remote/themealdb_client.dart';

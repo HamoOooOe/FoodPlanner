@@ -5,7 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../core/router/routes.dart';
 import '../../../domain/models/auth_state.dart';
 import '../../../domain/models/auth_status.dart';
-import '../../../domain/repositories/repositories.dart';
+import '../../../domain/repositories/auth_repository.dart';
 
 class SplashCubit extends Cubit<String?> {
   SplashCubit(
