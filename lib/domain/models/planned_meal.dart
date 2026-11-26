@@ -2,7 +2,6 @@ import 'package:equatable/equatable.dart';
 
 import 'meal.dart';
 
-/// A meal planned for a calendar day (stored as a local day, not a timestamp).
 class PlannedMeal extends Equatable {
   const PlannedMeal({
     required this.id,
@@ -14,7 +13,6 @@ class PlannedMeal extends Equatable {
   final int id;
   final Meal meal;
 
-  /// Local calendar day at 00:00 (no timezone maths).
   final DateTime day;
   final DateTime? reminderAt;
 
@@ -22,7 +20,6 @@ class PlannedMeal extends Equatable {
   List<Object?> get props => [id, meal, day, reminderAt];
 }
 
-/// Formats a calendar day as `yyyy-MM-dd`.
 String dayKey(DateTime d) =>
     '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 

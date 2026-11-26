@@ -18,7 +18,6 @@ class AuthState extends Equatable {
   bool get isGuest => status == AuthStatus.guest;
   bool get isAuthenticated => status == AuthStatus.authenticated;
 
-  /// The uid favorites/plans are scoped by; `null` for guests.
   String? get uid => user?.uid;
 
   @override

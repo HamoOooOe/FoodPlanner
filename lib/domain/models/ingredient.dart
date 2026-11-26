@@ -2,15 +2,12 @@ import 'package:equatable/equatable.dart';
 
 import '../../core/constants/meal_constants.dart';
 
-/// One ingredient line of a meal (name + optional measure).
 class Ingredient extends Equatable {
   const Ingredient({required this.name, this.measure = ''});
 
   final String name;
   final String measure;
 
-  /// Image variants: `''` (full), `small`, `medium`, `large`.
-  /// Names use underscores for spaces and keep their original casing.
   String imageUrl({String size = 'small'}) {
     final file = name.trim().replaceAll(' ', '_');
     final suffix = size.isEmpty ? '' : '-$size';

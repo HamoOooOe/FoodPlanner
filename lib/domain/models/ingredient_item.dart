@@ -2,7 +2,6 @@ import 'package:equatable/equatable.dart';
 
 import 'ingredient.dart';
 
-/// An ingredient entry in the global ingredient list (search by ingredient).
 class IngredientItem extends Equatable {
   const IngredientItem({required this.name, this.description = ''});
 

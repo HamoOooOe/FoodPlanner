@@ -5,7 +5,6 @@ import 'package:equatable/equatable.dart';
 import 'ingredient.dart';
 import 'meal_summary.dart';
 
-/// Full meal as returned by lookup / random / search.
 class Meal extends Equatable {
   const Meal({
     required this.id,
