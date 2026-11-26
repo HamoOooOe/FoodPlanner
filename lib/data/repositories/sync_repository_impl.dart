@@ -1,7 +1,10 @@
 import 'dart:async';
 
 import '../../core/clock.dart';
-import '../../domain/repositories/repositories.dart';
+import '../../domain/models/sync_phase.dart';
+import '../../domain/models/sync_status.dart';
+import '../../domain/repositories/favorites_repository.dart';
+import '../../domain/repositories/sync_repository.dart';
 import '../../domain/result.dart';
 import '../sync/cloud_favorites_store.dart';
 
@@ -40,7 +43,7 @@ class SyncRepositoryImpl implements SyncRepository {
 
   @override
   Future<Result<int>> backup(String userId) async {
-    if (userId.isEmpty) return const Result.err(GuestFailure());
+    if (userId.isEmpty) return const Result.err(Failure.guest());
     _set(
       userId,
       statusFor(userId).copyWith(phase: SyncPhase.syncing, clearMessage: true),
@@ -70,7 +73,7 @@ class SyncRepositoryImpl implements SyncRepository {
 
   @override
   Future<Result<int>> restoreIfEmpty(String userId) async {
-    if (userId.isEmpty) return const Result.err(GuestFailure());
+    if (userId.isEmpty) return const Result.err(Failure.guest());
     try {
       if ((await _local.getAll(userId)).isNotEmpty) return const Result.ok(0);
       _set(

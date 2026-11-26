@@ -2,7 +2,7 @@ import 'package:intl/intl.dart';
 import 'package:workmanager/workmanager.dart';
 
 import '../../core/clock.dart';
-import '../../domain/repositories/repositories.dart';
+import '../../domain/services/reminder_service.dart';
 import '../../domain/result.dart';
 import 'notification_helper.dart';
 
@@ -53,7 +53,7 @@ class ReminderServiceImpl implements ReminderService {
   }) async {
     final delay = delayUntil(at, _clock.now());
     if (delay == null) {
-      return const Result.err(ValidationFailure('Pick a time in the future.'));
+      return const Result.err(Failure.validation('Pick a time in the future.'));
     }
     await Workmanager().registerOneOffTask(
       uniqueName(plannedId),

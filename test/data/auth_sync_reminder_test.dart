@@ -13,42 +13,42 @@ import 'package:food_planner/data/sync/in_memory_favorites_store.dart';
 import 'package:food_planner/domain/fakes/fakes.dart';
 import 'package:food_planner/domain/models/meal.dart';
 import 'package:food_planner/domain/models/auth_status.dart';
-import 'package:food_planner/domain/repositories/repositories.dart';
+import 'package:food_planner/domain/models/sync_phase.dart';
 import 'package:food_planner/domain/result.dart';
 
 void main() {
   group('auth error mapping', () {
     test('Firebase codes map to typed failures', () {
       expect(
-        mapAuthErrorCode('wrong-password').kind,
+        mapAuthErrorCode('wrong-password').authKind,
         AuthErrorKind.wrongPassword,
       );
       expect(
-        mapAuthErrorCode('invalid-credential').kind,
+        mapAuthErrorCode('invalid-credential').authKind,
         AuthErrorKind.wrongPassword,
       );
       expect(
-        mapAuthErrorCode('user-not-found').kind,
+        mapAuthErrorCode('user-not-found').authKind,
         AuthErrorKind.userNotFound,
       );
       expect(
-        mapAuthErrorCode('email-already-in-use').kind,
+        mapAuthErrorCode('email-already-in-use').authKind,
         AuthErrorKind.emailInUse,
       );
       expect(
-        mapAuthErrorCode('weak-password').kind,
+        mapAuthErrorCode('weak-password').authKind,
         AuthErrorKind.weakPassword,
       );
       expect(
-        mapAuthErrorCode('network-request-failed').kind,
+        mapAuthErrorCode('network-request-failed').authKind,
         AuthErrorKind.network,
       );
       expect(
-        mapAuthErrorCode('too-many-requests').kind,
+        mapAuthErrorCode('too-many-requests').authKind,
         AuthErrorKind.tooManyRequests,
       );
-      expect(mapAuthErrorCode('cancelled').kind, AuthErrorKind.cancelled);
-      expect(mapAuthErrorCode('???').kind, AuthErrorKind.unknown);
+      expect(mapAuthErrorCode('cancelled').authKind, AuthErrorKind.cancelled);
+      expect(mapAuthErrorCode('???').authKind, AuthErrorKind.unknown);
     });
   });
 
@@ -101,7 +101,7 @@ void main() {
         password: 'nope-nope',
       );
       expect(
-        (wrong.failureOrNull as AuthFailure).kind,
+        wrong.failureOrNull?.authKind,
         AuthErrorKind.wrongPassword,
       );
       final missing = await repo.signIn(
@@ -109,7 +109,7 @@ void main() {
         password: 'password1',
       );
       expect(
-        (missing.failureOrNull as AuthFailure).kind,
+        missing.failureOrNull?.authKind,
         AuthErrorKind.userNotFound,
       );
     });
@@ -125,7 +125,7 @@ void main() {
         email: 'a@example.com',
         password: 'password2',
       );
-      expect((dup.failureOrNull as AuthFailure).kind, AuthErrorKind.emailInUse);
+      expect(dup.failureOrNull?.authKind, AuthErrorKind.emailInUse);
     });
 
     test(
@@ -196,10 +196,10 @@ void main() {
     });
 
     test('guest is rejected before any call', () async {
-      expect((await sync.backup('')).failureOrNull, isA<GuestFailure>());
+      expect((await sync.backup('')).failureOrNull?.isGuest, isTrue);
       expect(
-        (await sync.restoreIfEmpty('')).failureOrNull,
-        isA<GuestFailure>(),
+        (await sync.restoreIfEmpty('')).failureOrNull?.isGuest,
+        isTrue,
       );
       expect(cloud.data, isEmpty);
     });
@@ -232,9 +232,9 @@ void main() {
 
     test('network failure sets an error status that a retry clears', () async {
       await local.add('u1', fakeMeals[0]);
-      cloud.failure = const NetworkFailure();
+      cloud.failure = const Failure.network();
       final failed = await sync.backup('u1');
-      expect(failed.failureOrNull, isA<NetworkFailure>());
+      expect(failed.failureOrNull?.isNetwork, isTrue);
       expect(sync.statusFor('u1').phase, SyncPhase.error);
       cloud.failure = null;
       await sync.backup('u1');
@@ -283,7 +283,7 @@ void main() {
           mealName: 'x',
           at: DateTime(2026, 11, 20, 11),
         );
-        expect(r.failureOrNull, isA<ValidationFailure>());
+        expect(r.failureOrNull?.isValidation, isTrue);
       },
     );
 

@@ -6,7 +6,7 @@ import '../../core/router/routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/view_state.dart';
 import '../../core/widgets/states.dart';
-import '../../domain/repositories/repositories.dart';
+import '../../domain/repositories/meal_repository.dart';
 import '../meal_list/meal_list_cubit.dart';
 import 'search_cubit.dart';
 

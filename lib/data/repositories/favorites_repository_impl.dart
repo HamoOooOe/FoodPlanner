@@ -4,7 +4,7 @@ import 'package:drift/drift.dart';
 
 import '../../domain/models/ingredient.dart';
 import '../../domain/models/meal.dart';
-import '../../domain/repositories/repositories.dart';
+import '../../domain/repositories/favorites_repository.dart';
 import '../../domain/result.dart';
 import '../local/app_database.dart';
 import '../local/daos/favorites_dao.dart';
@@ -41,7 +41,7 @@ class FavoritesRepositoryImpl implements FavoritesRepository {
 
   @override
   Future<Result<void>> add(String userId, Meal meal) async {
-    if (userId.isEmpty) return const Result.err(GuestFailure());
+    if (userId.isEmpty) return const Result.err(Failure.guest());
     try {
       await _dao.insert(
         FavoritesCompanion.insert(
@@ -61,7 +61,7 @@ class FavoritesRepositoryImpl implements FavoritesRepository {
       );
       return const Result.ok(null);
     } catch (_) {
-      return const Result.err(StorageFailure());
+      return const Result.err(Failure.storage());
     }
   }
 
@@ -71,7 +71,7 @@ class FavoritesRepositoryImpl implements FavoritesRepository {
       await _dao.delete(userId, mealId);
       return const Result.ok(null);
     } catch (_) {
-      return const Result.err(StorageFailure());
+      return const Result.err(Failure.storage());
     }
   }
 

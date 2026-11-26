@@ -6,7 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../core/view_state.dart';
-import '../../domain/repositories/repositories.dart';
+import '../../domain/repositories/meal_repository.dart';
 import '../../domain/result.dart';
 
 enum SearchMode { categories, countries, ingredients }
@@ -156,7 +156,7 @@ class SearchCubit extends Cubit<SearchState> {
         } catch (_) {
           _put(
             m,
-            const ViewError(ParseFailure('Could not load the countries list.')),
+            const ViewError(Failure.parse('Could not load the countries list.')),
           );
         }
       case SearchMode.ingredients:

@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../domain/repositories/repositories.dart';
+import '../../domain/repositories/auth_repository.dart';
 import '../../domain/result.dart';
 
 class AuthFormState extends Equatable {
@@ -29,7 +29,7 @@ class AuthFormCubit extends Cubit<AuthFormState> {
       ok: (_) => emit(const AuthFormState(success: true)),
       err: (f) {
         // Cancelling Google sign-in is not an error worth showing.
-        final cancelled = f is AuthFailure && f.kind == AuthErrorKind.cancelled;
+        final cancelled = f.isAuth && f.authKind == AuthErrorKind.cancelled;
         emit(AuthFormState(error: cancelled ? null : f.message));
       },
     );

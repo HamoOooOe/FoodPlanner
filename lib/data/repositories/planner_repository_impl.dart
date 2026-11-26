@@ -1,6 +1,6 @@
 import '../../domain/models/meal.dart';
 import '../../domain/models/planned_meal.dart';
-import '../../domain/repositories/repositories.dart';
+import '../../domain/repositories/planner_repository.dart';
 import '../../domain/result.dart';
 import '../local/app_database.dart';
 import '../local/daos/planned_dao.dart';
@@ -41,11 +41,11 @@ class PlannerRepositoryImpl implements PlannerRepository {
     Meal meal,
     DateTime date,
   ) async {
-    if (userId.isEmpty) return const Result.err(GuestFailure());
+    if (userId.isEmpty) return const Result.err(Failure.guest());
     final key = dayKey(date);
     if (await _dao.find(userId, meal.id, key) != null) {
       return const Result.err(
-        DuplicateFailure('This meal is already planned for that day.'),
+        Failure.duplicate('This meal is already planned for that day.'),
       );
     }
     try {
@@ -59,7 +59,7 @@ class PlannerRepositoryImpl implements PlannerRepository {
       );
       return Result.ok(PlannedMeal(id: id, meal: meal, day: dateOnly(date)));
     } catch (_) {
-      return const Result.err(StorageFailure());
+      return const Result.err(Failure.storage());
     }
   }
 

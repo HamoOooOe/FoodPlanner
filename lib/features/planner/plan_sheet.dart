@@ -7,7 +7,9 @@ import '../../core/clock.dart';
 import '../../core/theme/app_theme.dart';
 import '../../domain/models/meal.dart';
 import '../../domain/models/planned_meal.dart';
-import '../../domain/repositories/repositories.dart';
+import '../../domain/repositories/auth_repository.dart';
+import '../../domain/repositories/planner_repository.dart';
+import '../../domain/services/reminder_service.dart';
 import '../reminders/reminder_sheet.dart';
 import 'plan_actions_cubit.dart';
 

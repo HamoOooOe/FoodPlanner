@@ -6,7 +6,8 @@ import '../../core/clock.dart';
 import '../../core/prefs/preference_manager.dart';
 import '../../core/theme/app_theme.dart';
 import '../../domain/models/planned_meal.dart';
-import '../../domain/repositories/repositories.dart';
+import '../../domain/repositories/planner_repository.dart';
+import '../../domain/services/reminder_service.dart';
 import 'reminder_cubit.dart';
 
 const _explainedKey = 'reminder_permission_explained';

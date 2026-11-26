@@ -6,7 +6,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../core/view_state.dart';
 import '../../domain/models/meal.dart';
 import '../../domain/models/auth_state.dart';
-import '../../domain/repositories/repositories.dart';
+import '../../domain/repositories/auth_repository.dart';
+import '../../domain/repositories/favorites_repository.dart';
 import '../../domain/result.dart';
 
 class FavoritesState extends Equatable {
@@ -48,13 +49,13 @@ class FavoritesCubit extends Cubit<FavoritesState> {
             ),
           ),
           onError: (Object _) =>
-              emit(const FavoritesState(view: ViewError(StorageFailure()))),
+              emit(const FavoritesState(view: ViewError(Failure.storage()))),
         );
   }
 
   Future<Result<void>> remove(String mealId) async {
     final uid = _auth.currentState.uid;
-    if (uid == null) return const Result.err(GuestFailure());
+    if (uid == null) return const Result.err(Failure.guest());
     return _favorites.remove(uid, mealId);
   }
 

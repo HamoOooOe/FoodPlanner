@@ -3,7 +3,7 @@ import 'dart:convert';
 
 import '../../domain/models/app_user.dart';
 import '../../domain/models/auth_state.dart';
-import '../../domain/repositories/repositories.dart';
+import '../../domain/repositories/auth_repository.dart';
 import '../../domain/result.dart';
 import '../auth/auth_backend.dart';
 import '../auth/auth_backend_exception.dart';

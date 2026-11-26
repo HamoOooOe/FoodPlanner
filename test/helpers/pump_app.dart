@@ -7,7 +7,7 @@ import 'package:food_planner/core/widgets/states.dart';
 import 'package:food_planner/domain/fakes/fakes.dart';
 import 'package:food_planner/domain/models/app_user.dart';
 import 'package:food_planner/domain/models/auth_state.dart';
-import 'package:food_planner/domain/repositories/repositories.dart';
+import 'package:food_planner/domain/repositories/meal_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const signedInUser = AppUser(

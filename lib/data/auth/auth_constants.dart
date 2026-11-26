@@ -31,46 +31,46 @@ abstract final class AuthConstants {
 }
 
 /// Maps Firebase and auth backend error codes to friendly typed failures.
-AuthFailure mapAuthErrorCode(String code) => switch (code) {
+Failure mapAuthErrorCode(String code) => switch (code) {
   AuthConstants.wrongPassword ||
   AuthConstants.invalidCredential ||
   AuthConstants.invalidLoginCredentials =>
-    const AuthFailure(AuthErrorKind.wrongPassword, 'Wrong email or password.'),
-  AuthConstants.userNotFound => const AuthFailure(
+    const Failure.auth(AuthErrorKind.wrongPassword, 'Wrong email or password.'),
+  AuthConstants.userNotFound => const Failure.auth(
     AuthErrorKind.userNotFound,
     'No account found for this email.',
   ),
-  AuthConstants.emailAlreadyInUse => const AuthFailure(
+  AuthConstants.emailAlreadyInUse => const Failure.auth(
     AuthErrorKind.emailInUse,
     'This email is already registered.',
   ),
-  AuthConstants.weakPassword => const AuthFailure(
+  AuthConstants.weakPassword => const Failure.auth(
     AuthErrorKind.weakPassword,
     'Password is too weak. Use at least 8 characters.',
   ),
-  AuthConstants.invalidEmail => const AuthFailure(
+  AuthConstants.invalidEmail => const Failure.auth(
     AuthErrorKind.invalidEmail,
     'That email address is not valid.',
   ),
-  AuthConstants.networkRequestFailed => const AuthFailure(
+  AuthConstants.networkRequestFailed => const Failure.auth(
     AuthErrorKind.network,
     'No internet connection.',
   ),
-  AuthConstants.tooManyRequests => const AuthFailure(
+  AuthConstants.tooManyRequests => const Failure.auth(
     AuthErrorKind.tooManyRequests,
     'Too many attempts. Please wait a bit and try again.',
   ),
   AuthConstants.cancelled ||
   AuthConstants.canceled ||
-  AuthConstants.popupClosedByUser => const AuthFailure(
+  AuthConstants.popupClosedByUser => const Failure.auth(
     AuthErrorKind.cancelled,
     'Sign-in was cancelled.',
   ),
-  AuthConstants.googleNotConfigured => const AuthFailure(
+  AuthConstants.googleNotConfigured => const Failure.auth(
     AuthErrorKind.unknown,
     'Google Sign-In needs the Firebase project to be configured.',
   ),
-  _ => const AuthFailure(
+  _ => const Failure.auth(
     AuthErrorKind.unknown,
     'Something went wrong. Try again.',
   ),

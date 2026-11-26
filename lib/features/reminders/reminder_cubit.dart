@@ -2,7 +2,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../data/reminders/notification_helper.dart';
 import '../../domain/models/planned_meal.dart';
-import '../../domain/repositories/repositories.dart';
+import '../../domain/repositories/planner_repository.dart';
+import '../../domain/services/reminder_service.dart';
 import '../../domain/result.dart';
 
 /// Notification permission (Android 13+ POST_NOTIFICATIONS).

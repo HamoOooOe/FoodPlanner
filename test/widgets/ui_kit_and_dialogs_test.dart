@@ -8,7 +8,8 @@ import 'package:food_planner/core/widgets/states.dart';
 import 'package:food_planner/domain/fakes/fakes.dart';
 import 'package:food_planner/domain/models/meal_summary.dart';
 import 'package:food_planner/domain/models/auth_state.dart';
-import 'package:food_planner/domain/repositories/repositories.dart';
+import 'package:food_planner/domain/repositories/favorites_repository.dart';
+import 'package:food_planner/domain/repositories/meal_repository.dart';
 import 'package:food_planner/features/favorites/favorite_toggle_button.dart';
 import 'package:food_planner/features/meal_details/widgets/instructions_section.dart';
 

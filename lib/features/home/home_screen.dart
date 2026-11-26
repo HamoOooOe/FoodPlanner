@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../core/prefs/preference_manager.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/states.dart';
-import '../../domain/repositories/repositories.dart';
+import '../../domain/repositories/meal_repository.dart';
 import 'home_cubits.dart';
 import 'widgets/browse_recipes_section.dart';
 import 'widgets/category_row_section.dart';

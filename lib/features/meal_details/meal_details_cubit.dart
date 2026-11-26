@@ -5,11 +5,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../core/view_state.dart';
 import '../../domain/models/meal.dart';
-import '../../domain/models/planned_meal.dart';
-import '../../domain/repositories/repositories.dart';
+
+import '../../domain/repositories/auth_repository.dart';
+import '../../domain/repositories/favorites_repository.dart';
+import '../../domain/repositories/meal_repository.dart';
+import '../../domain/repositories/planner_repository.dart';
 import '../../domain/result.dart';
 import '../search/search_cubit.dart';
 import 'instruction_parser.dart';
+import '../../domain/models/planned_meal.dart';
 
 class MealDetailsState extends Equatable {
   const MealDetailsState({
@@ -63,10 +67,10 @@ class MealDetailsCubit extends Cubit<MealDetailsState> {
     required PlannerRepository planner,
     required AuthRepository auth,
   }) : _meals = meals,
-        _favorites = favorites,
-        _planner = planner,
-        _auth = auth,
-        super(const MealDetailsState());
+       _favorites = favorites,
+       _planner = planner,
+       _auth = auth,
+       super(const MealDetailsState());
 
   final String mealId;
   final MealRepository _meals;
@@ -84,7 +88,7 @@ class MealDetailsCubit extends Cubit<MealDetailsState> {
       case Ok<Meal>(:final value):
         _onMealLoaded(value, fromCache: false);
       case Err<Meal>(:final failure):
-      // Offline: a favorited meal is shown from its stored copy.
+        // Offline: a favorited meal is shown from its stored copy.
         final uid = _auth.currentState.uid;
         Meal? stored;
         if (uid != null) {
@@ -117,7 +121,7 @@ class MealDetailsCubit extends Cubit<MealDetailsState> {
   Future<void> _loadAreaFlag(String area) async {
     if (area.isEmpty) return;
     final items = await AssetAreaCatalog().load().catchError(
-          (_) => <SearchItem>[],
+      (_) => <SearchItem>[],
     );
     if (isClosed) return;
     final flag = items

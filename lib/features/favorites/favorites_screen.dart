@@ -9,7 +9,7 @@ import '../../core/widgets/fade_up.dart';
 import '../../core/widgets/meal_card.dart';
 import '../../core/widgets/states.dart';
 import '../../domain/models/meal.dart';
-import '../../domain/repositories/repositories.dart';
+import '../../domain/models/sync_phase.dart';
 import '../sync/sync_cubit.dart';
 import 'favorite_toggle_button.dart';
 import 'favorites_cubit.dart';

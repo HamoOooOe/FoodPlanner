@@ -8,7 +8,8 @@ import '../../core/auth/require_auth.dart';
 import '../../core/theme/app_theme.dart';
 import '../../domain/models/meal.dart';
 import '../../domain/models/auth_state.dart';
-import '../../domain/repositories/repositories.dart';
+import '../../domain/repositories/favorites_repository.dart';
+import '../../domain/repositories/meal_repository.dart';
 import '../../domain/result.dart';
 
 /// Yes / No confirmation before removing a favorite. Returns `true` on Yes.
@@ -67,13 +68,13 @@ class FavoriteToggleCubit extends Cubit<bool> {
   /// so Details works offline later.
   Future<Result<void>> add(Meal? meal) async {
     final uid = userId;
-    if (uid == null) return const Result.err(GuestFailure());
+    if (uid == null) return const Result.err(Failure.guest());
     var full = meal;
     if (full == null || full.instructions.isEmpty) {
       final looked = await _meals.lookup(mealId);
       full = looked.valueOrNull ?? full;
       if (full == null) {
-        return Result.err(looked.failureOrNull ?? const NetworkFailure());
+        return Result.err(looked.failureOrNull ?? const Failure.network());
       }
     }
     return _favorites.add(uid, full);
@@ -81,7 +82,7 @@ class FavoriteToggleCubit extends Cubit<bool> {
 
   Future<Result<void>> remove() {
     final uid = userId;
-    if (uid == null) return Future.value(const Result.err(GuestFailure()));
+    if (uid == null) return Future.value(const Result.err(Failure.guest()));
     return _favorites.remove(uid, mealId);
   }
 

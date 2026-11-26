@@ -9,7 +9,13 @@ import '../models/meal_summary.dart';
 import '../models/app_user.dart';
 import '../models/auth_state.dart';
 import '../models/planned_meal.dart';
-import '../repositories/repositories.dart';
+import '../models/sync_status.dart';
+import '../repositories/auth_repository.dart';
+import '../repositories/favorites_repository.dart';
+import '../repositories/meal_repository.dart';
+import '../repositories/planner_repository.dart';
+import '../repositories/sync_repository.dart';
+import '../services/reminder_service.dart';
 import '../result.dart';
 
 const fakeMeals = <Meal>[
@@ -105,7 +111,7 @@ class FakeMealRepository implements MealRepository {
     if (failure != null) return Result.err(failure!);
     final found = meals.where((m) => m.id == id);
     return found.isEmpty
-        ? const Result.err(EmptyFailure())
+        ? const Result.err(Failure.empty())
         : Result.ok(found.first);
   }
 
@@ -240,7 +246,7 @@ class FakePlannerRepository implements PlannerRepository {
     );
     if (dup) {
       return const Result.err(
-        DuplicateFailure('This meal is already planned for that day.'),
+        Failure.duplicate('This meal is already planned for that day.'),
       );
     }
     final p = PlannedMeal(id: _nextId++, meal: meal, day: day);

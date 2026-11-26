@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:food_planner/domain/repositories/auth_repository.dart';
+import 'package:food_planner/features/splash/cubit/splash_cubit.dart';
 import 'package:food_planner/features/splash/view/splash_view.dart';
 import 'package:go_router/go_router.dart';
-
-import '../../../domain/repositories/repositories.dart';
-import '../cubit/splash_cubit.dart';
 
 class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key});

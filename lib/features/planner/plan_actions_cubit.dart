@@ -2,7 +2,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../domain/models/meal.dart';
 import '../../domain/models/planned_meal.dart';
-import '../../domain/repositories/repositories.dart';
+import '../../domain/repositories/auth_repository.dart';
+import '../../domain/repositories/planner_repository.dart';
+import '../../domain/services/reminder_service.dart';
 import '../../domain/result.dart';
 
 /// Add / remove plans. Removing also cancels the reminder. State = busy flag.
@@ -22,7 +24,7 @@ class PlanActionsCubit extends Cubit<bool> {
 
   Future<Result<PlannedMeal>> add(Meal meal, DateTime date) async {
     final uid = _auth.currentState.uid;
-    if (uid == null) return const Result.err(GuestFailure());
+    if (uid == null) return const Result.err(Failure.guest());
     emit(true);
     try {
       return await _planner.add(uid, meal, date);

@@ -329,7 +329,7 @@ void main() {
       (tester) async {
         await pumpApp(
           tester,
-          meals: FakeMealRepository(failure: const NetworkFailure()),
+          meals: FakeMealRepository(failure: const Failure.network()),
         );
         await settle(tester, 10);
         expect(find.text('Retry'), findsWidgets);
@@ -404,7 +404,7 @@ void main() {
     });
 
     testWidgets('error with Retry, then data', (tester) async {
-      final repo = FakeMealRepository(failure: const NetworkFailure());
+      final repo = FakeMealRepository(failure: const Failure.network());
       await pumpApp(tester, location: '/meal/52772', meals: repo);
       await settle(tester, 6);
       expect(find.text('No internet connection.'), findsOneWidget);

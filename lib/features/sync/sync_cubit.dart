@@ -6,7 +6,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../core/connectivity/connectivity_cubit.dart';
 import '../../domain/models/meal.dart';
 import '../../domain/models/auth_state.dart';
-import '../../domain/repositories/repositories.dart';
+import '../../domain/models/sync_phase.dart';
+import '../../domain/models/sync_status.dart';
+import '../../domain/repositories/auth_repository.dart';
+import '../../domain/repositories/favorites_repository.dart';
+import '../../domain/repositories/sync_repository.dart';
 import '../../domain/result.dart';
 
 class SyncUiState extends Equatable {
@@ -141,7 +145,7 @@ class SyncCubit extends Cubit<SyncUiState> {
   /// Manual "Sync now". No-op for guests (the UI shows a sign-in message).
   Future<Result<int>> syncNow() async {
     final uid = _uid;
-    if (uid == null) return const Result.err(GuestFailure());
+    if (uid == null) return const Result.err(Failure.guest());
     if (!_connectivity.isOnline) {
       emit(
         SyncUiState(
@@ -153,7 +157,7 @@ class SyncCubit extends Cubit<SyncUiState> {
         ),
       );
       _pending = true;
-      return const Result.err(NetworkFailure());
+      return const Result.err(Failure.network());
     }
     return _sync.backup(uid);
   }
