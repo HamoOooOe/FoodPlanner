@@ -5,6 +5,8 @@ import '../../domain/models/user_and_plan.dart';
 import '../../domain/repositories/repositories.dart';
 import '../../domain/result.dart';
 import '../auth/auth_backend.dart';
+import '../auth/auth_backend_exception.dart';
+import '../auth/auth_constants.dart';
 import '../storage/secure_store.dart';
 
 /// Auth on top of an [AuthBackend]. Passwords are never stored here; only the

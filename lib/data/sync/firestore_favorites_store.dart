@@ -3,6 +3,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import '../../domain/models/meal.dart';
 import '../../domain/result.dart';
 import 'cloud_favorites_store.dart';
+import 'sync_constants.dart';
 
 class FirestoreFavoritesStore implements CloudFavoritesStore {
   FirestoreFavoritesStore([FirebaseFirestore? db])

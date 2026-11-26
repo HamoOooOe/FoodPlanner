@@ -1,6 +1,7 @@
 import '../../domain/models/meal.dart';
 import '../../domain/result.dart';
 import 'cloud_favorites_store.dart';
+import 'sync_constants.dart';
 
 /// Used in tests.
 class InMemoryFavoritesStore implements CloudFavoritesStore {

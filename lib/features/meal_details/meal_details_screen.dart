@@ -10,9 +10,6 @@ import 'widgets/meal_details_body.dart';
 import 'widgets/meal_details_skeleton.dart';
 import 'widgets/video_section.dart';
 
-export 'widgets/instructions_section.dart' show InstructionsSection;
-export 'widgets/video_section.dart' show VideoBuilder, VideoSection;
-
 /// Route `/meal/:id`. The image uses hero tag `meal-hero-<id>`.
 class MealDetailsScreen extends StatelessWidget {
   const MealDetailsScreen({super.key, required this.mealId, this.videoBuilder});

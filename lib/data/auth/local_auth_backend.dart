@@ -6,6 +6,8 @@ import 'package:crypto/crypto.dart';
 import '../../domain/models/user_and_plan.dart';
 import '../storage/secure_store.dart';
 import 'auth_backend.dart';
+import 'auth_backend_exception.dart';
+import 'auth_constants.dart';
 
 /// Offline development fallback used only when Firebase is not configured.
 /// Accounts live in secure storage as a salted SHA-256 hash.

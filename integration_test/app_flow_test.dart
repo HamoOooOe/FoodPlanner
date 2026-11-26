@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:food_planner/app/app_dependencies.dart';
 import 'package:food_planner/app/food_planner_app.dart';
+import 'package:food_planner/core/prefs/preference_manager.dart';
 import 'package:food_planner/core/widgets/states.dart';
 import 'package:food_planner/domain/fakes/fakes.dart';
 import 'package:food_planner/domain/models/user_and_plan.dart';
@@ -23,9 +24,11 @@ void main() {
     FakeMealRepository? meals,
   }) async {
     AppNetworkImage.offlineForTests = true;
+    PreferenceManager.resetForTesting();
     SharedPreferences.setMockInitialValues({});
+    final prefManager = await PreferenceManager.init();
     final deps = AppDependencies.fake(
-      prefs: await SharedPreferences.getInstance(),
+      prefManager: prefManager,
       auth: FakeAuthRepository(initial: auth),
       favorites: favorites,
       meals: meals,

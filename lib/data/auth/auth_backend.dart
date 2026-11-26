@@ -1,10 +1,5 @@
 import '../../domain/models/user_and_plan.dart';
 
-export 'auth_backend_exception.dart';
-export 'auth_constants.dart';
-export 'firebase_auth_backend.dart';
-export 'local_auth_backend.dart';
-
 /// The identity provider contract behind [AuthRepositoryImpl].
 abstract class AuthBackend {
   /// The user restored from the persisted session, if any.

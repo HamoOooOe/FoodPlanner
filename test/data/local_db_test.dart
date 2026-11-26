@@ -1,6 +1,8 @@
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:food_planner/data/local/app_database.dart';
+import 'package:food_planner/data/local/daos/favorites_dao.dart';
+import 'package:food_planner/data/local/daos/planned_dao.dart';
 import 'package:food_planner/data/repositories/favorites_repository_impl.dart';
 import 'package:food_planner/data/repositories/planner_repository_impl.dart';
 import 'package:food_planner/domain/fakes/fakes.dart';

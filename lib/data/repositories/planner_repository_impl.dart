@@ -3,6 +3,7 @@ import '../../domain/models/user_and_plan.dart';
 import '../../domain/repositories/repositories.dart';
 import '../../domain/result.dart';
 import '../local/app_database.dart';
+import '../local/daos/planned_dao.dart';
 
 class PlannerRepositoryImpl implements PlannerRepository {
   PlannerRepositoryImpl(this._dao);

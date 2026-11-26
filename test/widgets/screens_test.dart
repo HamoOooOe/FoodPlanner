@@ -5,7 +5,7 @@ import 'package:food_planner/core/widgets/states.dart';
 import 'package:food_planner/domain/fakes/fakes.dart';
 import 'package:food_planner/domain/models/user_and_plan.dart';
 import 'package:food_planner/domain/result.dart';
-import 'package:food_planner/features/meal_details/meal_details_screen.dart';
+import 'package:food_planner/features/meal_details/widgets/video_section.dart';
 import 'package:food_planner/features/options/about_screen.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 

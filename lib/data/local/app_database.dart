@@ -5,9 +5,6 @@ import 'package:drift/native.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
-export 'daos/favorites_dao.dart';
-export 'daos/planned_dao.dart';
-
 part 'tables/favorites_table.dart';
 part 'tables/planned_meals_table.dart';
 part 'app_database.g.dart';

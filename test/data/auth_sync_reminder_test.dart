@@ -1,13 +1,15 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:food_planner/core/clock.dart';
-import 'package:food_planner/data/auth/auth_backend.dart';
+import 'package:food_planner/data/auth/auth_constants.dart';
+import 'package:food_planner/data/auth/local_auth_backend.dart';
 import 'package:food_planner/data/local/app_database.dart';
+import 'package:food_planner/data/local/daos/favorites_dao.dart';
 import 'package:food_planner/data/reminders/reminder_service_impl.dart';
 import 'package:food_planner/data/repositories/auth_repository_impl.dart';
 import 'package:food_planner/data/repositories/favorites_repository_impl.dart';
 import 'package:food_planner/data/repositories/sync_repository_impl.dart';
 import 'package:food_planner/data/storage/secure_store.dart';
-import 'package:food_planner/data/sync/cloud_favorites_store.dart';
+import 'package:food_planner/data/sync/in_memory_favorites_store.dart';
 import 'package:food_planner/domain/fakes/fakes.dart';
 import 'package:food_planner/domain/models/meal.dart';
 import 'package:food_planner/domain/models/user_and_plan.dart';

@@ -6,9 +6,6 @@ import '../../domain/repositories/repositories.dart';
 import 'cubit/splash_cubit.dart';
 import 'widgets/splash_view.dart';
 
-export 'cubit/splash_cubit.dart';
-export 'widgets/splash_view.dart';
-
 class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key});
 

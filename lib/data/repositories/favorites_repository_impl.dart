@@ -6,6 +6,7 @@ import '../../domain/models/meal.dart';
 import '../../domain/repositories/repositories.dart';
 import '../../domain/result.dart';
 import '../local/app_database.dart';
+import '../local/daos/favorites_dao.dart';
 
 class FavoritesRepositoryImpl implements FavoritesRepository {
   FavoritesRepositoryImpl(this._dao);

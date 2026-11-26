@@ -3,6 +3,8 @@ import 'package:google_sign_in/google_sign_in.dart';
 
 import '../../domain/models/user_and_plan.dart';
 import 'auth_backend.dart';
+import 'auth_backend_exception.dart';
+import 'auth_constants.dart';
 
 /// Firebase implementation of [AuthBackend] using [fb.FirebaseAuth] and [GoogleSignIn].
 class FirebaseAuthBackend implements AuthBackend {
