@@ -17,7 +17,6 @@ class SplashCubit extends Cubit<String?> {
   final AuthRepository _auth;
   final Duration minDuration;
 
-  /// If restoring the session is slow, stop waiting and use the current state.
   final Duration fallbackAfter;
 
   static String destinationFor(AuthState state) => switch (state.status) {
@@ -35,3 +34,5 @@ class SplashCubit extends Cubit<String?> {
     if (!isClosed) emit(destinationFor(results[1] as AuthState));
   }
 }
+
+

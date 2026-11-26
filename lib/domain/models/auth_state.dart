@@ -7,6 +7,7 @@ class AuthState extends Equatable {
   const AuthState._(this.status, this.user);
 
   const AuthState.unknown() : this._(AuthStatus.unknown, null);
+
   const AuthState.guest() : this._(AuthStatus.guest, null);
   const AuthState.unauthenticated() : this._(AuthStatus.unauthenticated, null);
   const AuthState.authenticated(AppUser user)
