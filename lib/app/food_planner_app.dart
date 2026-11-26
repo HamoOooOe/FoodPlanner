@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/auth/auth_cubit.dart';
 import '../core/connectivity/connectivity_cubit.dart';
+import '../core/constants/app_sizes_utils.dart';
 import '../core/router/app_router.dart';
 import '../core/router/routes.dart';
 import '../core/theme/app_theme.dart';
@@ -61,12 +63,20 @@ class _FoodPlannerAppState extends State<FoodPlannerApp> {
       deps: widget.deps,
       authCubit: _auth,
       connectivityCubit: _connectivity,
-      child: MaterialApp.router(
-        title: 'Food Planner',
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.light(useGoogleFonts: widget.deps.useGoogleFonts),
-        darkTheme: AppTheme.dark(useGoogleFonts: widget.deps.useGoogleFonts),
-        routerConfig: _router,
+      child: ScreenUtilPlusInit(
+        designSize: const Size(
+          AppSizesUtils.designWidth,
+          AppSizesUtils.designHeight,
+        ),
+        minTextAdapt: true,
+        splitScreenMode: true,
+        builder: (context, child) => MaterialApp.router(
+          title: 'Food Planner',
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.light(useGoogleFonts: widget.deps.useGoogleFonts),
+          darkTheme: AppTheme.dark(useGoogleFonts: widget.deps.useGoogleFonts),
+          routerConfig: _router,
+        ),
       ),
     );
   }

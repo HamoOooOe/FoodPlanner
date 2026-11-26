@@ -9,8 +9,6 @@ import '../../core/constants/meal_constants.dart';
 class TheMealDbClient {
   TheMealDbClient(this._dio);
 
-  static const baseUrl = MealConstants.mealDbBaseUrl;
-
   final Dio _dio;
 
   static Dio createDio() => Dio(
