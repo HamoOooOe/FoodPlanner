@@ -1,5 +1,7 @@
 import 'package:dio/dio.dart';
 
+import '../../core/constants/meal_constants.dart';
+
 /// Retrofit-style declaration of the TheMealDB endpoints.
 ///
 /// Every method returns the decoded JSON envelope; parsing lives in
@@ -7,14 +9,13 @@ import 'package:dio/dio.dart';
 class TheMealDbClient {
   TheMealDbClient(this._dio);
 
-  /// Free test key `1` - development and education only.
-  static const baseUrl = 'https://www.themealdb.com/api/json/v1/1/';
+  static const baseUrl = MealConstants.mealDbBaseUrl;
 
   final Dio _dio;
 
   static Dio createDio() => Dio(
     BaseOptions(
-      baseUrl: baseUrl,
+      baseUrl: MealConstants.mealDbBaseUrl,
       connectTimeout: const Duration(seconds: 10),
       receiveTimeout: const Duration(seconds: 15),
       responseType: ResponseType.json,
