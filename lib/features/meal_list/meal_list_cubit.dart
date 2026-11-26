@@ -4,7 +4,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../core/view_state.dart';
-import '../../domain/models/meal.dart';
+import '../../domain/models/meal_summary.dart';
 import '../../domain/repositories/repositories.dart';
 
 enum MealListType {
@@ -18,6 +18,12 @@ enum MealListType {
     }
     return null;
   }
+
+  String titleFor(String value) => switch (this) {
+    MealListType.category => value,
+    MealListType.area => '$value cuisine',
+    MealListType.ingredient => 'With $value',
+  };
 }
 
 class MealListState extends Equatable {
@@ -25,44 +31,41 @@ class MealListState extends Equatable {
     this.view = const ViewLoading(),
     this.query = '',
     this.applied = '',
+    this.visible = const [],
   });
 
   final ViewState<List<MealSummary>> view;
   final String query;
   final String applied;
 
-  /// Meals on screen after local filtering.
-  List<MealSummary> get visible {
-    final v = view;
-    if (v is! ViewData<List<MealSummary>>) return const [];
-    final q = applied.trim().toLowerCase();
-    if (q.isEmpty) return v.data;
-    return v.data.where((m) => m.name.toLowerCase().contains(q)).toList();
-  }
+  /// Pre-filtered meals ready for rendering without re-filtering on rebuilds.
+  final List<MealSummary> visible;
 
   MealListState copyWith({
     ViewState<List<MealSummary>>? view,
     String? query,
     String? applied,
+    List<MealSummary>? visible,
   }) => MealListState(
     view: view ?? this.view,
     query: query ?? this.query,
     applied: applied ?? this.applied,
+    visible: visible ?? this.visible,
   );
 
   @override
-  List<Object?> get props => [view, query, applied];
+  List<Object?> get props => [view, query, applied, visible];
 }
 
 /// One cubit for category, country and ingredient lists. Search on this screen
 /// filters only the meals already shown (no network call per keystroke).
 class MealListCubit extends Cubit<MealListState> {
   MealListCubit(
-    this._meals, {
-    required this.type,
-    required this.value,
-    this.debounce = const Duration(milliseconds: 250),
-  }) : super(const MealListState());
+      this._meals, {
+        required this.type,
+        required this.value,
+        this.debounce = const Duration(milliseconds: 250),
+      }) : super(const MealListState());
 
   final MealRepository _meals;
   final MealListType type;
@@ -71,19 +74,28 @@ class MealListCubit extends Cubit<MealListState> {
   Timer? _timer;
 
   Future<void> load() async {
-    emit(state.copyWith(view: const ViewLoading()));
+    emit(state.copyWith(view: const ViewLoading(), visible: const []));
     final r = switch (type) {
       MealListType.category => await _meals.byCategory(value),
       MealListType.area => await _meals.byArea(value),
       MealListType.ingredient => await _meals.byIngredient(value),
     };
     if (isClosed) return;
-    emit(
-      state.copyWith(
-        view: r.when(
-          ok: (l) => l.isEmpty ? const ViewEmpty() : ViewData(l),
-          err: ViewError.new,
-        ),
+    r.when(
+      ok: (meals) {
+        if (meals.isEmpty) {
+          emit(state.copyWith(view: const ViewEmpty(), visible: const []));
+        } else {
+          emit(
+            state.copyWith(
+              view: ViewData(meals),
+              visible: _filterMeals(meals, state.applied),
+            ),
+          );
+        }
+      },
+      err: (failure) => emit(
+        state.copyWith(view: ViewError(failure), visible: const []),
       ),
     );
   }
@@ -92,8 +104,19 @@ class MealListCubit extends Cubit<MealListState> {
     emit(state.copyWith(query: text));
     _timer?.cancel();
     _timer = Timer(debounce, () {
-      if (!isClosed) emit(state.copyWith(applied: text));
+      if (isClosed) return;
+      final currentView = state.view;
+      final filtered = currentView is ViewData<List<MealSummary>>
+          ? _filterMeals(currentView.data, text)
+          : const <MealSummary>[];
+      emit(state.copyWith(applied: text, visible: filtered));
     });
+  }
+
+  List<MealSummary> _filterMeals(List<MealSummary> meals, String rawQuery) {
+    final q = rawQuery.trim().toLowerCase();
+    if (q.isEmpty) return meals;
+    return meals.where((m) => m.name.toLowerCase().contains(q)).toList();
   }
 
   @override
