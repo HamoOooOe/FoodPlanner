@@ -156,7 +156,7 @@ class SearchCubit extends Cubit<SearchState> {
         } catch (_) {
           _put(
             m,
-            const ViewError(ParseFailure('Could not load the countries list.')),
+            const ViewError(Failure.parse('Could not load the countries list.')),
           );
         }
       case SearchMode.ingredients:

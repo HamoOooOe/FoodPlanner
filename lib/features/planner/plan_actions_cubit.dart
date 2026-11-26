@@ -24,7 +24,7 @@ class PlanActionsCubit extends Cubit<bool> {
 
   Future<Result<PlannedMeal>> add(Meal meal, DateTime date) async {
     final uid = _auth.currentState.uid;
-    if (uid == null) return const Result.err(GuestFailure());
+    if (uid == null) return const Result.err(Failure.guest());
     emit(true);
     try {
       return await _planner.add(uid, meal, date);

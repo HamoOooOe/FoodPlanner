@@ -7,7 +7,7 @@ import 'cloud_favorites_store.dart';
 class UnavailableFavoritesStore implements CloudFavoritesStore {
   const UnavailableFavoritesStore();
 
-  static const _failure = ServerFailure(
+  static const _failure = Failure.server(
     'Cloud backup is not set up yet (Firebase is not configured).',
   );
 

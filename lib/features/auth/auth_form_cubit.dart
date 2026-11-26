@@ -29,7 +29,7 @@ class AuthFormCubit extends Cubit<AuthFormState> {
       ok: (_) => emit(const AuthFormState(success: true)),
       err: (f) {
         // Cancelling Google sign-in is not an error worth showing.
-        final cancelled = f is AuthFailure && f.kind == AuthErrorKind.cancelled;
+        final cancelled = f.isAuth && f.authKind == AuthErrorKind.cancelled;
         emit(AuthFormState(error: cancelled ? null : f.message));
       },
     );

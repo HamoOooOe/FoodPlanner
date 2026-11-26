@@ -145,7 +145,7 @@ class SyncCubit extends Cubit<SyncUiState> {
   /// Manual "Sync now". No-op for guests (the UI shows a sign-in message).
   Future<Result<int>> syncNow() async {
     final uid = _uid;
-    if (uid == null) return const Result.err(GuestFailure());
+    if (uid == null) return const Result.err(Failure.guest());
     if (!_connectivity.isOnline) {
       emit(
         SyncUiState(
@@ -157,7 +157,7 @@ class SyncCubit extends Cubit<SyncUiState> {
         ),
       );
       _pending = true;
-      return const Result.err(NetworkFailure());
+      return const Result.err(Failure.network());
     }
     return _sync.backup(uid);
   }

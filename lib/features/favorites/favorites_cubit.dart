@@ -49,13 +49,13 @@ class FavoritesCubit extends Cubit<FavoritesState> {
             ),
           ),
           onError: (Object _) =>
-              emit(const FavoritesState(view: ViewError(StorageFailure()))),
+              emit(const FavoritesState(view: ViewError(Failure.storage()))),
         );
   }
 
   Future<Result<void>> remove(String mealId) async {
     final uid = _auth.currentState.uid;
-    if (uid == null) return const Result.err(GuestFailure());
+    if (uid == null) return const Result.err(Failure.guest());
     return _favorites.remove(uid, mealId);
   }
 

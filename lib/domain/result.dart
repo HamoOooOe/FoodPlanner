@@ -1,45 +1,15 @@
 import 'package:equatable/equatable.dart';
 
-/// Typed failures shared by every repository.
-sealed class Failure extends Equatable implements Exception {
-  const Failure(this.message);
-
-  final String message;
-
-  @override
-  List<Object?> get props => [message];
-}
-
-class NetworkFailure extends Failure {
-  const NetworkFailure([super.message = 'No internet connection.']);
-}
-
-class ServerFailure extends Failure {
-  const ServerFailure([super.message = 'The server had a problem.']);
-}
-
-class EmptyFailure extends Failure {
-  const EmptyFailure([super.message = 'Nothing found.']);
-}
-
-class ParseFailure extends Failure {
-  const ParseFailure([super.message = 'Unexpected data received.']);
-}
-
-class StorageFailure extends Failure {
-  const StorageFailure([super.message = 'Could not save data.']);
-}
-
-class GuestFailure extends Failure {
-  const GuestFailure([super.message = 'Sign in to use this feature.']);
-}
-
-class DuplicateFailure extends Failure {
-  const DuplicateFailure([super.message = 'Already added.']);
-}
-
-class ValidationFailure extends Failure {
-  const ValidationFailure([super.message = 'Invalid value.']);
+enum FailureType {
+  network,
+  server,
+  empty,
+  parse,
+  storage,
+  guest,
+  duplicate,
+  validation,
+  auth,
 }
 
 enum AuthErrorKind {
@@ -54,13 +24,59 @@ enum AuthErrorKind {
   unknown,
 }
 
-class AuthFailure extends Failure {
-  const AuthFailure(this.kind, super.message);
+/// Unified failure representation across repositories.
+class Failure extends Equatable implements Exception {
+  const Failure({
+    required this.type,
+    required this.message,
+    this.authKind,
+  });
 
-  final AuthErrorKind kind;
+  const Failure.network([String message = 'No internet connection.'])
+      : this(type: FailureType.network, message: message);
+
+  const Failure.server([String message = 'The server had a problem.'])
+      : this(type: FailureType.server, message: message);
+
+  const Failure.empty([String message = 'Nothing found.'])
+      : this(type: FailureType.empty, message: message);
+
+  const Failure.parse([String message = 'Unexpected data received.'])
+      : this(type: FailureType.parse, message: message);
+
+  const Failure.storage([String message = 'Could not save data.'])
+      : this(type: FailureType.storage, message: message);
+
+  const Failure.guest([String message = 'Sign in to use this feature.'])
+      : this(type: FailureType.guest, message: message);
+
+  const Failure.duplicate([String message = 'Already added.'])
+      : this(type: FailureType.duplicate, message: message);
+
+  const Failure.validation([String message = 'Invalid value.'])
+      : this(type: FailureType.validation, message: message);
+
+  const Failure.auth(
+    AuthErrorKind kind, [
+    String message = 'Authentication error.',
+  ])  : this(type: FailureType.auth, message: message, authKind: kind);
+
+  final FailureType type;
+  final String message;
+  final AuthErrorKind? authKind;
+
+  bool get isNetwork => type == FailureType.network;
+  bool get isServer => type == FailureType.server;
+  bool get isEmpty => type == FailureType.empty;
+  bool get isParse => type == FailureType.parse;
+  bool get isStorage => type == FailureType.storage;
+  bool get isGuest => type == FailureType.guest;
+  bool get isDuplicate => type == FailureType.duplicate;
+  bool get isValidation => type == FailureType.validation;
+  bool get isAuth => type == FailureType.auth;
 
   @override
-  List<Object?> get props => [kind, message];
+  List<Object?> get props => [type, message, authKind];
 }
 
 sealed class Result<T> {

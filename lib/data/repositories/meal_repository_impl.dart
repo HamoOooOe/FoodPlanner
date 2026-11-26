@@ -39,12 +39,12 @@ class MealRepositoryImpl implements MealRepository {
       } on Failure catch (f) {
         return Result.err(f);
       } on FormatException {
-        return const Result.err(ParseFailure());
+        return const Result.err(Failure.parse());
       } on TypeError {
-        return const Result.err(ParseFailure());
+        return const Result.err(Failure.parse());
       }
     }
-    return const Result.err(NetworkFailure());
+    return const Result.err(Failure.network());
   }
 
   static Failure mapDioException(DioException e) {
@@ -53,29 +53,29 @@ class MealRepositoryImpl implements MealRepository {
       case DioExceptionType.receiveTimeout:
       case DioExceptionType.sendTimeout:
       case DioExceptionType.connectionError:
-        return const NetworkFailure();
+        return const Failure.network();
       case DioExceptionType.badResponse:
-        return ServerFailure(
+        return Failure.server(
           'Server error (${e.response?.statusCode ?? '?'}).',
         );
       default:
         return e.error is FormatException
-            ? const ParseFailure()
-            : const NetworkFailure();
+            ? const Failure.parse()
+            : const Failure.network();
     }
   }
 
   @override
   Future<Result<Meal>> random() => _guard(() async {
     final meals = MealDto.meals(await _client.random());
-    if (meals.isEmpty) throw const EmptyFailure();
+    if (meals.isEmpty) throw const Failure.empty();
     return meals.first;
   });
 
   @override
   Future<Result<Meal>> lookup(String id) => _guard(() async {
     final meals = MealDto.meals(await _client.lookup(id));
-    if (meals.isEmpty) throw const EmptyFailure();
+    if (meals.isEmpty) throw const Failure.empty();
     return meals.first;
   });
 

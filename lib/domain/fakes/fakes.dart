@@ -111,7 +111,7 @@ class FakeMealRepository implements MealRepository {
     if (failure != null) return Result.err(failure!);
     final found = meals.where((m) => m.id == id);
     return found.isEmpty
-        ? const Result.err(EmptyFailure())
+        ? const Result.err(Failure.empty())
         : Result.ok(found.first);
   }
 
@@ -246,7 +246,7 @@ class FakePlannerRepository implements PlannerRepository {
     );
     if (dup) {
       return const Result.err(
-        DuplicateFailure('This meal is already planned for that day.'),
+        Failure.duplicate('This meal is already planned for that day.'),
       );
     }
     final p = PlannedMeal(id: _nextId++, meal: meal, day: day);

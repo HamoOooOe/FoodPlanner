@@ -8,7 +8,6 @@ import '../../../core/view_state.dart';
 import '../../../core/widgets/meal_card.dart';
 import '../../../core/widgets/states.dart';
 import '../../../domain/models/meal.dart';
-import '../../../domain/result.dart';
 import '../home_cubits.dart';
 
 /// Featured meal of the day card.
@@ -44,7 +43,7 @@ class MealOfTheDaySection extends StatelessWidget {
             child: ErrorState(
               message: failure.message,
               onRetry: () => context.read<MealOfDayCubit>().load(),
-              secondaryLabel: failure is NetworkFailure
+              secondaryLabel: failure.isNetwork
                   ? 'Open favorites'
                   : null,
               onSecondary: () => context.go(Routes.favorites),

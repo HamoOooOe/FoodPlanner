@@ -7,7 +7,6 @@ import 'package:food_planner/data/repositories/favorites_repository_impl.dart';
 import 'package:food_planner/data/repositories/planner_repository_impl.dart';
 import 'package:food_planner/domain/fakes/fakes.dart';
 import 'package:food_planner/domain/models/planned_meal.dart';
-import 'package:food_planner/domain/result.dart';
 
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -56,7 +55,7 @@ void main() {
 
     test('guest (empty user id) cannot add', () async {
       final r = await favorites.add('', meal);
-      expect(r.failureOrNull, isA<GuestFailure>());
+      expect(r.failureOrNull?.isGuest, isTrue);
     });
 
     test('watchIsFavorite reacts to add and remove', () async {
@@ -93,7 +92,7 @@ void main() {
     test('same meal twice on one day is rejected', () async {
       await planner.add('u1', meal, d1);
       final dup = await planner.add('u1', meal, DateTime(2026, 11, 14, 18, 30));
-      expect(dup.failureOrNull, isA<DuplicateFailure>());
+      expect(dup.failureOrNull?.isDuplicate, isTrue);
     });
 
     test('same meal on another day is allowed', () async {

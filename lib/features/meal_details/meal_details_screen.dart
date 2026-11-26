@@ -7,7 +7,6 @@ import '../../domain/repositories/auth_repository.dart';
 import '../../domain/repositories/favorites_repository.dart';
 import '../../domain/repositories/meal_repository.dart';
 import '../../domain/repositories/planner_repository.dart';
-import '../../domain/result.dart';
 import 'meal_details_cubit.dart';
 import 'widgets/meal_details_body.dart';
 import 'widgets/meal_details_skeleton.dart';
@@ -50,7 +49,7 @@ class _DetailsView extends StatelessWidget {
         ViewError(:final failure) => Scaffold(
           appBar: AppBar(),
           body: ErrorState(
-            message: failure is EmptyFailure
+            message: failure.isEmpty
                 ? 'This meal could not be found.'
                 : failure.message,
             onRetry: context.read<MealDetailsCubit>().load,

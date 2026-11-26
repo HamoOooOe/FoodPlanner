@@ -6,7 +6,6 @@ import 'package:food_planner/data/remote/meal_dto.dart';
 import 'package:food_planner/data/remote/themealdb_client.dart';
 import 'package:food_planner/data/repositories/meal_repository_impl.dart';
 import 'package:food_planner/domain/models/ingredient.dart';
-import 'package:food_planner/domain/result.dart';
 
 import '../fixtures/fixtures.dart';
 
@@ -104,7 +103,7 @@ void main() {
       final repo = repoWith(
         StubAdapter((_) => json(loadFixture('meals_null'))),
       );
-      expect((await repo.lookup('0')).failureOrNull, isA<EmptyFailure>());
+      expect((await repo.lookup('0')).failureOrNull?.isEmpty, isTrue);
     });
 
     test('null meals on a filter gives an empty list', () async {
@@ -118,7 +117,7 @@ void main() {
       final repo = repoWith(
         StubAdapter((_) => json({'error': 'no'}, status: 404)),
       );
-      expect((await repo.random()).failureOrNull, isA<ServerFailure>());
+      expect((await repo.random()).failureOrNull?.isServer, isTrue);
     });
 
     test('timeout maps to NetworkFailure after one retry', () async {
@@ -129,7 +128,7 @@ void main() {
         ),
       );
       final r = await repoWith(adapter).random();
-      expect(r.failureOrNull, isA<NetworkFailure>());
+      expect(r.failureOrNull?.isNetwork, isTrue);
       expect(adapter.calls, 2); // one retry for transient GET failures
     });
 
@@ -145,7 +144,7 @@ void main() {
           ),
         ),
       );
-      expect((await repo.categories()).failureOrNull, isA<ParseFailure>());
+      expect((await repo.categories()).failureOrNull?.isParse, isTrue);
     });
 
     test(

@@ -84,7 +84,7 @@ void main() {
       expect((await favorites.getAll('uid-mina@example.com')), isNotEmpty);
 
       // "Airplane mode": every network call now fails.
-      meals.failure = const NetworkFailure();
+      meals.failure = const Failure.network();
 
       await tester.tap(find.text('Favorites').last);
       await tester.pumpAndSettle();

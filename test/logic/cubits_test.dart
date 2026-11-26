@@ -99,14 +99,14 @@ void main() {
       final repo = FakeMealRepository();
       await build(repo).load();
       clock.current = DateTime(2026, 11, 22);
-      repo.failure = const NetworkFailure();
+      repo.failure = const Failure.network();
       final cubit = build(repo);
       await cubit.load();
       expect(cubit.state, isA<ViewData<Meal>>());
     });
 
     test('offline with no cache shows an error', () async {
-      final repo = FakeMealRepository(failure: const NetworkFailure());
+      final repo = FakeMealRepository(failure: const Failure.network());
       final cubit = build(repo);
       await cubit.load();
       expect(cubit.state, isA<ViewError<Meal>>());
@@ -146,10 +146,10 @@ void main() {
     test(
       'failure keeps loaded meals and exposes the failure for retry',
       () async {
-        final repo = FakeMealRepository(failure: const NetworkFailure());
+        final repo = FakeMealRepository(failure: const Failure.network());
         final cubit = BrowseFeedCubit(repo);
         await cubit.loadMore();
-        expect(cubit.state.failure, isA<NetworkFailure>());
+        expect(cubit.state.failure?.isNetwork, isTrue);
         expect(cubit.state.hasMore, isTrue);
       },
     );
@@ -249,7 +249,7 @@ void main() {
     );
 
     test('network failure becomes an error state with retry', () async {
-      final repo = FakeMealRepository(failure: const NetworkFailure());
+      final repo = FakeMealRepository(failure: const Failure.network());
       final cubit = SearchCubit(repo, _Areas());
       await cubit.load(SearchMode.ingredients);
       expect(
@@ -300,7 +300,7 @@ void main() {
       );
       await empty.load();
       expect(empty.state.view, isA<ViewEmpty<List<MealSummary>>>());
-      repo.failure = const NetworkFailure();
+      repo.failure = const Failure.network();
       await empty.load();
       expect(empty.state.view, isA<ViewError<List<MealSummary>>>());
       await empty.close();
@@ -365,7 +365,7 @@ void main() {
       'failure shows the friendly message',
       build: () => AuthFormCubit(
         FakeAuthRepository()
-          ..nextFailure = const AuthFailure(
+          ..nextFailure = const Failure.auth(
             AuthErrorKind.wrongPassword,
             'Wrong email or password.',
           ),
@@ -381,7 +381,7 @@ void main() {
       'cancelling Google shows no error',
       build: () => AuthFormCubit(
         FakeAuthRepository()
-          ..nextFailure = const AuthFailure(
+          ..nextFailure = const Failure.auth(
             AuthErrorKind.cancelled,
             'Sign-in was cancelled.',
           ),
@@ -421,7 +421,7 @@ void main() {
     });
 
     test('network error for a non-favorite fails gracefully', () async {
-      final cubit = build(FakeMealRepository(failure: const NetworkFailure()));
+      final cubit = build(FakeMealRepository(failure: const Failure.network()));
       await cubit.load();
       expect(cubit.state.view, isA<ViewError<Meal>>());
       await cubit.close();
@@ -429,7 +429,7 @@ void main() {
 
     test('offline favorite is served from its stored copy', () async {
       await favorites.add('u1', fakeMeals[0]);
-      final cubit = build(FakeMealRepository(failure: const NetworkFailure()));
+      final cubit = build(FakeMealRepository(failure: const Failure.network()));
       await cubit.load();
       expect(cubit.state.view, isA<ViewData<Meal>>());
       expect(cubit.state.fromCache, isTrue);

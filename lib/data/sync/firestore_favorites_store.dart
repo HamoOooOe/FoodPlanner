@@ -21,11 +21,11 @@ class FirestoreFavoritesStore implements CloudFavoritesStore {
       switch (e.code) {
         case 'unavailable':
         case 'deadline-exceeded':
-          throw const NetworkFailure();
+          throw const Failure.network();
         case 'permission-denied':
-          throw const ServerFailure('Permission denied by cloud rules.');
+          throw const Failure.server('Permission denied by cloud rules.');
         default:
-          throw const ServerFailure('Cloud sync failed.');
+          throw const Failure.server('Cloud sync failed.');
       }
     }
   }
