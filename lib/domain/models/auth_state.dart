@@ -1,8 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 import 'app_user.dart';
-
-enum AuthStatus { unknown, authenticated, guest, unauthenticated }
+import 'auth_status.dart';
 
 class AuthState extends Equatable {
   const AuthState._(this.status, this.user);
