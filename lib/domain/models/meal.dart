@@ -2,45 +2,8 @@ import 'dart:convert';
 
 import 'package:equatable/equatable.dart';
 
-const _mealDbImages = 'https://www.themealdb.com/images';
-
-/// One ingredient line of a meal (name + optional measure).
-class Ingredient extends Equatable {
-  const Ingredient({required this.name, this.measure = ''});
-
-  final String name;
-  final String measure;
-
-  /// Image variants: `''` (full), `small`, `medium`, `large`.
-  /// Names use underscores for spaces and keep their original casing.
-  String imageUrl({String size = 'small'}) {
-    final file = name.trim().replaceAll(' ', '_');
-    final suffix = size.isEmpty ? '' : '-$size';
-    return '$_mealDbImages/ingredients/${Uri.encodeComponent(file)}$suffix.png';
-  }
-
-  Map<String, dynamic> toJson() => {'name': name, 'measure': measure};
-
-  factory Ingredient.fromJson(Map<String, dynamic> json) => Ingredient(
-    name: (json['name'] ?? '') as String,
-    measure: (json['measure'] ?? '') as String,
-  );
-
-  @override
-  List<Object?> get props => [name, measure];
-}
-
-/// Light item returned by filter endpoints.
-class MealSummary extends Equatable {
-  const MealSummary({required this.id, required this.name, this.thumb = ''});
-
-  final String id;
-  final String name;
-  final String thumb;
-
-  @override
-  List<Object?> get props => [id, name, thumb];
-}
+import 'ingredient.dart';
+import 'meal_summary.dart';
 
 /// Full meal as returned by lookup / random / search.
 class Meal extends Equatable {
@@ -106,44 +69,4 @@ class Meal extends Equatable {
     youtube,
     ingredients,
   ];
-}
-
-class MealCategory extends Equatable {
-  const MealCategory({
-    required this.id,
-    required this.name,
-    this.thumb = '',
-    this.description = '',
-  });
-
-  final String id;
-  final String name;
-  final String thumb;
-  final String description;
-
-  @override
-  List<Object?> get props => [id, name, thumb, description];
-}
-
-class Area extends Equatable {
-  const Area(this.name);
-
-  final String name;
-
-  @override
-  List<Object?> get props => [name];
-}
-
-/// An ingredient entry in the global ingredient list (search by ingredient).
-class IngredientItem extends Equatable {
-  const IngredientItem({required this.name, this.description = ''});
-
-  final String name;
-  final String description;
-
-  String imageUrl({String size = 'small'}) =>
-      Ingredient(name: name).imageUrl(size: size);
-
-  @override
-  List<Object?> get props => [name, description];
 }

@@ -6,7 +6,7 @@ import '../../../core/router/routes.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/view_state.dart';
 import '../../../core/widgets/states.dart';
-import '../../../domain/models/meal.dart';
+import '../../../domain/models/meal_category.dart';
 import '../home_cubits.dart';
 
 /// Horizontal scrolling row for meal categories.

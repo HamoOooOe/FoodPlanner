@@ -8,6 +8,7 @@ import 'package:food_planner/core/prefs/preference_manager.dart';
 import 'package:food_planner/core/view_state.dart';
 import 'package:food_planner/domain/fakes/fakes.dart';
 import 'package:food_planner/domain/models/meal.dart';
+import 'package:food_planner/domain/models/meal_summary.dart';
 import 'package:food_planner/domain/models/app_user.dart';
 import 'package:food_planner/domain/models/auth_state.dart';
 import 'package:food_planner/domain/result.dart';
@@ -65,8 +66,12 @@ void main() {
       clock = FixedClock(DateTime(2026, 11, 20, 9));
     });
 
-    MealOfDayCubit build(FakeMealRepository repo) =>
-        MealOfDayCubit(repo, prefManager, clock: clock, scheduleRollover: false);
+    MealOfDayCubit build(FakeMealRepository repo) => MealOfDayCubit(
+      repo,
+      prefManager,
+      clock: clock,
+      scheduleRollover: false,
+    );
 
     test('same day returns the same meal (random called once)', () async {
       final repo = FakeMealRepository();

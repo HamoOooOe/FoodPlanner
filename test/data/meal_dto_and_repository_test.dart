@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:food_planner/data/remote/meal_dto.dart';
 import 'package:food_planner/data/remote/themealdb_client.dart';
 import 'package:food_planner/data/repositories/meal_repository_impl.dart';
-import 'package:food_planner/domain/models/meal.dart';
+import 'package:food_planner/domain/models/ingredient.dart';
 import 'package:food_planner/domain/result.dart';
 
 import '../fixtures/fixtures.dart';

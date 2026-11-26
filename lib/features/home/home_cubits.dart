@@ -8,6 +8,7 @@ import '../../core/clock.dart';
 import '../../core/prefs/preference_manager.dart';
 import '../../core/view_state.dart';
 import '../../domain/models/meal.dart';
+import '../../domain/models/meal_category.dart';
 import '../../domain/models/planned_meal.dart';
 import '../../domain/repositories/repositories.dart';
 import '../../domain/result.dart';

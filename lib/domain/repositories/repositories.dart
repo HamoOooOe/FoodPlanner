@@ -1,6 +1,10 @@
 import '../models/app_user.dart';
 import '../models/auth_state.dart';
+import '../models/area.dart';
+import '../models/ingredient_item.dart';
 import '../models/meal.dart';
+import '../models/meal_category.dart';
+import '../models/meal_summary.dart';
 import '../models/planned_meal.dart';
 import '../result.dart';
 

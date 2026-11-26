@@ -6,7 +6,7 @@ import 'package:food_planner/core/auth/logout_flow.dart';
 import 'package:food_planner/core/widgets/meal_card.dart';
 import 'package:food_planner/core/widgets/states.dart';
 import 'package:food_planner/domain/fakes/fakes.dart';
-import 'package:food_planner/domain/models/meal.dart';
+import 'package:food_planner/domain/models/meal_summary.dart';
 import 'package:food_planner/domain/models/auth_state.dart';
 import 'package:food_planner/domain/repositories/repositories.dart';
 import 'package:food_planner/features/favorites/favorite_toggle_button.dart';

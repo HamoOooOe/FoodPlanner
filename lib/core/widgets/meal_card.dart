@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../domain/models/meal.dart';
+import '../../domain/models/meal_summary.dart';
 import '../../features/favorites/favorite_toggle_button.dart';
 import '../router/routes.dart';
 import '../theme/app_theme.dart';

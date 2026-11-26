@@ -4,7 +4,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../core/view_state.dart';
-import '../../domain/models/meal.dart';
+import '../../domain/models/meal_summary.dart';
 import '../../domain/repositories/repositories.dart';
 
 enum MealListType {
