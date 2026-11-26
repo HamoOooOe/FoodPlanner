@@ -26,44 +26,39 @@ enum AuthErrorKind {
 
 /// Unified failure representation across repositories.
 class Failure extends Equatable implements Exception {
-  const Failure({
-    required this.type,
-    required this.message,
-    this.authKind,
-  });
+  const Failure({required this.type, required this.message, this.authKind});
+  final FailureType type;
+  final String message;
+  final AuthErrorKind? authKind;
 
   const Failure.network([String message = 'No internet connection.'])
-      : this(type: FailureType.network, message: message);
+    : this(type: FailureType.network, message: message);
 
   const Failure.server([String message = 'The server had a problem.'])
-      : this(type: FailureType.server, message: message);
+    : this(type: FailureType.server, message: message);
 
   const Failure.empty([String message = 'Nothing found.'])
-      : this(type: FailureType.empty, message: message);
+    : this(type: FailureType.empty, message: message);
 
   const Failure.parse([String message = 'Unexpected data received.'])
-      : this(type: FailureType.parse, message: message);
+    : this(type: FailureType.parse, message: message);
 
   const Failure.storage([String message = 'Could not save data.'])
-      : this(type: FailureType.storage, message: message);
+    : this(type: FailureType.storage, message: message);
 
   const Failure.guest([String message = 'Sign in to use this feature.'])
-      : this(type: FailureType.guest, message: message);
+    : this(type: FailureType.guest, message: message);
 
   const Failure.duplicate([String message = 'Already added.'])
-      : this(type: FailureType.duplicate, message: message);
+    : this(type: FailureType.duplicate, message: message);
 
   const Failure.validation([String message = 'Invalid value.'])
-      : this(type: FailureType.validation, message: message);
+    : this(type: FailureType.validation, message: message);
 
   const Failure.auth(
     AuthErrorKind kind, [
     String message = 'Authentication error.',
-  ])  : this(type: FailureType.auth, message: message, authKind: kind);
-
-  final FailureType type;
-  final String message;
-  final AuthErrorKind? authKind;
+  ]) : this(type: FailureType.auth, message: message, authKind: kind);
 
   bool get isNetwork => type == FailureType.network;
   bool get isServer => type == FailureType.server;

@@ -12,7 +12,6 @@ class SyncStatus {
   final DateTime? lastSyncedAt;
   final String? message;
 
-  /// True when a change is waiting for connectivity.
   final bool pending;
 
   SyncStatus copyWith({

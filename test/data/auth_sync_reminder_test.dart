@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:food_planner/core/clock.dart';
-import 'package:food_planner/data/auth/auth_constants.dart';
+import 'package:food_planner/data/auth/auth_error_mapper.dart';
 import 'package:food_planner/data/auth/local_auth_backend.dart';
 import 'package:food_planner/data/local/app_database.dart';
 import 'package:food_planner/data/local/daos/favorites_dao.dart';
@@ -100,18 +100,12 @@ void main() {
         email: 'a@example.com',
         password: 'nope-nope',
       );
-      expect(
-        wrong.failureOrNull?.authKind,
-        AuthErrorKind.wrongPassword,
-      );
+      expect(wrong.failureOrNull?.authKind, AuthErrorKind.wrongPassword);
       final missing = await repo.signIn(
         email: 'x@example.com',
         password: 'password1',
       );
-      expect(
-        missing.failureOrNull?.authKind,
-        AuthErrorKind.userNotFound,
-      );
+      expect(missing.failureOrNull?.authKind, AuthErrorKind.userNotFound);
     });
 
     test('duplicate email is rejected', () async {
@@ -197,10 +191,7 @@ void main() {
 
     test('guest is rejected before any call', () async {
       expect((await sync.backup('')).failureOrNull?.isGuest, isTrue);
-      expect(
-        (await sync.restoreIfEmpty('')).failureOrNull?.isGuest,
-        isTrue,
-      );
+      expect((await sync.restoreIfEmpty('')).failureOrNull?.isGuest, isTrue);
       expect(cloud.data, isEmpty);
     });
 

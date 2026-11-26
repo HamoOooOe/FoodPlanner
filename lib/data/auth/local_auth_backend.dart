@@ -7,7 +7,7 @@ import '../../domain/models/app_user.dart';
 import '../storage/secure_store.dart';
 import 'auth_backend.dart';
 import 'auth_backend_exception.dart';
-import 'auth_constants.dart';
+import '../../core/constants/auth_constants.dart';
 
 /// Offline development fallback used only when Firebase is not configured.
 /// Accounts live in secure storage as a salted SHA-256 hash.
