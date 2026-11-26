@@ -5,7 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../core/view_state.dart';
 import '../../domain/models/meal.dart';
-import '../../domain/models/user_and_plan.dart';
+import '../../domain/models/planned_meal.dart';
 import '../../domain/repositories/repositories.dart';
 import '../../domain/result.dart';
 import '../search/search_cubit.dart';

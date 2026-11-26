@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../domain/models/user_and_plan.dart';
+import '../../domain/models/auth_state.dart';
 import '../../domain/repositories/repositories.dart';
 
 /// Exposes the [AuthState] to the UI and the router.

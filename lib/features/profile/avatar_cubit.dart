@@ -8,7 +8,7 @@ import 'package:path_provider/path_provider.dart';
 
 import '../../core/prefs/preference_manager.dart';
 
-import '../../domain/models/user_and_plan.dart';
+import '../../domain/models/auth_state.dart';
 import '../../domain/repositories/repositories.dart';
 
 /// Where a user's avatar path is remembered.

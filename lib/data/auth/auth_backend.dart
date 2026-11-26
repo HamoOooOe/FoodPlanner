@@ -1,4 +1,4 @@
-import '../../domain/models/user_and_plan.dart';
+import '../../domain/models/app_user.dart';
 
 /// The identity provider contract behind [AuthRepositoryImpl].
 abstract class AuthBackend {

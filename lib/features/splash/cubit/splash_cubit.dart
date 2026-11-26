@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/router/routes.dart';
-import '../../../domain/models/user_and_plan.dart';
+import '../../../domain/models/auth_state.dart';
 import '../../../domain/repositories/repositories.dart';
 
 class SplashCubit extends Cubit<String?> {

@@ -1,5 +1,7 @@
+import '../models/app_user.dart';
+import '../models/auth_state.dart';
 import '../models/meal.dart';
-import '../models/user_and_plan.dart';
+import '../models/planned_meal.dart';
 import '../result.dart';
 
 abstract class MealRepository {

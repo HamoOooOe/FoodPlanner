@@ -1,7 +1,9 @@
 import 'dart:async';
 
 import '../models/meal.dart';
-import '../models/user_and_plan.dart';
+import '../models/app_user.dart';
+import '../models/auth_state.dart';
+import '../models/planned_meal.dart';
 import '../repositories/repositories.dart';
 import '../result.dart';
 

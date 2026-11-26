@@ -7,7 +7,7 @@ import 'package:food_planner/core/widgets/meal_card.dart';
 import 'package:food_planner/core/widgets/states.dart';
 import 'package:food_planner/domain/fakes/fakes.dart';
 import 'package:food_planner/domain/models/meal.dart';
-import 'package:food_planner/domain/models/user_and_plan.dart';
+import 'package:food_planner/domain/models/auth_state.dart';
 import 'package:food_planner/domain/repositories/repositories.dart';
 import 'package:food_planner/features/favorites/favorite_toggle_button.dart';
 import 'package:food_planner/features/meal_details/widgets/instructions_section.dart';

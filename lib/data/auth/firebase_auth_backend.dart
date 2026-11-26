@@ -1,7 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart' as fb;
 import 'package:google_sign_in/google_sign_in.dart';
 
-import '../../domain/models/user_and_plan.dart';
+import '../../domain/models/app_user.dart';
 import 'auth_backend.dart';
 import 'auth_backend_exception.dart';
 import 'auth_constants.dart';
