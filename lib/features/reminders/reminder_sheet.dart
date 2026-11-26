@@ -8,12 +8,9 @@ import '../../core/theme/app_theme.dart';
 import '../../domain/models/planned_meal.dart';
 import '../../domain/repositories/planner_repository.dart';
 import '../../domain/services/reminder_service.dart';
-import 'reminder_cubit.dart';
-
+import 'bloc/reminder_cubit.dart';
 const _explainedKey = 'reminder_permission_explained';
-
-/// Asks for the notification permission at the moment of the first reminder,
-/// with a short explanation. Returns true when reminders can be delivered.
+ 
 Future<bool> ensureNotificationPermission(BuildContext context) async {
   final permission = context.read<NotificationPermission>();
   final prefManager = context.read<PreferenceManager>();

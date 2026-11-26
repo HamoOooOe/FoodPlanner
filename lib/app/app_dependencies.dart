@@ -29,8 +29,8 @@ import '../domain/repositories/sync_repository.dart';
 import '../domain/services/reminder_service.dart';
 import '../features/meal_details/widgets/video_section.dart' show VideoBuilder;
 import '../features/profile/avatar_cubit.dart';
-import '../features/reminders/reminder_cubit.dart';
-import '../features/search/search_cubit.dart';
+import '../features/reminders/bloc/reminder_cubit.dart';
+import '../features/search/cubit/search_cubit.dart';
 
 /// Everything the app needs, built once and handed down with constructor
 /// injection (RepositoryProvider / BlocProvider). No static singletons.

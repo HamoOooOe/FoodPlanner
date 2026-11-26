@@ -9,10 +9,8 @@ class PlannedMeal extends Equatable {
     required this.day,
     this.reminderAt,
   });
-
   final int id;
   final Meal meal;
-
   final DateTime day;
   final DateTime? reminderAt;
 

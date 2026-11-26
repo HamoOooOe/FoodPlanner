@@ -11,7 +11,7 @@ import '../../domain/repositories/favorites_repository.dart';
 import '../../domain/repositories/meal_repository.dart';
 import '../../domain/repositories/planner_repository.dart';
 import '../../domain/result.dart';
-import '../search/search_cubit.dart';
+import '../search/cubit/search_cubit.dart';
 import 'instruction_parser.dart';
 import '../../domain/models/planned_meal.dart';
 

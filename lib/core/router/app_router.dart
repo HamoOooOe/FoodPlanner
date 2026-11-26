@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:food_planner/features/search/screen/search_screen.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../domain/models/auth_state.dart';
@@ -16,7 +17,6 @@ import '../../features/meal_list/meal_list_screen.dart';
 import '../../features/options/about_screen.dart';
 import '../../features/planner/calendar_screen.dart';
 import '../../features/profile/profile_screen.dart';
-import '../../features/search/search_screen.dart';
 import '../../features/splash/screen/splash_screen.dart';
 import '../auth/auth_cubit.dart';
 import '../theme/theme_gallery.dart';

@@ -14,8 +14,8 @@ import '../domain/repositories/sync_repository.dart';
 import '../domain/services/reminder_service.dart';
 import '../features/favorites/favorites_cubit.dart';
 import '../features/profile/avatar_cubit.dart';
-import '../features/reminders/reminder_cubit.dart';
-import '../features/search/search_cubit.dart';
+import '../features/reminders/bloc/reminder_cubit.dart';
+import '../features/search/cubit/search_cubit.dart';
 import '../features/sync/sync_cubit.dart';
 import 'app_dependencies.dart';
 

@@ -225,7 +225,6 @@ class ErrorState extends StatelessWidget {
   }
 }
 
-/// One-line error with Retry, for short strips (e.g. the category row).
 class InlineError extends StatelessWidget {
   const InlineError({super.key, required this.message, required this.onRetry});
 
