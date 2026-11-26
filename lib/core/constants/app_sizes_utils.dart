@@ -11,12 +11,4 @@ abstract final class AppSizesUtils {
   static double sizeW(double size) => size.w;
   static double fontSize(double size) => size.sp;
   static double radius(double size) => size.r;
-
-  // Screen metrics getters
-  static double get screenWidth => ScreenUtilPlus().screenWidth;
-  static double get screenHeight => ScreenUtilPlus().screenHeight;
-  static double get statusBarHeight => ScreenUtilPlus().statusBarHeight;
-  static double get bottomBarHeight => ScreenUtilPlus().bottomBarHeight;
 }
-
-
