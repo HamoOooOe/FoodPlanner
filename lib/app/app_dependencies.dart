@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:shared_preferences/src/shared_preferences_legacy.dart';
 
 import '../core/auth/logout_flow.dart';
 import '../core/prefs/preference_manager.dart';
@@ -108,7 +109,7 @@ class AppDependencies {
     PlannerRepository? planner,
     SyncRepository? sync,
     ConnectivitySource? connectivity,
-    Clock clock = const Clock(),
+    Clock clock = const Clock(), required SharedPreferences prefs,
   }) => AppDependencies(
     prefManager: prefManager,
     auth: auth ?? FakeAuthRepository(),
