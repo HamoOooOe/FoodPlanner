@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/states.dart';
-import '../../../domain/models/meal.dart';
+import '../../../domain/models/ingredient.dart';
 import 'expandable_list_section.dart';
 
 class IngredientsSection extends StatelessWidget {

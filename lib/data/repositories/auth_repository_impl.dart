@@ -1,7 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
 
-import '../../domain/models/user_and_plan.dart';
+import '../../domain/models/app_user.dart';
+import '../../domain/models/auth_state.dart';
 import '../../domain/repositories/repositories.dart';
 import '../../domain/result.dart';
 import '../auth/auth_backend.dart';

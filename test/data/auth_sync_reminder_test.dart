@@ -9,8 +9,8 @@ import 'package:food_planner/data/repositories/sync_repository_impl.dart';
 import 'package:food_planner/data/storage/secure_store.dart';
 import 'package:food_planner/data/sync/cloud_favorites_store.dart';
 import 'package:food_planner/domain/fakes/fakes.dart';
+import 'package:food_planner/domain/models/auth_status.dart';
 import 'package:food_planner/domain/models/meal.dart';
-import 'package:food_planner/domain/models/user_and_plan.dart';
 import 'package:food_planner/domain/repositories/repositories.dart';
 import 'package:food_planner/domain/result.dart';
 

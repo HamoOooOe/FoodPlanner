@@ -4,8 +4,8 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../core/connectivity/connectivity_cubit.dart';
+import '../../domain/models/auth_state.dart';
 import '../../domain/models/meal.dart';
-import '../../domain/models/user_and_plan.dart';
 import '../../domain/repositories/repositories.dart';
 import '../../domain/result.dart';
 

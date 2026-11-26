@@ -3,7 +3,7 @@ import 'dart:math';
 
 import 'package:crypto/crypto.dart';
 
-import '../../domain/models/user_and_plan.dart';
+import '../../domain/models/app_user.dart';
 import '../storage/secure_store.dart';
 import 'auth_backend.dart';
 

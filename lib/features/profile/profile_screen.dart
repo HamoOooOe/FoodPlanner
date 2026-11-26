@@ -6,7 +6,7 @@ import '../../core/auth/auth_cubit.dart';
 import '../../core/auth/logout_flow.dart';
 import '../../core/router/routes.dart';
 import '../../core/theme/app_theme.dart';
-import '../../domain/models/user_and_plan.dart';
+import '../../domain/models/auth_state.dart';
 import '../sync/sync_status_card.dart';
 import 'avatar_cubit.dart';
 import 'user_avatar.dart';

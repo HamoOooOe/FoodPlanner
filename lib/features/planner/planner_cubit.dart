@@ -4,7 +4,8 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../core/clock.dart';
-import '../../domain/models/user_and_plan.dart';
+import '../../domain/models/auth_state.dart';
+import '../../domain/models/planned_meal.dart';
 import '../../domain/repositories/repositories.dart';
 
 /// First day of the week containing [d]. The week starts on Saturday (D6).

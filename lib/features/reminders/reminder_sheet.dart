@@ -5,7 +5,7 @@ import 'package:intl/intl.dart';
 import '../../core/clock.dart';
 import '../../core/prefs/preference_manager.dart';
 import '../../core/theme/app_theme.dart';
-import '../../domain/models/user_and_plan.dart';
+import '../../domain/models/planned_meal.dart';
 import '../../domain/repositories/repositories.dart';
 import 'reminder_cubit.dart';
 

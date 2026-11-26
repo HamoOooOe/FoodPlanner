@@ -4,7 +4,7 @@ import 'package:food_planner/data/local/app_database.dart';
 import 'package:food_planner/data/repositories/favorites_repository_impl.dart';
 import 'package:food_planner/data/repositories/planner_repository_impl.dart';
 import 'package:food_planner/domain/fakes/fakes.dart';
-import 'package:food_planner/domain/models/user_and_plan.dart';
+import 'package:food_planner/domain/models/planned_meal.dart';
 import 'package:food_planner/domain/result.dart';
 
 void main() {

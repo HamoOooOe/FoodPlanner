@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../data/reminders/notification_helper.dart';
-import '../../domain/models/user_and_plan.dart';
+import '../../domain/models/planned_meal.dart';
 import '../../domain/repositories/repositories.dart';
 import '../../domain/result.dart';
 

@@ -1,7 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:food_planner/core/router/routes.dart';
-import 'package:food_planner/domain/models/user_and_plan.dart';
 import 'package:food_planner/domain/repositories/repositories.dart';
+
+import '../../../../domain/models/auth_state.dart';
+import '../../../../domain/models/auth_status.dart';
 
 class SplashCubit extends Cubit<String?> {
   SplashCubit(

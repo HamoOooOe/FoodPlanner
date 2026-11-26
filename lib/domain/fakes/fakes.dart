@@ -1,7 +1,14 @@
 import 'dart:async';
 
+import '../models/app_user.dart';
+import '../models/area.dart';
+import '../models/auth_state.dart';
+import '../models/ingredient.dart';
+import '../models/ingredient_item.dart';
 import '../models/meal.dart';
-import '../models/user_and_plan.dart';
+import '../models/meal_category.dart';
+import '../models/meal_summary.dart';
+import '../models/planned_meal.dart';
 import '../repositories/repositories.dart';
 import '../result.dart';
 
@@ -22,13 +29,13 @@ const fakeMeals = <Meal>[
   ),
   Meal(
     id: '52771',
-    name: 'Spicy Arrabiata Penne',
+    name: 'Spicy Arabia Penne',
     thumb: 'https://www.themealdb.com/images/media/meals/ustsqw1468250014.jpg',
     category: 'Vegetarian',
     area: 'Italian',
     instructions: 'Boil the pasta.\nMake the sauce.\nCombine.',
     ingredients: [
-      Ingredient(name: 'Penne Rigate', measure: '1 pound'),
+      Ingredient(name: 'Penne Frigate', measure: '1 pound'),
       Ingredient(name: 'Garlic', measure: '3 cloves'),
     ],
   ),

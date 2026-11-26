@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:drift/drift.dart';
 
+import '../../domain/models/ingredient.dart';
 import '../../domain/models/meal.dart';
 import '../../domain/repositories/repositories.dart';
 import '../../domain/result.dart';

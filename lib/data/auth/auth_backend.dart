@@ -1,4 +1,4 @@
-import '../../domain/models/user_and_plan.dart';
+import '../../domain/models/app_user.dart';
 
 export 'auth_backend_exception.dart';
 export 'auth_constants.dart';

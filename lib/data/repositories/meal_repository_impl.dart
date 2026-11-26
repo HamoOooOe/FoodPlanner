@@ -1,6 +1,10 @@
 import 'package:dio/dio.dart';
 
+import '../../domain/models/area.dart';
+import '../../domain/models/ingredient_item.dart';
 import '../../domain/models/meal.dart';
+import '../../domain/models/meal_category.dart';
+import '../../domain/models/meal_summary.dart';
 import '../../domain/repositories/repositories.dart';
 import '../../domain/result.dart';
 import '../remote/meal_dto.dart';
