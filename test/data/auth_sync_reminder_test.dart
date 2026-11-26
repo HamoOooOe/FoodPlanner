@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:food_planner/core/clock.dart';
+import 'package:food_planner/core/constants/auth_constants.dart';
 import 'package:food_planner/data/auth/auth_error_mapper.dart';
 import 'package:food_planner/data/auth/local_auth_backend.dart';
 import 'package:food_planner/data/local/app_database.dart';
@@ -135,10 +136,10 @@ void main() {
           email: 'a@example.com',
           password: 'password1',
         );
-        expect(store.data.containsKey(AuthRepositoryImpl.guestKey), isFalse);
+        expect(store.data.containsKey(AuthConstants.guestKey), isFalse);
         await restarted.signOut();
         expect(restarted.currentState.status, AuthStatus.unauthenticated);
-        expect(store.data.containsKey(AuthRepositoryImpl.userKey), isFalse);
+        expect(store.data.containsKey(AuthConstants.userKey), isFalse);
       },
     );
 

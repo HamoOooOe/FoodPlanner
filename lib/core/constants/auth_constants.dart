@@ -7,6 +7,8 @@ abstract final class AuthConstants {
   // Storage keys
   static const localSessionKey = 'local_auth_session';
   static const localAccountsKey = 'local_auth_accounts';
+  static const guestKey = 'is_guest';
+  static const userKey = 'user_snapshot';
 
   // Firebase & Auth Error Codes
   static const wrongPassword = 'wrong-password';

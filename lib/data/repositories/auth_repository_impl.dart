@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import '../../core/constants/auth_constants.dart';
 import '../../domain/models/app_user.dart';
 import '../../domain/models/auth_state.dart';
 import '../../domain/repositories/auth_repository.dart';
@@ -17,8 +18,6 @@ class AuthRepositoryImpl implements AuthRepository {
 
   final AuthBackend _backend;
   final SecureStore _store;
-  static const guestKey = 'is_guest';
-  static const userKey = 'user_snapshot';
 
   AuthState _state = const AuthState.unknown();
   final _controller = StreamController<AuthState>.broadcast();
@@ -46,9 +45,9 @@ class AuthRepositoryImpl implements AuthRepository {
       user = null;
     }
     if (user != null) {
-      await _store.write(userKey, jsonEncode(user.toJson()));
+      await _store.write(AuthConstants.userKey, jsonEncode(user.toJson()));
       _emit(AuthState.authenticated(user));
-    } else if (await _store.read(guestKey) == 'true') {
+    } else if (await _store.read(AuthConstants.guestKey) == 'true') {
       _emit(const AuthState.guest());
     } else {
       _emit(const AuthState.unauthenticated());
@@ -59,14 +58,14 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<Result<AppUser>> _run(Future<AppUser> Function() call) async {
     try {
       final user = await call();
-      await _store.delete(guestKey);
-      await _store.write(userKey, jsonEncode(user.toJson()));
+      await _store.delete(AuthConstants.guestKey);
+      await _store.write(AuthConstants.userKey, jsonEncode(user.toJson()));
       _emit(AuthState.authenticated(user));
       return Result.ok(user);
     } on AuthBackendException catch (e) {
       return Result.err(mapAuthErrorCode(e.code));
     } catch (_) {
-      return Result.err(mapAuthErrorCode('unknown'));
+      return Result.err(mapAuthErrorCode(AuthConstants.unknown));
     }
   }
 
@@ -88,7 +87,7 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<void> continueAsGuest() async {
-    await _store.write(guestKey, 'true');
+    await _store.write(AuthConstants.guestKey, 'true');
     _emit(const AuthState.guest());
   }
 
@@ -99,8 +98,8 @@ class AuthRepositoryImpl implements AuthRepository {
     } catch (_) {
       // Local session is cleared regardless.
     }
-    await _store.delete(guestKey);
-    await _store.delete(userKey);
+    await _store.delete(AuthConstants.guestKey);
+    await _store.delete(AuthConstants.userKey);
     _emit(const AuthState.unauthenticated());
   }
 }
