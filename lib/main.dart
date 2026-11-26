@@ -1,9 +1,11 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:workmanager/workmanager.dart';
 
 import 'app/app_dependencies.dart';
 import 'app/food_planner_app.dart';
+import 'core/constants/app_sizes_utils.dart';
 import 'core/prefs/preference_manager.dart';
 import 'data/reminders/reminder_service_impl.dart';
 import 'firebase_options.dart';
@@ -34,10 +36,18 @@ Future<void> main() async {
   final prefManager = await PreferenceManager.init();
 
   runApp(
-    FoodPlannerApp(
-      deps: AppDependencies.production(
-        prefManager: prefManager,
-        firebaseReady: firebaseReady,
+    ScreenUtilPlusInit(
+      designSize: const Size(
+        AppSizesUtils.designWidth,
+        AppSizesUtils.designHeight,
+      ),
+      minTextAdapt: true,
+      splitScreenMode: true,
+      builder: (context, child) => FoodPlannerApp(
+        deps: AppDependencies.production(
+          prefManager: prefManager,
+          firebaseReady: firebaseReady,
+        ),
       ),
     ),
   );
