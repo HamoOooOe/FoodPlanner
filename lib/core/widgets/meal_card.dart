@@ -6,6 +6,7 @@ import '../../features/favorites/favorite_toggle_button.dart';
 import '../router/routes.dart';
 import '../theme/app_theme.dart';
 import 'app_network_image.dart';
+import '../constants/app_sizes_utils.dart';
 
 enum MealCardVariant { hero, row, tile }
 

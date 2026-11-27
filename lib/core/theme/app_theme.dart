@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../constants/app_sizes_utils.dart';
+
 /// Design tokens. No hard-coded colors outside this file.
 class AppColors {
   const AppColors._();
@@ -10,33 +12,6 @@ class AppColors {
   static const onScrim = Color(0xFFFFFFFF);
   static const success = Color(0xFF2E7D32);
   static const heart = Color(0xFFE53935);
-}
-
-class AppSpacing {
-  const AppSpacing._();
-
-  static const double xs = 4;
-  static const double sm = 8;
-  static const double md = 12;
-  static const double lg = 16;
-  static const double xl = 24;
-  static const double xxl = 32;
-
-  /// Minimum touch target (dp).
-  static const double minTarget = 48;
-}
-
-class AppRadius {
-  const AppRadius._();
-
-  static const double sm = 8;
-  static const double md = 12;
-  static const double lg = 20;
-  static const double pill = 999;
-
-  static BorderRadius get card => BorderRadius.circular(md);
-  static BorderRadius get sheet =>
-      const BorderRadius.vertical(top: Radius.circular(lg));
 }
 
 class AppTextStyles {

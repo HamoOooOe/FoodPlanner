@@ -3,10 +3,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
-import '../../core/router/routes.dart';
-import '../../core/theme/app_theme.dart';
-import '../../domain/models/sync_phase.dart';
-import 'sync_cubit.dart';
+import '../../../core/constants/app_sizes_utils.dart';
+import '../../../core/router/routes.dart';
+import '../../../domain/models/sync_phase.dart';
+import '../sync_cubit.dart';
 
 /// Idle / syncing / last synced / error with Retry / guest variants.
 class SyncStatusCard extends StatelessWidget {

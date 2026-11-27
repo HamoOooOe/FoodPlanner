@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/theme/app_theme.dart';
+import '../../../core/constants/app_sizes_utils.dart';
 
 /// Renders accessible error banner with theme styling.
 class AuthErrorBox extends StatelessWidget {

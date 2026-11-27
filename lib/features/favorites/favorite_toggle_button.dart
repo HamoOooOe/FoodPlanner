@@ -11,6 +11,7 @@ import '../../domain/models/auth_state.dart';
 import '../../domain/repositories/favorites_repository.dart';
 import '../../domain/repositories/meal_repository.dart';
 import '../../domain/result.dart';
+import '../../core/constants/app_sizes_utils.dart';
 
 /// Yes / No confirmation before removing a favorite. Returns `true` on Yes.
 Future<bool> confirmRemoveFavorite(

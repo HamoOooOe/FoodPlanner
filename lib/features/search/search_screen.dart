@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/router/routes.dart';
-import '../../core/theme/app_theme.dart';
 import '../../core/view_state.dart';
 import '../../core/widgets/app_network_image.dart';
 import '../../core/widgets/app_search_field.dart';
@@ -13,6 +12,7 @@ import '../../core/widgets/error_state.dart';
 import '../../domain/repositories/meal_repository.dart';
 import '../meal_list/meal_list_cubit.dart';
 import 'search_cubit.dart';
+import '../../core/constants/app_sizes_utils.dart';
 
 class SearchScreen extends StatelessWidget {
   const SearchScreen({super.key, this.areaCatalog});

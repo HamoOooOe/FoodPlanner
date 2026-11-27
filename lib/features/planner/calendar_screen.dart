@@ -6,7 +6,6 @@ import 'package:table_calendar/table_calendar.dart';
 
 import '../../core/clock.dart';
 import '../../core/router/routes.dart';
-import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_network_image.dart';
 import '../../core/widgets/app_skeletons.dart';
 import '../../core/widgets/empty_state.dart';
@@ -14,9 +13,10 @@ import '../../domain/models/planned_meal.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../../domain/repositories/planner_repository.dart';
 import '../../domain/services/reminder_service.dart';
-import '../reminders/reminder_sheet.dart';
+import '../reminders/widgets/reminder_sheet.dart';
 import 'plan_actions_cubit.dart';
 import 'planner_cubit.dart';
+import '../../core/constants/app_sizes_utils.dart';
 
 /// Calendar tab and Profile's "Planned Meals" open this same screen.
 class CalendarScreen extends StatelessWidget {

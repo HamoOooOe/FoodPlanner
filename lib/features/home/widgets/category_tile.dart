@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../constants/app_sizes_utils.dart';
-import '../theme/app_theme.dart';
-import 'app_network_image.dart';
+import '../../../core/constants/app_sizes_utils.dart';
+import '../../../core/widgets/app_network_image.dart';
 
 class CategoryTile extends StatelessWidget {
   const CategoryTile({

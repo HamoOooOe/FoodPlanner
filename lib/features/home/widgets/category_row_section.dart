@@ -3,13 +3,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/router/routes.dart';
-import '../../../core/theme/app_theme.dart';
 import '../../../core/view_state.dart';
-import '../../../core/widgets/category_tile.dart';
-import '../../../core/widgets/inline_error.dart';
+import 'category_tile.dart';
+import 'inline_error.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../domain/models/meal_category.dart';
 import '../cubit/categories_cubit.dart';
+import '../../../core/constants/app_sizes_utils.dart';
 
 /// Horizontal scrolling row for meal categories.
 class CategoryRowSection extends StatelessWidget {

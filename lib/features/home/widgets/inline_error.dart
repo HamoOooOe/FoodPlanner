@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../constants/app_sizes_utils.dart';
-import '../theme/app_theme.dart';
+import '../../../core/constants/app_sizes_utils.dart';
 
 /// One-line error with Retry, for short strips (e.g. the category row).
 class InlineError extends StatelessWidget {

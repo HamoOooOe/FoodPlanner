@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../constants/app_sizes_utils.dart';
-import '../theme/app_theme.dart';
 import 'skeleton.dart';
 
 class MealListSkeleton extends StatelessWidget {

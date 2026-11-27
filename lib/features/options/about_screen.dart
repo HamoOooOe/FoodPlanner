@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
-import '../../core/theme/app_theme.dart';
+import '../../core/constants/app_sizes_utils.dart';
 
 const _developers = <(String, String)>[
   ('Mohamed', 'Tech Lead, Setup & Release'),

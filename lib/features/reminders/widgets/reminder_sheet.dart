@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 
-import '../../core/clock.dart';
-import '../../core/prefs/preference_manager.dart';
-import '../../core/theme/app_theme.dart';
-import '../../domain/models/planned_meal.dart';
-import '../../domain/repositories/planner_repository.dart';
-import '../../domain/services/reminder_service.dart';
-import 'reminder_cubit.dart';
+import '../../../core/clock.dart';
+import '../../../core/constants/app_sizes_utils.dart';
+import '../../../core/prefs/preference_manager.dart';
+import '../../../domain/models/planned_meal.dart';
+import '../../../domain/repositories/planner_repository.dart';
+import '../../../domain/services/reminder_service.dart';
+import '../reminder_cubit.dart';
 
 const _explainedKey = 'reminder_permission_explained';
 

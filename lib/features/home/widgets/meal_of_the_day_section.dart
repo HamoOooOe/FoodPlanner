@@ -3,13 +3,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/router/routes.dart';
-import '../../../core/theme/app_theme.dart';
 import '../../../core/view_state.dart';
 import '../../../core/widgets/meal_card.dart';
 import '../../../core/widgets/error_state.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../domain/models/meal.dart';
 import '../cubit/meal_of_day_cubit.dart';
+import '../../../core/constants/app_sizes_utils.dart';
 
 /// Featured meal of the day card.
 class MealOfTheDaySection extends StatelessWidget {

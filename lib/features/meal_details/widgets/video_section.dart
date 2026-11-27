@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:youtube_player_iframe/youtube_player_iframe.dart';
 
-import '../../../core/theme/app_theme.dart';
+import '../../../core/constants/app_sizes_utils.dart';
 
 /// Builds the embedded video; replaced in widget tests (no WebView there).
 typedef VideoBuilder = Widget Function(BuildContext context, String videoId);

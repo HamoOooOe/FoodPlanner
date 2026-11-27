@@ -6,7 +6,7 @@ import '../widgets/error_state.dart';
 import '../widgets/offline_banner.dart';
 import '../widgets/section_header.dart';
 import '../widgets/skeleton.dart';
-import 'app_theme.dart';
+import '../constants/app_sizes_utils.dart';
 
 /// Debug-only gallery of design tokens and UI kit widgets (`/theme-gallery`).
 class ThemeGalleryScreen extends StatelessWidget {

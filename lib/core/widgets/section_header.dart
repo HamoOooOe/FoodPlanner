@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../constants/app_sizes_utils.dart';
-import '../theme/app_theme.dart';
 
 class SectionHeader extends StatelessWidget {
   const SectionHeader(this.title, {super.key, this.trailing});

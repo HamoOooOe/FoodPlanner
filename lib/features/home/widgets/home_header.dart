@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import '../../../core/auth/auth_cubit.dart';
 import '../../../core/constants/app_sizes_utils.dart';
 import '../../../core/router/routes.dart';
-import '../../../core/theme/app_theme.dart';
 import '../../../domain/models/auth_state.dart';
 import '../../profile/user_avatar.dart';
 

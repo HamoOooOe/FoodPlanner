@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/connectivity/connectivity_cubit.dart';
 import '../../core/router/routes.dart';
-import '../../core/theme/app_theme.dart';
 import '../../core/view_state.dart';
 import '../../core/widgets/fade_up.dart';
 import '../../core/widgets/meal_card.dart';
@@ -14,6 +13,7 @@ import '../../core/widgets/empty_state.dart';
 import '../../core/widgets/error_state.dart';
 import '../../domain/repositories/meal_repository.dart';
 import 'meal_list_cubit.dart';
+import '../../core/constants/app_sizes_utils.dart';
 
 /// Route `/meals?type=category|area|ingredient&value=...`
 class MealListScreen extends StatelessWidget {

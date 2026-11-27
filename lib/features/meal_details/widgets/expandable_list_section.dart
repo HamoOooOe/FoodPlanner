@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/theme/app_theme.dart';
+import '../../../core/constants/app_sizes_utils.dart';
 
 class ExpandableListSection<T> extends StatefulWidget {
   const ExpandableListSection({

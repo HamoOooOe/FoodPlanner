@@ -6,6 +6,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/app_network_image.dart';
 import '../../../domain/models/meal.dart';
 import '../../favorites/favorite_toggle_button.dart';
+import '../../../core/constants/app_sizes_utils.dart';
 
 class MealDetailsAppBar extends StatelessWidget {
   const MealDetailsAppBar({super.key, required this.meal});

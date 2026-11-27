@@ -4,13 +4,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/router/routes.dart';
-import '../../core/theme/app_theme.dart';
 import '../../core/validators.dart';
 import '../../core/widgets/custom_text_form_field.dart';
 import '../../domain/repositories/auth_repository.dart';
 import 'auth_form_cubit.dart';
 import 'widgets/auth_error_box.dart';
 import 'widgets/auth_submit_button.dart';
+import '../../core/constants/app_sizes_utils.dart';
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});

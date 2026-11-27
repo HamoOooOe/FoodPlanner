@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/router/routes.dart';
-import '../../core/theme/app_theme.dart';
 import '../../core/view_state.dart';
 import '../../core/widgets/fade_up.dart';
 import '../../core/widgets/meal_card.dart';
@@ -15,6 +14,7 @@ import '../../domain/models/sync_phase.dart';
 import '../sync/sync_cubit.dart';
 import 'favorite_toggle_button.dart';
 import 'favorites_cubit.dart';
+import '../../core/constants/app_sizes_utils.dart';
 
 class FavoritesScreen extends StatelessWidget {
   const FavoritesScreen({super.key});
