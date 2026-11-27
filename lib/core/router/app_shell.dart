@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/options/options_menu.dart';
 import '../connectivity/connectivity_cubit.dart';
-import '../widgets/states.dart';
+import '../widgets/offline_banner.dart';
 
 /// The 5-tab shell: Home, Search, Calendar, Favorites, Profile. Each tab keeps
 /// its state. The options menu and the offline banner live here.

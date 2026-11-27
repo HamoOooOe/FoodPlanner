@@ -8,7 +8,10 @@ import '../../core/theme/app_theme.dart';
 import '../../core/view_state.dart';
 import '../../core/widgets/fade_up.dart';
 import '../../core/widgets/meal_card.dart';
-import '../../core/widgets/states.dart';
+import '../../core/widgets/app_search_field.dart';
+import '../../core/widgets/app_skeletons.dart';
+import '../../core/widgets/empty_state.dart';
+import '../../core/widgets/error_state.dart';
 import '../../domain/repositories/meal_repository.dart';
 import 'meal_list_cubit.dart';
 

@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../../core/router/routes.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../../core/widgets/states.dart';
+import '../../../core/widgets/skeleton.dart';
 
 class MealDetailsSkeleton extends StatelessWidget {
   const MealDetailsSkeleton({super.key, required this.mealId});

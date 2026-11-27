@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../core/connectivity/connectivity_cubit.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/fade_up.dart';
 import '../../../core/widgets/meal_card.dart';
-import '../../../core/widgets/states.dart';
-import '../home_cubits.dart';
+import '../../../core/widgets/empty_state.dart';
+import '../../../core/widgets/error_state.dart';
+import '../../../core/widgets/skeleton.dart';
+import '../cubit/browse_feed_cubit.dart';
+import '../cubit/browse_feed_state.dart';
 
 /// Paginated infinite-scroll list of recipes.
 class BrowseRecipesSection extends StatelessWidget {

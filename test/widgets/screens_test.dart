@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:food_planner/core/router/app_router.dart';
-import 'package:food_planner/core/widgets/states.dart';
+import 'package:food_planner/core/widgets/app_network_image.dart';
 import 'package:food_planner/domain/fakes/fakes.dart';
 import 'package:food_planner/domain/models/auth_state.dart';
 import 'package:food_planner/domain/models/auth_status.dart';

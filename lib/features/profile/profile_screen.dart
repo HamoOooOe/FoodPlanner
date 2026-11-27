@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/auth/auth_cubit.dart';
 import '../../core/auth/logout_flow.dart';
+import '../../core/constants/app_sizes_utils.dart';
 import '../../core/router/routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../domain/models/auth_state.dart';
@@ -34,7 +35,7 @@ class ProfileScreen extends StatelessWidget {
               child: Stack(
                 children: [
                   UserAvatar(
-                    radius: 52,
+                    radius: AppSizesUtils.radius(52),
                     onTap: guest ? null : () => _changePhoto(context),
                   ),
                   if (!guest)

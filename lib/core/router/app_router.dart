@@ -8,7 +8,7 @@ import '../../domain/models/auth_status.dart';
 import '../../features/auth/login_screen.dart';
 import '../../features/auth/signup_screen.dart';
 import '../../features/favorites/favorites_screen.dart';
-import '../../features/home/home_screen.dart';
+import '../../features/home/screen/home_screen.dart';
 import '../../features/meal_details/meal_details_screen.dart';
 import '../../features/meal_details/widgets/video_section.dart' show VideoBuilder;
 import '../../features/meal_list/meal_list_cubit.dart';

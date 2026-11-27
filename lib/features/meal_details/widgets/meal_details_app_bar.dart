@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/router/routes.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../../core/widgets/states.dart';
+import '../../../core/widgets/app_network_image.dart';
 import '../../../domain/models/meal.dart';
 import '../../favorites/favorite_toggle_button.dart';
 

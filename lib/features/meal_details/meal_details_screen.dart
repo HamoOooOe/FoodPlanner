@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../core/view_state.dart';
-import '../../core/widgets/states.dart';
+import '../../core/widgets/empty_state.dart';
+import '../../core/widgets/error_state.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../../domain/repositories/favorites_repository.dart';
 import '../../domain/repositories/meal_repository.dart';

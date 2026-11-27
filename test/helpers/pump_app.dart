@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:food_planner/app/app_dependencies.dart';
 import 'package:food_planner/app/food_planner_app.dart';
 import 'package:food_planner/core/prefs/preference_manager.dart';
-import 'package:food_planner/core/widgets/states.dart';
+import 'package:food_planner/core/widgets/app_network_image.dart';
 import 'package:food_planner/domain/fakes/fakes.dart';
 import 'package:food_planner/domain/models/app_user.dart';
 import 'package:food_planner/domain/models/auth_state.dart';

@@ -5,9 +5,11 @@ import 'package:go_router/go_router.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/view_state.dart';
-import '../../../core/widgets/states.dart';
+import '../../../core/widgets/category_tile.dart';
+import '../../../core/widgets/inline_error.dart';
+import '../../../core/widgets/skeleton.dart';
 import '../../../domain/models/meal_category.dart';
-import '../home_cubits.dart';
+import '../cubit/categories_cubit.dart';
 
 /// Horizontal scrolling row for meal categories.
 class CategoryRowSection extends StatelessWidget {
