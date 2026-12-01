@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../domain/models/meal.dart';
+import '../../../../domain/models/meal_summary.dart';
 import '../../../theme/app_theme.dart';
 import '../components/card_shell.dart';
 import '../components/meal_card_texts.dart';

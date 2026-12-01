@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../domain/models/meal.dart';
+import '../../../../domain/models/meal_summary.dart';
 import '../../../router/routes.dart';
 import '../../states.dart';
 
