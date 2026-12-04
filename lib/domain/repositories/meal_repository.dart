@@ -1,36 +1,18 @@
 import '../models/area.dart';
-import '../models/category.dart';
+import '../models/ingredient_item.dart';
 import '../models/meal.dart';
+import '../models/meal_category.dart';
 import '../models/meal_summary.dart';
+import '../result.dart';
 
-/// Abstract contract for meal browsing, searching, and details.
-///
-/// Implemented by remote/local data sources in `lib/data/repositories/`.
-abstract interface class MealRepository {
-  /// Fetches complete details for a specific meal by [id].
-  Future<Meal> getMealDetails(String id);
-
-  /// Fetches a single random meal of the day.
-  Future<Meal> getRandomMeal();
-
-  /// Fetches meal summaries matching the given [category].
-  Future<List<MealSummary>> getMealsByCategory(String category);
-
-  /// Fetches meal summaries matching the given [area].
-  Future<List<MealSummary>> getMealsByArea(String area);
-
-  /// Fetches meal summaries matching the given [ingredient].
-  Future<List<MealSummary>> getMealsByIngredient(String ingredient);
-
-  /// Searches for meal summaries starting with the specified first [letter].
-  Future<List<MealSummary>> searchByLetter(String letter);
-
-  /// Searches for meals matching the given search query text.
-  Future<List<MealSummary>> searchByName(String query);
-
-  /// Fetches all available categories.
-  Future<List<Category>> getCategories();
-
-  /// Fetches all available culinary areas/regions.
-  Future<List<Area>> getAreas();
+abstract class MealRepository {
+  Future<Result<Meal>> random();
+  Future<Result<List<MealCategory>>> categories();
+  Future<Result<List<Area>>> areas();
+  Future<Result<List<IngredientItem>>> ingredients();
+  Future<Result<List<MealSummary>>> byCategory(String category);
+  Future<Result<List<MealSummary>>> byArea(String area);
+  Future<Result<List<MealSummary>>> byIngredient(String ingredient);
+  Future<Result<Meal>> lookup(String id);
+  Future<Result<List<Meal>>> searchByLetter(String letter);
 }

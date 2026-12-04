@@ -1,102 +1,52 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:workmanager/workmanager.dart';
 
-import 'app.dart';
-import 'core/connectivity/connectivity_status.dart';
-import 'core/router/app_router.dart';
-import 'core/router/app_routes.dart';
-import 'data/fakes/fakes.dart';
-import 'data/repositories/auth_repository_impl.dart';
-import 'data/repositories/sync_repository_impl.dart';
-import 'domain/repositories/repositories.dart';
+import 'app/app_dependencies.dart';
+import 'app/food_planner_app.dart';
+import 'core/constants/app_sizes_utils.dart';
+import 'core/prefs/preference_manager.dart';
+import 'data/reminders/reminder_service_impl.dart';
+import 'firebase_options.dart';
 
-/// Debug only: `flutter run --dart-define=START_ROUTE=/dev/theme-gallery`.
-const String _startRoute = String.fromEnvironment('START_ROUTE');
-
-/// Composition root: every dependency is created here and injected with
-/// [RepositoryProvider].
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Firebase needs google-services.json / DefaultFirebaseOptions.
+  var firebaseReady = false;
   try {
-    await Firebase.initializeApp();
-  } catch (error) {
-    debugPrint('Firebase initialization: $error');
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+    firebaseReady = true;
+  } catch (e) {
+    debugPrint('Firebase initialization skipped or failed: $e');
+    firebaseReady = false;
   }
 
+  try {
+    await Workmanager().initialize(reminderCallbackDispatcher);
+  } catch (e) {
+    debugPrint('Workmanager initialization skipped: $e');
+  }
+
+  // Initialise the SharedPreferences singleton once — every later access
+  // goes through PreferenceManager.instance (no await needed).
+  final prefManager = await PreferenceManager.init();
+
   runApp(
-    MultiRepositoryProvider(
-      providers: <RepositoryProvider<Object>>[
-        // Mina: TheMealDB + cache
-        RepositoryProvider<MealRepository>(
-          create: (BuildContext context) => FakeMealRepository(),
-        ),
-        // Mina: Drift
-        RepositoryProvider<FavoritesRepository>(
-          create: (BuildContext context) => FakeFavoritesRepository(),
-          dispose: (FavoritesRepository repo) =>
-              (repo as FakeFavoritesRepository).dispose(),
-        ),
-        // Youssef: Drift
-        RepositoryProvider<PlannerRepository>(
-          create: (BuildContext context) => FakePlannerRepository(),
-          dispose: (PlannerRepository repo) =>
-              (repo as FakePlannerRepository).dispose(),
-        ),
-        // Cloud Firestore Synchronization
-        RepositoryProvider<SyncRepository>(
-          create: (BuildContext context) {
-            try {
-              if (Firebase.apps.isNotEmpty) {
-                return SyncRepositoryImpl(
-                  firestore: FirebaseFirestore.instance,
-                  auth: FirebaseAuth.instance,
-                  favoritesRepository: context.read<FavoritesRepository>(),
-                  plannerRepository: context.read<PlannerRepository>(),
-                );
-              }
-            } catch (_) {}
-            return FakeSyncRepository();
-          },
-          dispose: (SyncRepository repo) {
-            if (repo is SyncRepositoryImpl) {
-              repo.dispose();
-            } else if (repo is FakeSyncRepository) {
-              repo.dispose();
-            }
-          },
-        ),
-        // Abd Alrahman: Firebase Auth
-        RepositoryProvider<AuthRepository>(
-          create: (BuildContext context) {
-            try {
-              if (Firebase.apps.isNotEmpty) {
-                return AuthRepositoryImpl(firebaseAuth: FirebaseAuth.instance);
-              }
-            } catch (_) {}
-            return FakeAuthRepository(initialUser: FakeData.mockUser);
-          },
-          dispose: (AuthRepository repo) {
-            if (repo is FakeAuthRepository) {
-              repo.dispose();
-            }
-          },
-        ),
-        // Youssef: connectivity_plus
-        RepositoryProvider<ConnectivityService>(
-          create: (BuildContext context) => FakeConnectivityService(),
-          dispose: (ConnectivityService service) =>
-              (service as FakeConnectivityService).dispose(),
-        ),
-      ],
-      child: FoodPlannerApp(
-        router: buildRouter(
-          initialLocation: kDebugMode && _startRoute.isNotEmpty
-              ? _startRoute
-              : AppRoutes.splash,
+    ScreenUtilPlusInit(
+      designSize: const Size(
+        AppSizesUtils.designWidth,
+        AppSizesUtils.designHeight,
+      ),
+      minTextAdapt: true,
+      splitScreenMode: true,
+      builder: (context, child) => FoodPlannerApp(
+        deps: AppDependencies.production(
+          prefManager: prefManager,
+          firebaseReady: firebaseReady,
         ),
       ),
     ),

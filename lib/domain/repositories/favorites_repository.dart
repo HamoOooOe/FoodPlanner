@@ -1,22 +1,11 @@
-import '../models/meal_summary.dart';
+import '../models/meal.dart';
+import '../result.dart';
 
-/// Abstract contract for managing locally persisted favorite meals.
-abstract interface class FavoritesRepository {
-  /// Emits real-time updates whenever the favorites collection changes.
-  Stream<List<MealSummary>> watchFavorites();
-
-  /// Fetches the current list of favorite meals.
-  Future<List<MealSummary>> getFavorites();
-
-  /// Checks if a meal with [mealId] is currently marked as favorite.
-  Future<bool> isFavorite(String mealId);
-
-  /// Adds a meal to favorites.
-  Future<void> addFavorite(MealSummary meal);
-
-  /// Removes a meal with [mealId] from favorites.
-  Future<void> removeFavorite(String mealId);
-
-  /// Toggles favorite status for [meal].
-  Future<void> toggleFavorite(MealSummary meal);
+abstract class FavoritesRepository {
+  Stream<List<Meal>> watchFavorites(String userId);
+  Stream<bool> watchIsFavorite(String userId, String mealId);
+  Future<List<Meal>> getAll(String userId);
+  Future<Result<void>> add(String userId, Meal meal);
+  Future<Result<void>> remove(String userId, String mealId);
+  Future<void> clear(String userId);
 }

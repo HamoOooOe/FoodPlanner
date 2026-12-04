@@ -1,39 +1,40 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../core/router/app_routes.dart';
-import 'logout_action.dart';
+import '../../core/auth/auth_cubit.dart';
+import '../../core/router/routes.dart';
+import '../profile/profile_screen.dart';
 
-enum _OptionsAction { about, logout }
+enum _Option { about, logout, signIn }
 
-/// Overflow menu of the main app bar (About + Logout), shown on every tab.
+/// Overflow menu in the main app bar: About and Logout.
 class OptionsMenu extends StatelessWidget {
   const OptionsMenu({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return PopupMenuButton<_OptionsAction>(
-      tooltip: 'Options',
+    final guest = context.watch<AuthCubit>().isGuest;
+    return PopupMenuButton<_Option>(
+      tooltip: 'More options',
       icon: const Icon(Icons.more_vert),
-      onSelected: (_OptionsAction action) {
-        switch (action) {
-          case _OptionsAction.about:
-            context.push(AppRoutes.about);
-          case _OptionsAction.logout:
-            requestLogout(context);
+      onSelected: (option) {
+        switch (option) {
+          case _Option.about:
+            context.push(Routes.about);
+          case _Option.logout:
+            performLogout(context);
+          case _Option.signIn:
+            context.push(Routes.login);
         }
       },
-      itemBuilder: (BuildContext context) =>
-          const <PopupMenuEntry<_OptionsAction>>[
-            PopupMenuItem<_OptionsAction>(
-              value: _OptionsAction.about,
-              child: Text('About'),
-            ),
-            PopupMenuItem<_OptionsAction>(
-              value: _OptionsAction.logout,
-              child: Text('Logout'),
-            ),
-          ],
+      itemBuilder: (context) => [
+        const PopupMenuItem(value: _Option.about, child: Text('About')),
+        if (guest)
+          const PopupMenuItem(value: _Option.signIn, child: Text('Sign in'))
+        else
+          const PopupMenuItem(value: _Option.logout, child: Text('Logout')),
+      ],
     );
   }
 }

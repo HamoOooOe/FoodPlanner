@@ -1,162 +1,149 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
-import 'package:flutter/widgets.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../domain/repositories/repositories.dart';
-import '../../features/auth/cubit/auth_cubit.dart';
+import '../../domain/models/auth_state.dart';
+import '../../domain/models/auth_status.dart';
 import '../../features/auth/login_screen.dart';
-import '../../features/auth/register_screen.dart';
-import '../../features/meal_details/cubit/meal_details_cubit.dart';
+import '../../features/auth/signup_screen.dart';
+import '../../features/favorites/favorites_screen.dart';
+import '../../features/home/screen/home_screen.dart';
 import '../../features/meal_details/meal_details_screen.dart';
+import '../../features/meal_details/widgets/video_section.dart' show VideoBuilder;
+import '../../features/meal_list/meal_list_cubit.dart';
+import '../../features/meal_list/meal_list_screen.dart';
 import '../../features/options/about_screen.dart';
-import '../../features/options/cubit/about_cubit.dart';
-import '../../features/profile/cubit/profile_cubit.dart';
+import '../../features/planner/calendar_screen.dart';
 import '../../features/profile/profile_screen.dart';
-import '../../features/splash/splash_screen.dart';
-import '../theme/theme_gallery_screen.dart';
-import '../widgets/placeholder_screen.dart';
-import 'app_routes.dart';
+import '../../features/search/screen/search_screen.dart';
+import '../../features/splash/screen/splash_screen.dart';
+import '../auth/auth_cubit.dart';
+import '../theme/theme_gallery.dart';
 import 'app_shell.dart';
+import 'routes.dart';
 
-/// Builds the app router: a plain [GoRouter], created once in `main.dart`.
-///
-/// Ownership: Mohamed owns this file. Feature owners only swap the
-/// `PlaceholderScreen` of THEIR route for their own screen (tiny PR, merged
-/// the same day) - see "Shared files" in the Team Workflow guide.
-GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
-  return GoRouter(
-    initialLocation: initialLocation,
-    routes: <RouteBase>[
-      if (kDebugMode)
+/// Re-runs the router redirect whenever [stream] emits.
+class StreamRefresh extends ChangeNotifier {
+  StreamRefresh(Stream<dynamic> stream) {
+    _sub = stream.listen((_) => notifyListeners());
+  }
+
+  late final StreamSubscription<dynamic> _sub;
+
+  @override
+  void dispose() {
+    _sub.cancel();
+    super.dispose();
+  }
+}
+
+class AppRouter {
+  const AppRouter._();
+
+  /// Redirect rules, driven by [AuthState]:
+  /// - unknown session  -> splash (it restores the session and routes on)
+  /// - signed out       -> login / sign-up only
+  /// - guest or signed in -> everywhere (the gate protects favorites & sync)
+  static String? redirect(AuthState auth, String location) {
+    if (location == Routes.splash) return null;
+    switch (auth.status) {
+      case AuthStatus.unknown:
+        return Routes.splash;
+      case AuthStatus.unauthenticated:
+        final onAuthPage =
+            location == Routes.login || location == Routes.signup;
+        return onAuthPage ? null : Routes.login;
+      case AuthStatus.guest:
+      case AuthStatus.authenticated:
+        return null;
+    }
+  }
+
+  static GoRouter create(
+    AuthCubit auth, {
+    String initialLocation = Routes.splash,
+    VideoBuilder? videoBuilder,
+  }) {
+    return GoRouter(
+      initialLocation: initialLocation,
+      refreshListenable: StreamRefresh(auth.stream),
+      redirect: (context, state) => redirect(auth.state, state.matchedLocation),
+      routes: [
+        GoRoute(path: Routes.splash, builder: (_, _) => const SplashScreen()),
+        GoRoute(path: Routes.login, builder: (_, _) => const LoginScreen()),
+        GoRoute(path: Routes.signup, builder: (_, _) => const SignUpScreen()),
+        GoRoute(path: Routes.about, builder: (_, _) => const AboutScreen()),
+        if (kDebugMode)
+          GoRoute(
+            path: Routes.gallery,
+            builder: (_, _) => const ThemeGalleryScreen(),
+          ),
         GoRoute(
-          path: AppRoutes.themeGallery,
-          builder: (BuildContext context, GoRouterState state) =>
-              const ThemeGalleryScreen(),
+          path: Routes.meal,
+          builder: (_, state) => MealDetailsScreen(
+            mealId: state.pathParameters['id']!,
+            videoBuilder: videoBuilder,
+          ),
         ),
-      GoRoute(
-        path: AppRoutes.splash,
-        builder: (BuildContext context, GoRouterState state) =>
-            const SplashScreen(),
-      ),
-      GoRoute(
-        path: AppRoutes.login,
-        builder: (BuildContext context, GoRouterState state) =>
-            BlocProvider<AuthCubit>(
-              create: (BuildContext context) =>
-                  AuthCubit(context.read<AuthRepository>()),
-              child: const LoginScreen(),
-            ),
-      ),
-      GoRoute(
-        path: AppRoutes.register,
-        builder: (BuildContext context, GoRouterState state) =>
-            BlocProvider<AuthCubit>(
-              create: (BuildContext context) =>
-                  AuthCubit(context.read<AuthRepository>()),
-              child: const RegisterScreen(),
-            ),
-      ),
-      StatefulShellRoute.indexedStack(
-        builder: (
-          BuildContext context,
-          GoRouterState state,
-          StatefulNavigationShell shell,
-        ) => AppShell(navigationShell: shell),
-        branches: <StatefulShellBranch>[
-          StatefulShellBranch(
-            routes: <RouteBase>[
-              GoRoute(
-                path: AppRoutes.home,
-                builder: (BuildContext context, GoRouterState state) =>
-                    const PlaceholderScreen(
-                      title: 'Home',
-                      showAppBar: false,
-                    ), // Youssef
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: <RouteBase>[
-              GoRoute(
-                path: AppRoutes.search,
-                builder: (BuildContext context, GoRouterState state) =>
-                    const PlaceholderScreen(
-                      title: 'Search',
-                      showAppBar: false,
-                    ), // Amr
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: <RouteBase>[
-              GoRoute(
-                path: AppRoutes.favorites,
-                builder: (BuildContext context, GoRouterState state) =>
-                    const PlaceholderScreen(
-                      title: 'Favorites',
-                      showAppBar: false,
-                    ), // Mina
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: <RouteBase>[
-              GoRoute(
-                path: AppRoutes.planner,
-                builder: (BuildContext context, GoRouterState state) =>
-                    const PlaceholderScreen(
-                      title: 'Planner',
-                      showAppBar: false,
-                    ), // Youssef
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: <RouteBase>[
-              GoRoute(
-                path: AppRoutes.profile,
-                builder: (BuildContext context, GoRouterState state) =>
-                    BlocProvider<ProfileCubit>(
-                      create: (BuildContext context) =>
-                          ProfileCubit(context.read<AuthRepository>())..load(),
-                      child: const ProfileScreen(),
-                    ), // Mohamed
-              ),
-            ],
-          ),
-        ],
-      ),
-      GoRoute(
-        // /meal-list?type=category&value=Beef
-        path: AppRoutes.mealList,
-        builder: (BuildContext context, GoRouterState state) => PlaceholderScreen(
-          title: 'Meals',
-          subtitle:
-              '${state.uri.queryParameters['type'] ?? ''} ${state.uri.queryParameters['value'] ?? ''}'
-                  .trim(), // Amr
+        GoRoute(
+          path: Routes.meals,
+          builder: (_, state) {
+            final type =
+                MealListType.parse(state.uri.queryParameters['type']) ??
+                MealListType.category;
+            return MealListScreen(
+              type: type,
+              value: state.uri.queryParameters['value'] ?? '',
+            );
+          },
         ),
-      ),
-      GoRoute(
-        path: '${AppRoutes.mealDetails}/:id',
-        builder: (BuildContext context, GoRouterState state) {
-          final String mealId = state.pathParameters['id'] ?? '';
-          return BlocProvider<MealDetailsCubit>(
-            create: (BuildContext context) =>
-                MealDetailsCubit(context.read<MealRepository>())
-                  ..loadMeal(mealId),
-            child: MealDetailsScreen(mealId: mealId),
-          );
-        },
-      ),
-      GoRoute(
-        path: AppRoutes.about,
-        builder: (BuildContext context, GoRouterState state) =>
-            BlocProvider<AboutCubit>(
-              create: (BuildContext context) => AboutCubit()..load(),
-              child: const AboutScreen(),
-            ), // Mohamed
-      ),
-    ],
-  );
+        StatefulShellRoute.indexedStack(
+          builder: (_, _, shell) => AppShell(shell: shell),
+          branches: [
+            StatefulShellBranch(
+              routes: [
+                GoRoute(
+                  path: Routes.home,
+                  builder: (_, _) => const HomeScreen(),
+                ),
+              ],
+            ),
+            StatefulShellBranch(
+              routes: [
+                GoRoute(
+                  path: Routes.search,
+                  builder: (_, _) => const SearchScreen(),
+                ),
+              ],
+            ),
+            StatefulShellBranch(
+              routes: [
+                GoRoute(
+                  path: Routes.calendar,
+                  builder: (_, _) => const CalendarScreen(),
+                ),
+              ],
+            ),
+            StatefulShellBranch(
+              routes: [
+                GoRoute(
+                  path: Routes.favorites,
+                  builder: (_, _) => const FavoritesScreen(),
+                ),
+              ],
+            ),
+            StatefulShellBranch(
+              routes: [
+                GoRoute(
+                  path: Routes.profile,
+                  builder: (_, _) => const ProfileScreen(),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ],
+    );
+  }
 }

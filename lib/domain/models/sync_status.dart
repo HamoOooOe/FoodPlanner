@@ -1,42 +1,29 @@
-/// Pure Dart domain model representing synchronization status.
+import 'sync_phase.dart';
+
 class SyncStatus {
   const SyncStatus({
-    this.isSyncing = false,
+    this.phase = SyncPhase.idle,
     this.lastSyncedAt,
-    this.errorMessage,
+    this.message,
+    this.pending = false,
   });
 
-  final bool isSyncing;
+  final SyncPhase phase;
   final DateTime? lastSyncedAt;
-  final String? errorMessage;
+  final String? message;
 
-  bool get hasError => errorMessage != null && errorMessage!.isNotEmpty;
+  final bool pending;
 
   SyncStatus copyWith({
-    bool? isSyncing,
+    SyncPhase? phase,
     DateTime? lastSyncedAt,
-    String? errorMessage,
-  }) {
-    return SyncStatus(
-      isSyncing: isSyncing ?? this.isSyncing,
-      lastSyncedAt: lastSyncedAt ?? this.lastSyncedAt,
-      errorMessage: errorMessage ?? this.errorMessage,
-    );
-  }
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is SyncStatus &&
-          runtimeType == other.runtimeType &&
-          isSyncing == other.isSyncing &&
-          lastSyncedAt == other.lastSyncedAt &&
-          errorMessage == other.errorMessage;
-
-  @override
-  int get hashCode => Object.hash(isSyncing, lastSyncedAt, errorMessage);
-
-  @override
-  String toString() =>
-      'SyncStatus(isSyncing: $isSyncing, lastSyncedAt: $lastSyncedAt, errorMessage: $errorMessage)';
+    String? message,
+    bool? pending,
+    bool clearMessage = false,
+  }) => SyncStatus(
+    phase: phase ?? this.phase,
+    lastSyncedAt: lastSyncedAt ?? this.lastSyncedAt,
+    message: clearMessage ? null : (message ?? this.message),
+    pending: pending ?? this.pending,
+  );
 }

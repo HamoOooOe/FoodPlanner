@@ -1,66 +1,31 @@
-/// Pure Dart domain model representing a meal planned for a specific day and slot.
-class PlannedMeal {
+import 'package:equatable/equatable.dart';
+
+import 'meal.dart';
+
+class PlannedMeal extends Equatable {
   const PlannedMeal({
     required this.id,
-    required this.mealId,
-    required this.mealName,
-    required this.mealThumbnail,
-    required this.date,
-    this.mealType = 'Meal',
+    required this.meal,
+    required this.day,
+    this.reminderAt,
   });
 
-  final String id;
-  final String mealId;
-  final String mealName;
-  final String mealThumbnail;
-  final DateTime date;
-  final String mealType;
+  final int id;
+  final Meal meal;
 
-  PlannedMeal copyWith({
-    String? id,
-    String? mealId,
-    String? mealName,
-    String? mealThumbnail,
-    DateTime? date,
-    String? mealType,
-  }) {
-    return PlannedMeal(
-      id: id ?? this.id,
-      mealId: mealId ?? this.mealId,
-      mealName: mealName ?? this.mealName,
-      mealThumbnail: mealThumbnail ?? this.mealThumbnail,
-      date: date ?? this.date,
-      mealType: mealType ?? this.mealType,
-    );
-  }
+  final DateTime day;
+  final DateTime? reminderAt;
 
   @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is PlannedMeal &&
-          runtimeType == other.runtimeType &&
-          id == other.id &&
-          mealId == other.mealId &&
-          mealName == other.mealName &&
-          mealThumbnail == other.mealThumbnail &&
-          date.year == other.date.year &&
-          date.month == other.date.month &&
-          date.day == other.date.day &&
-          mealType == other.mealType;
-
-  @override
-  int get hashCode => Object.hash(
-    id,
-    mealId,
-    mealName,
-    mealThumbnail,
-    date.year,
-    date.month,
-    date.day,
-    mealType,
-  );
-
-  @override
-  String toString() =>
-      'PlannedMeal(id: $id, mealId: $mealId, mealName: $mealName, date: $date, mealType: $mealType)';
+  List<Object?> get props => [id, meal, day, reminderAt];
 }
+
+String dayKey(DateTime d) =>
+    '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
+DateTime parseDayKey(String key) {
+  final p = key.split('-').map(int.parse).toList();
+  return DateTime(p[0], p[1], p[2]);
+}
+
+DateTime dateOnly(DateTime d) => DateTime(d.year, d.month, d.day);

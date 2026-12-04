@@ -1,257 +1,105 @@
 import 'dart:async';
+import 'dart:convert';
 
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:google_sign_in/google_sign_in.dart';
+import '../../core/constants/auth_constants.dart';
+import '../../domain/models/app_user.dart';
+import '../../domain/models/auth_state.dart';
+import '../../domain/repositories/auth_repository.dart';
+import '../../domain/result.dart';
+import '../auth/auth_backend.dart';
+import '../auth/auth_backend_exception.dart';
+import '../auth/auth_error_mapper.dart';
+import '../storage/secure_store.dart';
 
-import '../../core/network/failures.dart';
-import '../../domain/models/models.dart';
-import '../../domain/repositories/repositories.dart';
-
+/// Auth on top of an [AuthBackend]. Passwords are never stored here; only the
+/// guest flag and a minimal user snapshot go to secure storage.
 class AuthRepositoryImpl implements AuthRepository {
-  AuthRepositoryImpl({
-    required this.firebaseAuth,
-    GoogleSignIn? googleSignIn,
-    FlutterSecureStorage? secureStorage,
-  }) : googleSignIn = googleSignIn ?? GoogleSignIn(),
-       secureStorage = secureStorage ?? const FlutterSecureStorage();
+  AuthRepositoryImpl(this._backend, this._store);
 
-  final FirebaseAuth firebaseAuth;
-  final GoogleSignIn? googleSignIn;
-  final FlutterSecureStorage? secureStorage;
+  final AuthBackend _backend;
+  final SecureStore _store;
 
-  static const String _keyUserId = 'auth_user_id';
-  static const String _keyIsGuest = 'auth_is_guest';
+  AuthState _state = const AuthState.unknown();
+  final _controller = StreamController<AuthState>.broadcast();
 
-  UserEntity _mapUser(User user) {
-    return UserEntity(
-      id: user.uid,
-      email: user.email,
-      displayName: user.displayName,
-      photoUrl: user.photoURL,
-      isAnonymous: user.isAnonymous,
-    );
+  @override
+  AuthState get currentState => _state;
+
+  @override
+  Stream<AuthState> get authStateChanges async* {
+    yield _state;
+    yield* _controller.stream;
   }
 
-  AuthFailure _mapAuthException(FirebaseAuthException e) {
-    final String message = switch (e.code) {
-      'user-not-found' => 'No account found with this email address.',
-      'wrong-password' => 'Incorrect password. Please try again.',
-      'invalid-credential' => 'Invalid email or password.',
-      'email-already-in-use' =>
-        'An account already exists with this email address.',
-      'invalid-email' => 'The email address provided is invalid.',
-      'weak-password' =>
-        'The password is too weak. Must be at least 6 characters.',
-      'user-disabled' => 'This user account has been disabled.',
-      'too-many-requests' =>
-        'Too many attempts. Please wait a moment and try again.',
-      'network-request-failed' =>
-        'Network error. Please check your internet connection.',
-      _ => e.message ?? 'Authentication failed. Please try again.',
-    };
-    return AuthFailure(message, e.code, e);
+  void _emit(AuthState s) {
+    _state = s;
+    _controller.add(s);
   }
 
-  Future<void> _persistSession(UserEntity user) async {
+  @override
+  Future<AuthState> init() async {
+    AppUser? user;
     try {
-      await secureStorage?.write(key: _keyUserId, value: user.id);
-      await secureStorage?.write(
-        key: _keyIsGuest,
-        value: user.isAnonymous.toString(),
-      );
+      user = await _backend.restore();
     } catch (_) {
-      // Storage failure shouldn't crash the session
+      user = null;
+    }
+    if (user != null) {
+      await _store.write(AuthConstants.userKey, jsonEncode(user.toJson()));
+      _emit(AuthState.authenticated(user));
+    } else if (await _store.read(AuthConstants.guestKey) == 'true') {
+      _emit(const AuthState.guest());
+    } else {
+      _emit(const AuthState.unauthenticated());
+    }
+    return _state;
+  }
+
+  Future<Result<AppUser>> _run(Future<AppUser> Function() call) async {
+    try {
+      final user = await call();
+      await _store.delete(AuthConstants.guestKey);
+      await _store.write(AuthConstants.userKey, jsonEncode(user.toJson()));
+      _emit(AuthState.authenticated(user));
+      return Result.ok(user);
+    } on AuthBackendException catch (e) {
+      return Result.err(mapAuthErrorCode(e.code));
+    } catch (_) {
+      return Result.err(mapAuthErrorCode(AuthConstants.unknown));
     }
   }
 
   @override
-  Stream<UserEntity?> get authStateChanges {
-    return firebaseAuth.authStateChanges().map(
-      (User? user) => user == null ? null : _mapUser(user),
-    );
-  }
-
-  @override
-  UserEntity? get currentUser {
-    final User? user = firebaseAuth.currentUser;
-    return user == null ? null : _mapUser(user);
-  }
-
-  @override
-  Future<UserEntity> signInWithEmailAndPassword({
+  Future<Result<AppUser>> signUp({
+    required String name,
     required String email,
     required String password,
-  }) async {
-    try {
-      final UserCredential credential = await firebaseAuth
-          .signInWithEmailAndPassword(email: email.trim(), password: password);
-      final User? user = credential.user;
-      if (user == null) {
-        throw const AuthFailure(
-          'Sign in failed: no user returned.',
-          'null-user',
-        );
-      }
-      final UserEntity entity = _mapUser(user);
-      await _persistSession(entity);
-      return entity;
-    } on FirebaseAuthException catch (e) {
-      throw _mapAuthException(e);
-    } on Failure {
-      rethrow;
-    } on Object catch (error) {
-      throw UnknownFailure(
-        'An unexpected error occurred during sign in.',
-        error,
-      );
-    }
-  }
+  }) => _run(() => _backend.signUp(name.trim(), email.trim(), password));
 
   @override
-  Future<UserEntity> signUpWithEmailAndPassword({
+  Future<Result<AppUser>> signIn({
     required String email,
     required String password,
-    String? displayName,
-  }) async {
-    try {
-      final UserCredential credential = await firebaseAuth
-          .createUserWithEmailAndPassword(
-            email: email.trim(),
-            password: password,
-          );
-      final User? user = credential.user;
-      if (user == null) {
-        throw const AuthFailure(
-          'Registration failed: no user returned.',
-          'null-user',
-        );
-      }
-
-      if (displayName != null && displayName.trim().isNotEmpty) {
-        await user.updateDisplayName(displayName.trim());
-        await user.reload();
-      }
-
-      final UserEntity entity = _mapUser(firebaseAuth.currentUser ?? user);
-      await _persistSession(entity);
-      return entity;
-    } on FirebaseAuthException catch (e) {
-      throw _mapAuthException(e);
-    } on Failure {
-      rethrow;
-    } on Object catch (error) {
-      throw UnknownFailure(
-        'An unexpected error occurred during registration.',
-        error,
-      );
-    }
-  }
+  }) => _run(() => _backend.signIn(email.trim(), password));
 
   @override
-  Future<UserEntity> signInWithGoogle() async {
-    try {
-      if (googleSignIn == null) {
-        throw const AuthFailure(
-          'Google Sign-In is not supported on this platform.',
-          'unsupported',
-        );
-      }
-
-      final GoogleSignInAccount? googleUser = await googleSignIn!.signIn();
-      if (googleUser == null) {
-        throw const AuthFailure(
-          'Google sign in was cancelled by the user.',
-          'cancelled',
-        );
-      }
-
-      final GoogleSignInAuthentication googleAuth =
-          await googleUser.authentication;
-      final AuthCredential credential = GoogleAuthProvider.credential(
-        accessToken: googleAuth.accessToken,
-        idToken: googleAuth.idToken,
-      );
-
-      final UserCredential result = await firebaseAuth.signInWithCredential(
-        credential,
-      );
-      final User? user = result.user;
-      if (user == null) {
-        throw const AuthFailure(
-          'Google sign in failed: no user returned.',
-          'null-user',
-        );
-      }
-
-      final UserEntity entity = _mapUser(user);
-      await _persistSession(entity);
-      return entity;
-    } on FirebaseAuthException catch (e) {
-      throw _mapAuthException(e);
-    } on Failure {
-      rethrow;
-    } on Object catch (error) {
-      throw UnknownFailure(
-        'An unexpected error occurred during Google sign in.',
-        error,
-      );
-    }
-  }
+  Future<Result<AppUser>> signInWithGoogle() => _run(_backend.signInWithGoogle);
 
   @override
-  Future<UserEntity> signInAnonymously() async {
-    try {
-      final UserCredential credential = await firebaseAuth.signInAnonymously();
-      final User? user = credential.user;
-      if (user == null) {
-        throw const AuthFailure(
-          'Guest sign in failed: no user returned.',
-          'null-user',
-        );
-      }
-      final UserEntity entity = _mapUser(user);
-      await _persistSession(entity);
-      return entity;
-    } on FirebaseAuthException catch (e) {
-      throw _mapAuthException(e);
-    } on Failure {
-      rethrow;
-    } on Object catch (error) {
-      throw UnknownFailure(
-        'An unexpected error occurred entering guest mode.',
-        error,
-      );
-    }
+  Future<void> continueAsGuest() async {
+    await _store.write(AuthConstants.guestKey, 'true');
+    _emit(const AuthState.guest());
   }
 
   @override
   Future<void> signOut() async {
     try {
-      await Future.wait(<Future<void>>[
-        firebaseAuth.signOut(),
-        if (googleSignIn != null) googleSignIn!.signOut(),
-        if (secureStorage != null) secureStorage!.deleteAll(),
-      ]);
-    } on Object catch (error) {
-      throw UnknownFailure(
-        'An unexpected error occurred during sign out.',
-        error,
-      );
+      await _backend.signOut();
+    } catch (_) {
+      // Local session is cleared regardless.
     }
-  }
-
-  @override
-  Future<void> sendPasswordResetEmail(String email) async {
-    try {
-      await firebaseAuth.sendPasswordResetEmail(email: email.trim());
-    } on FirebaseAuthException catch (e) {
-      throw _mapAuthException(e);
-    } on Object catch (error) {
-      throw UnknownFailure(
-        'Failed to send password reset email. Please try again.',
-        error,
-      );
-    }
+    await _store.delete(AuthConstants.guestKey);
+    await _store.delete(AuthConstants.userKey);
+    _emit(const AuthState.unauthenticated());
   }
 }

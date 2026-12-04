@@ -1,76 +1,97 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
-import '../../core/state/view_state.dart';
-import '../../core/theme/app_spacing.dart';
-import 'cubit/about_cubit.dart';
-import 'developers.dart';
+import '../../core/constants/app_sizes_utils.dart';
 
-/// About: app description, the five developers and roles, the app version
-/// and the Lottie credit.
+const _developers = <(String, String)>[
+  ('Mohamed', ''),
+  ('Amr', ''),
+  ('Youssef', ''),
+  ('Abd Alrahman', ''),
+  ('Mina', ''),
+];
+
 class AboutScreen extends StatelessWidget {
-  const AboutScreen({super.key});
+  const AboutScreen({super.key, this.versionLoader = PackageInfo.fromPlatform});
 
-  static const String description =
-      'Food Planner helps you discover recipes from TheMealDB, save favorites '
-      'that work offline, back them up to the cloud, and plan your week in an '
-      'in-app calendar with reminders.';
-
-  static const String lottieCredit =
-      'Splash animation: created for Food Planner.';
+  /// Replaced in tests.
+  final Future<PackageInfo> Function() versionLoader;
 
   @override
   Widget build(BuildContext context) {
-    final ThemeData theme = Theme.of(context);
+    final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(title: const Text('About')),
       body: ListView(
         padding: const EdgeInsets.all(AppSpacing.lg),
-        children: <Widget>[
-          Text('Food Planner', style: theme.textTheme.headlineMedium),
-          const SizedBox(height: AppSpacing.xs),
-          const _VersionLine(),
+        children: [
+          Center(
+            child: Icon(
+              Icons.restaurant_menu,
+              size: 64,
+              color: theme.colorScheme.primary,
+            ),
+          ),
           const SizedBox(height: AppSpacing.md),
-          const Text(description),
+          Center(
+            child: Text('Food Planner', style: theme.textTheme.headlineMedium),
+          ),
+          Center(
+            child: FutureBuilder<PackageInfo>(
+              future: versionLoader(),
+              builder: (context, snap) => Text(
+                snap.hasData
+                    ? 'Version ${snap.data!.version} (${snap.data!.buildNumber})'
+                    : 'Version …',
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.xl),
+          Text('About the app', style: theme.textTheme.titleMedium),
+          const SizedBox(height: AppSpacing.sm),
+          const Text(
+            'Food Planner helps you discover recipes from around the world, save your favorites, '
+            'back them up to the cloud and plan your week with reminders. Guests can browse '
+            'everything; favorites, planning and backup need an account.',
+          ),
           const SizedBox(height: AppSpacing.xl),
           Text('Developers', style: theme.textTheme.titleMedium),
-          const SizedBox(height: AppSpacing.xs),
-          for (final Developer dev in kDevelopers)
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: CircleAvatar(
-                backgroundColor: theme.colorScheme.primaryContainer,
-                foregroundColor: theme.colorScheme.onPrimaryContainer,
-                child: Text(dev.name[0]),
-              ),
-              title: Text(dev.name),
-              subtitle: Text(dev.role),
+          const SizedBox(height: AppSpacing.sm),
+          Card(
+            child: Column(
+              children: [
+                for (var i = 0; i < _developers.length; i++) ...[
+                  if (i > 0) const Divider(height: 1),
+                  ListTile(
+                    leading: CircleAvatar(
+                      backgroundColor: theme.colorScheme.primaryContainer,
+                      child: Text(
+                        _developers[i].$1[0],
+                        style: TextStyle(
+                          color: theme.colorScheme.onPrimaryContainer,
+                        ),
+                      ),
+                    ),
+                    title: Text(_developers[i].$1),
+                    subtitle: Text(_developers[i].$2),
+                  ),
+                ],
+              ],
             ),
-          const SizedBox(height: AppSpacing.lg),
+          ),
+          const SizedBox(height: AppSpacing.xl),
           Text('Credits', style: theme.textTheme.titleMedium),
-          const SizedBox(height: AppSpacing.xs),
-          const Text(lottieCredit),
-          const SizedBox(height: AppSpacing.xxs),
-          const Text('Recipe data: TheMealDB (themealdb.com).'),
+          const SizedBox(height: AppSpacing.sm),
+          const Text(
+            '• Recipe data: TheMealDB (themealdb.com). The free test key is for development '
+            'and education; a public store release needs a supporter key.\n'
+            '• Splash animation: original Lottie animation created for this project.',
+          ),
         ],
       ),
-    );
-  }
-}
-
-class _VersionLine extends StatelessWidget {
-  const _VersionLine();
-
-  @override
-  Widget build(BuildContext context) {
-    return BlocBuilder<AboutCubit, ViewState<String>>(
-      builder: (BuildContext context, ViewState<String> state) =>
-          switch (state) {
-            ViewLoading<String>() => const Text('Version ...'),
-            ViewData<String>(:final String data) => Text('Version $data'),
-            ViewEmpty<String>() => const Text('Version unknown'),
-            ViewError<String>(:final failure) => Text(failure.message),
-          },
     );
   }
 }

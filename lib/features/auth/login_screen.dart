@@ -1,15 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import '../../core/router/routes.dart';
+import '../../core/validators.dart';
+import '../../core/widgets/custom_text_form_field.dart';
+import '../../domain/repositories/auth_repository.dart';
+import 'auth_form_cubit.dart';
+import 'widgets/auth_error_box.dart';
+import 'widgets/auth_header.dart';
+import 'widgets/auth_submit_button.dart';
+import 'widgets/login_social_and_guest_actions.dart';
+import '../../core/constants/app_sizes_utils.dart';
 
-import '../../core/router/app_routes.dart';
-import '../../core/state/view_state.dart';
-import '../../core/theme/app_colors.dart';
-import '../../domain/models/user_entity.dart';
-import '../../utils/app_sizes.dart';
-import 'cubit/auth_cubit.dart';
-import 'widgets/custom_border.dart';
-import 'widgets/custom_text_form_filed.dart';
+void _leaveAuth(BuildContext context) {
+  if (context.canPop()) {
+    context.pop();
+  } else {
+    context.go(Routes.home);
+  }
+}
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -19,308 +28,95 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  final TextEditingController _emailController = TextEditingController();
-  final TextEditingController _passwordController = TextEditingController();
-
-  String? _errorMessage;
+  final _form = GlobalKey<FormState>();
+  final _email = TextEditingController();
+  final _password = TextEditingController();
 
   @override
   void dispose() {
-    _emailController.dispose();
-    _passwordController.dispose();
+    _email.dispose();
+    _password.dispose();
     super.dispose();
   }
 
-  void _onSignInPressed() {
-    setState(() => _errorMessage = null);
-    if (_formKey.currentState?.validate() ?? false) {
-      context.read<AuthCubit>().signIn(
-        email: _emailController.text.trim(),
-        password: _passwordController.text,
-      );
+  void _submit(BuildContext ctx) {
+    if (_form.currentState?.validate() ?? false) {
+      ctx.read<AuthFormCubit>().signIn(_email.text, _password.text);
     }
-  }
-
-  void _onGooglePressed() {
-    setState(() => _errorMessage = null);
-    context.read<AuthCubit>().signInWithGoogle();
-  }
-
-  void _onGuestPressed() {
-    setState(() => _errorMessage = null);
-    context.read<AuthCubit>().continueAsGuest();
   }
 
   @override
   Widget build(BuildContext context) {
-    final ThemeData theme = Theme.of(context);
-    final bool isDark = theme.brightness == Brightness.dark;
-
-    return BlocConsumer<AuthCubit, ViewState<UserEntity>>(
-      listener: (BuildContext context, ViewState<UserEntity> state) {
-        if (state is ViewData<UserEntity>) {
-          context.go(AppRoutes.home);
-        } else if (state is ViewError<UserEntity>) {
-          setState(() => _errorMessage = state.failure.message);
-        }
-      },
-      builder: (BuildContext context, ViewState<UserEntity> state) {
-        final bool isLoading = state is ViewLoading<UserEntity>;
-
-        return Scaffold(
-          backgroundColor: isDark ? AppColors.canvasDark : AppColors.canvas,
+    return BlocProvider(
+      create: (ctx) => AuthFormCubit(ctx.read<AuthRepository>()),
+      child: BlocConsumer<AuthFormCubit, AuthFormState>(
+        listener: (context, state) {
+          if (state.success) _leaveAuth(context);
+        },
+        builder: (context, state) => Scaffold(
+          appBar: context.canPop() ? AppBar() : null,
           body: SafeArea(
-            child: SingleChildScrollView(
-              padding: EdgeInsets.symmetric(
-                horizontal: AppSizes.lg,
-                vertical: AppSizes.md,
-              ),
-              child: Form(
-                key: _formKey,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    SizedBox(height: AppSizes.lg),
-
-                    Text(
-                      'Welcome back',
-                      style: theme.textTheme.headlineLarge?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: isDark ? AppColors.inkDark : AppColors.ink,
-                      ),
-                    ),
-                    SizedBox(height: AppSizes.xs),
-                    Text(
-                      "Sign in to plan this week's meals.",
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: isDark
-                            ? AppColors.inkSecondaryDark
-                            : AppColors.inkSecondary,
-                      ),
-                    ),
-                    SizedBox(height: AppSizes.lg),
-
-
-                    if (_errorMessage != null) ...<Widget>[
-                      Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: AppSizes.md,
-                          vertical: AppSizes.sm,
-                        ),
-                        decoration: BoxDecoration(
-                          color: isDark
-                              ? AppColors.errorWashDark
-                              : AppColors.errorWash,
-                          borderRadius: BorderRadius.circular(AppSizes.r12),
-                          border: Border.all(
-                            color: AppColors.error.withValues(alpha: 0.6),
+            child: Center(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(AppSpacing.xl),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 420),
+                  child: Form(
+                    key: _form,
+                    child: AutofillGroup(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          const AuthHeader(
+                            title: 'Welcome back',
+                            subtitle:
+                                'Sign in to save favorites and plan your week.',
                           ),
-                        ),
-                        child: Row(
-                          children:[
-                            const Icon(
-                              Icons.error_outline_rounded,
-                              color: AppColors.error,
-                              size: 20,
-                            ),
-                            SizedBox(width: AppSizes.xs),
-                            Expanded(
-                              child: Text(
-                                _errorMessage!,
-                                style: const TextStyle(
-                                  color: AppColors.error,
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      SizedBox(height: AppSizes.md),
-                    ],
-
-
-                    CustomTextFormField.email(
-                      controller: _emailController,
-                      hint: 'you@example.com',
-                      enabled: !isLoading,
-                    ),
-                    SizedBox(height: AppSizes.md),
-
-
-                    CustomTextFormField.password(
-                      controller: _passwordController,
-                      hint: '••••••••',
-                      enabled: !isLoading,
-                      onFieldSubmitted: (_) => _onSignInPressed(),
-                    ),
-                    SizedBox(height: AppSizes.xs),
-
-
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: TextButton(
-                        onPressed: isLoading
-                            ? null
-                            : () {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
-                                    content: Text(
-                                      'Password reset link sent to your email.',
-                                    ),
-                                  ),
-                                );
-                              },
-                        style: TextButton.styleFrom(
-                          padding: EdgeInsets.zero,
-                          minimumSize: Size.zero,
-                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                        ),
-                        child: Text(
-                          'Forgot password?',
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                            color: isDark
-                                ? AppColors.accentDark
-                                : AppColors.accent,
+                          const SizedBox(height: AppSpacing.xl),
+                          CustomTextFormField(
+                            controller: _email,
+                            enabled: !state.loading,
+                            labelText: 'Email',
+                            prefixIcon: Icons.email_outlined,
+                            keyboardType: TextInputType.emailAddress,
+                            autofillHints: const [AutofillHints.email],
+                            textInputAction: TextInputAction.next,
+                            validator: Validators.email,
                           ),
-                        ),
-                      ),
-                    ),
-                    SizedBox(height: AppSizes.lg),
-
-
-                    FilledButton(
-                      onPressed: isLoading ? null : _onSignInPressed,
-                      style: FilledButton.styleFrom(
-                        backgroundColor: isDark
-                            ? AppColors.accentDark
-                            : AppColors.accent,
-                        foregroundColor: Colors.white,
-                        padding: EdgeInsets.symmetric(vertical: AppSizes.md),
-                        elevation: 2,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(AppSizes.r16),
-                        ),
-                      ),
-                      child: isLoading
-                          ? const SizedBox(
-                              height: 20,
-                              width: 20,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: Colors.white,
-                              ),
-                            )
-                          : Text(
-                              'Log in',
-                              style: TextStyle(
-                                fontSize: AppSizes.f16,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                    ),
-                    SizedBox(height: AppSizes.lg),
-
-                    const CustomBorder(text: 'OR CONTINUE WITH'),
-                    SizedBox(height: AppSizes.lg),
-
-                    OutlinedButton.icon(
-                      onPressed: isLoading ? null : _onGooglePressed,
-                      icon: Image.network(
-                        'https://fonts.gstatic.com/s/i/productlogos/googleg/v6/24px.svg',
-                        width: 20,
-                        height: 20,
-                        errorBuilder:
-                            (BuildContext ctx, Object err, StackTrace? stack) =>
-                                const Icon(
-                                  Icons.g_mobiledata_rounded,
-                                  size: 24,
-                                  color: Colors.redAccent,
-                                ),
-                      ),
-                      label: Text(
-                        'Continue with Google',
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                          color: isDark ? AppColors.inkDark : AppColors.ink,
-                        ),
-                      ),
-                      style: OutlinedButton.styleFrom(
-                        backgroundColor: isDark
-                            ? AppColors.surfaceDark
-                            : Colors.white,
-                        padding: EdgeInsets.symmetric(vertical: AppSizes.md),
-                        side: BorderSide(
-                          color: isDark
-                              ? AppColors.hairlineDark
-                              : AppColors.hairline,
-                        ),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(AppSizes.r16),
-                        ),
-                      ),
-                    ),
-                    SizedBox(height: AppSizes.sm),
-
-                    TextButton(
-                      onPressed: isLoading ? null : _onGuestPressed,
-                      style: TextButton.styleFrom(
-                        padding: EdgeInsets.symmetric(vertical: AppSizes.sm),
-                      ),
-                      child: Text(
-                        'Continue as Guest',
-                        style: TextStyle(
-                          color: isDark
-                              ? AppColors.inkSecondaryDark
-                              : AppColors.inkSecondary,
-                          fontWeight: FontWeight.w600,
-                          fontSize: 14,
-                        ),
-                      ),
-                    ),
-                    SizedBox(height: AppSizes.xl),
-
-
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          'New here? ',
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: isDark
-                                ? AppColors.inkSecondaryDark
-                                : AppColors.inkSecondary,
+                          const SizedBox(height: AppSpacing.md),
+                          CustomTextFormField(
+                            controller: _password,
+                            enabled: !state.loading,
+                            labelText: 'Password',
+                            prefixIcon: Icons.lock_outline,
+                            isPassword: true,
+                            autofillHints: const [AutofillHints.password],
+                            textInputAction: TextInputAction.done,
+                            onFieldSubmitted: (_) => _submit(context),
+                            validator: Validators.password,
                           ),
-                        ),
-                        GestureDetector(
-                          onTap: isLoading
-                              ? null
-                              : () => context.push(AppRoutes.register),
-                          child: Text(
-                            'Create an account',
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              color: isDark
-                                  ? AppColors.accentDark
-                                  : AppColors.accent,
-                            ),
+                          AuthErrorBox(error: state.error),
+                          const SizedBox(height: AppSpacing.lg),
+                          AuthSubmitButton(
+                            label: 'Log in',
+                            isLoading: state.loading,
+                            onPressed: () => _submit(context),
                           ),
-                        ),
-                      ],
+                          const SizedBox(height: AppSpacing.md),
+                          LoginSocialAndGuestActions(
+                            isLoading: state.loading,
+                            onLeaveAuth: () => _leaveAuth(context),
+                          ),
+                        ],
+                      ),
                     ),
-                    SizedBox(height: AppSizes.md),
-                  ],
+                  ),
                 ),
               ),
             ),
           ),
-        );
-      },
+        ),
+      ),
     );
   }
 }

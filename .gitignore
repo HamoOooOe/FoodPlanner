@@ -47,10 +47,8 @@ app.*.map.json
 # Widget Preview related
 .widget_preview/
 
-# Secrets (never commit)
-.env
-.env.*
-!.env.example
+# Secrets: never commit (google-services.json IS committed to the private repo)
 key.properties
-*.keystore
 *.jks
+*.keystore
+.env

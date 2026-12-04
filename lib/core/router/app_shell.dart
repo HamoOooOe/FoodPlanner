@@ -1,23 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/options/options_menu.dart';
+import '../connectivity/connectivity_cubit.dart';
+import '../widgets/offline_banner.dart';
 
-/// Bottom-navigation shell for the 5 main tabs
-/// (Home, Search, Favorites, Planner, Profile).
-///
-/// The shell owns the app bar (tab title + Options menu), so tab screens
-/// must NOT add their own AppBar.
+/// The 5-tab shell: Home, Search, Calendar, Favorites, Profile. Each tab keeps
+/// its state. The options menu and the offline banner live here.
 class AppShell extends StatelessWidget {
-  const AppShell({super.key, required this.navigationShell});
+  const AppShell({super.key, required this.shell});
 
-  final StatefulNavigationShell navigationShell;
+  final StatefulNavigationShell shell;
 
-  static const List<String> _titles = <String>[
-    'Home',
+  static const _titles = [
+    'Food Planner',
     'Search',
+    'Calendar',
     'Favorites',
-    'Planner',
     'Profile',
   ];
 
@@ -25,37 +25,42 @@ class AppShell extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(_titles[navigationShell.currentIndex]),
-        actions: const <Widget>[OptionsMenu()],
+        title: Text(_titles[shell.currentIndex]),
+        actions: const [OptionsMenu()],
       ),
-      body: navigationShell,
+      body: Column(
+        children: [
+          BlocBuilder<ConnectivityCubit, ConnectionStatus>(
+            builder: (context, status) => AnimatedSize(
+              duration: const Duration(milliseconds: 200),
+              child: status == ConnectionStatus.offline
+                  ? const OfflineBanner()
+                  : const SizedBox(width: double.infinity),
+            ),
+          ),
+          Expanded(child: shell),
+        ],
+      ),
       bottomNavigationBar: NavigationBar(
-        selectedIndex: navigationShell.currentIndex,
-        onDestinationSelected: (int index) => navigationShell.goBranch(
-          index,
-          // Tapping the active tab returns to its root screen.
-          initialLocation: index == navigationShell.currentIndex,
-        ),
-        destinations: const <NavigationDestination>[
+        selectedIndex: shell.currentIndex,
+        onDestinationSelected: (i) =>
+            shell.goBranch(i, initialLocation: i == shell.currentIndex),
+        destinations: const [
           NavigationDestination(
             icon: Icon(Icons.home_outlined),
             selectedIcon: Icon(Icons.home),
             label: 'Home',
           ),
-          NavigationDestination(
-            icon: Icon(Icons.search_outlined),
-            selectedIcon: Icon(Icons.search),
-            label: 'Search',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.favorite_border),
-            selectedIcon: Icon(Icons.favorite),
-            label: 'Favorites',
-          ),
+          NavigationDestination(icon: Icon(Icons.search), label: 'Search'),
           NavigationDestination(
             icon: Icon(Icons.calendar_month_outlined),
             selectedIcon: Icon(Icons.calendar_month),
-            label: 'Planner',
+            label: 'Calendar',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.favorite_outline),
+            selectedIcon: Icon(Icons.favorite),
+            label: 'Favorites',
           ),
           NavigationDestination(
             icon: Icon(Icons.person_outline),

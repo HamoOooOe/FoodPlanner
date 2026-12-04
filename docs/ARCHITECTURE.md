@@ -1,35 +1,21 @@
 # Architecture
 
-Feature-first layered architecture: **UI -> Cubit (ViewModel) -> Repository -> data source**.
-
 ```
 lib/
-  core/      theme, router, state (shared `ViewState`), connectivity, network (failures, endpoints), shared widgets
-  domain/    pure Dart models + abstract repository contracts (no Flutter, no data sources)
-  data/      implementations: fakes (now), remote (Retrofit/Dio), local (Drift), repositories
-  features/  splash, auth, home, search, meal_list, meal_details, favorites, planner, profile, options, sync
+  app/        DI container (AppDependencies) + root widget
+  core/       theme, router, auth gate, connectivity, shared UI kit
+  domain/     models, Result/Failure, abstract repositories, in-memory fakes
+  data/       remote (TheMealDB client), local (Drift), repositories, auth, sync, reminders
+  features/   splash auth home search meal_list meal_details favorites planner profile options reminders sync
 ```
 
-## Rules
-- Screens never call Dio, Drift or Firebase directly; they read Cubits with `BlocBuilder`.
-- Every feature state exposes Loading, Data, Empty or Error (typed `Failure`).
-- Dependency injection with `RepositoryProvider` only (composition root in `lib/main.dart`) and constructor injection; no static singletons.
-- `lib/domain/` is pure Dart.
-- Strict analysis: strict-casts, strict-inference, strict-raw-types.
+- Every screen exposes Loading / Data / Empty / Error (`ViewState` or an equivalent state class).
+- Screens never touch Dio, Drift or Firebase; tests inject fakes (`domain/fakes`).
+- Favorites and planned meals are scoped by user id; logout keeps them (D4).
+- Planned days are stored as `yyyy-MM-dd` strings, never timestamps.
 
-## Fakes first
-All repositories are in-memory fakes from `lib/data/fakes/`, registered in `lib/main.dart`, until the real implementation is merged. The owner of a repository swaps only its `RepositoryProvider` line.
+## Sync policy
+Restore on login only if local favorites are empty; auto-backup (2 s debounce) after add/remove when online; queued and retried when connectivity returns; last write wins per meal; removals delete the cloud document; guests are rejected before any call.
 
-| Dependency | Owner |
-|---|---|
-| `MealRepository`, `FavoritesRepository`, `SyncRepository` | Mina |
-| `AuthRepository` | Abd Alrahman |
-| `PlannerRepository`, `ConnectivityService` | Youssef |
-
-## Navigation
-The shell (`lib/core/router/app_shell.dart`) owns the main app bar: the tab title and the Options menu (About, Logout). Tab screens must NOT add their own AppBar. Screens pushed outside the shell (About, meal details) have their own.
-
-`go_router` with a `StatefulShellRoute` for the 5 tabs (Home, Search, Favorites, Planner, Profile). Route names live in `lib/core/router/app_routes.dart`.
-
-## State pattern
-Every Cubit extends `Cubit<ViewState<T>>` (`lib/core/state/view_state.dart`): `ViewLoading`, `ViewData`, `ViewEmpty` or `ViewError` (typed `Failure`). The template is `lib/features/home/cubit/meal_of_the_day_cubit.dart` with its `bloc_test` test in `test/features/home/`. Cubits receive repositories through the constructor.
+## Reminders
+WorkManager one-off task with `initialDelay` shows a notification (deferrable, not exact: Doze / battery optimisers may delay it). Tapping opens `/meal/<id>`.

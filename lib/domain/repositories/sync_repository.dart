@@ -1,16 +1,14 @@
 import '../models/sync_status.dart';
+import '../result.dart';
 
-/// Abstract contract for synchronizing local Drift data with cloud Firestore.
-abstract interface class SyncRepository {
-  /// Emits real-time sync progress, last sync time, and error status.
-  Stream<SyncStatus> watchSyncStatus();
+abstract class SyncRepository {
+  Stream<SyncStatus> watchStatus(String userId);
+  SyncStatus statusFor(String userId);
 
-  /// Executes bidirectional synchronization (up to cloud, down to local).
-  Future<void> syncAll();
+  /// Makes the cloud copy equal to the local favorites. Returns count pushed.
+  Future<Result<int>> backup(String userId);
 
-  /// Pushes local favorites and planner data up to Firestore.
-  Future<void> syncUp();
-
-  /// Pulls cloud favorites and planner data down into Drift database.
-  Future<void> syncDown();
+  /// Restores from the cloud only when local favorites are empty.
+  /// Returns the number of restored favorites (0 if nothing to do).
+  Future<Result<int>> restoreIfEmpty(String userId);
 }

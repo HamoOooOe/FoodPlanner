@@ -1,78 +1,69 @@
-import 'ingredient_measure.dart';
+import 'dart:convert';
+import 'package:equatable/equatable.dart';
+import 'ingredient.dart';
+import 'meal_summary.dart';
 
-/// Pure Dart domain model representing full meal details.
-class Meal {
+class Meal extends Equatable {
   const Meal({
     required this.id,
     required this.name,
-    required this.category,
-    required this.area,
-    required this.instructions,
-    required this.thumbnail,
-    this.youtubeUrl,
-    this.ingredients = const <IngredientMeasure>[],
-    this.tags = const <String>[],
+    this.thumb = '',
+    this.category = '',
+    this.area = '',
+    this.instructions = '',
+    this.youtube = '',
+    this.ingredients = const [],
   });
 
   final String id;
   final String name;
+  final String thumb;
   final String category;
   final String area;
   final String instructions;
-  final String thumbnail;
-  final String? youtubeUrl;
-  final List<IngredientMeasure> ingredients;
-  final List<String> tags;
+  final String youtube;
+  final List<Ingredient> ingredients;
 
-  Meal copyWith({
-    String? id,
-    String? name,
-    String? category,
-    String? area,
-    String? instructions,
-    String? thumbnail,
-    String? youtubeUrl,
-    List<IngredientMeasure>? ingredients,
-    List<String>? tags,
-  }) {
-    return Meal(
-      id: id ?? this.id,
-      name: name ?? this.name,
-      category: category ?? this.category,
-      area: area ?? this.area,
-      instructions: instructions ?? this.instructions,
-      thumbnail: thumbnail ?? this.thumbnail,
-      youtubeUrl: youtubeUrl ?? this.youtubeUrl,
-      ingredients: ingredients ?? this.ingredients,
-      tags: tags ?? this.tags,
-    );
-  }
+  MealSummary toSummary() => MealSummary(id: id, name: name, thumb: thumb);
 
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is Meal &&
-          runtimeType == other.runtimeType &&
-          id == other.id &&
-          name == other.name &&
-          category == other.category &&
-          area == other.area &&
-          instructions == other.instructions &&
-          thumbnail == other.thumbnail &&
-          youtubeUrl == other.youtubeUrl;
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'name': name,
+    'thumb': thumb,
+    'category': category,
+    'area': area,
+    'instructions': instructions,
+    'youtube': youtube,
+    'ingredients': ingredients.map((i) => i.toJson()).toList(),
+  };
+
+  String encode() => jsonEncode(toJson());
+
+  factory Meal.fromJson(Map<String, dynamic> json) => Meal(
+    id: json['id'] as String,
+    name: json['name'] as String,
+    thumb: (json['thumb'] ?? '') as String,
+    category: (json['category'] ?? '') as String,
+    area: (json['area'] ?? '') as String,
+    instructions: (json['instructions'] ?? '') as String,
+    youtube: (json['youtube'] ?? '') as String,
+    ingredients: ((json['ingredients'] ?? const []) as List)
+        .map((e) => Ingredient.fromJson(Map<String, dynamic>.from(e as Map)))
+        .toList(),
+  );
+
+  factory Meal.decode(String source) =>
+      Meal.fromJson(jsonDecode(source) as Map<String, dynamic>);
 
   @override
-  int get hashCode => Object.hash(
+  List<Object?> get props => [
     id,
     name,
+    thumb,
     category,
     area,
     instructions,
-    thumbnail,
-    youtubeUrl,
-  );
-
-  @override
-  String toString() =>
-      'Meal(id: $id, name: $name, category: $category, area: $area, thumbnail: $thumbnail)';
+    youtube,
+    ingredients,
+  ];
 }

@@ -2,131 +2,159 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../core/router/app_routes.dart';
-import '../../core/state/view_state.dart';
-import '../../core/theme/app_radius.dart';
-import '../../core/theme/app_spacing.dart';
-import '../../core/widgets/widgets.dart';
-import '../../domain/models/models.dart';
-import '../options/logout_action.dart';
-import 'cubit/profile_cubit.dart';
+import '../../core/auth/auth_cubit.dart';
+import '../../core/auth/logout_flow.dart';
+import '../../core/constants/app_sizes_utils.dart';
+import '../../core/router/routes.dart';
+import '../../domain/models/auth_state.dart';
+import '../sync/widgets/sync_status_card.dart';
+import 'avatar_cubit.dart';
+import 'user_avatar.dart';
 
-/// Profile tab: avatar, name, email and three buttons
-/// (Favorite Meals, Planned Meals, Logout).
-///
-/// The shell owns the app bar, so this screen has none.
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<ProfileCubit, ViewState<UserEntity>>(
-      builder: (BuildContext context, ViewState<UserEntity> state) =>
-          switch (state) {
-            ViewLoading<UserEntity>() => const AppLoadingIndicator(),
-            ViewData<UserEntity>(:final UserEntity data) => _ProfileBody(
-              user: data,
+    final theme = Theme.of(context);
+    return BlocBuilder<AuthCubit, AuthState>(
+      builder: (context, auth) {
+        final guest = auth.isGuest;
+        final name = guest
+            ? 'Guest'
+            : (auth.user?.displayName.isNotEmpty ?? false)
+            ? auth.user!.displayName
+            : 'Chef';
+        final email = auth.user?.email ?? '';
+        return ListView(
+          padding: const EdgeInsets.all(AppSpacing.lg),
+          children: [
+            const SizedBox(height: AppSpacing.md),
+            Center(
+              child: Stack(
+                children: [
+                  UserAvatar(
+                    radius: AppSizesUtils.radius(52),
+                    onTap: guest ? null : () => _changePhoto(context),
+                  ),
+                  if (!guest)
+                    PositionedDirectional(
+                      end: 0,
+                      bottom: 0,
+                      child: Semantics(
+                        button: true,
+                        label: 'Change profile photo',
+                        child: IconButton.filled(
+                          constraints: const BoxConstraints(
+                            minWidth: AppSpacing.minTarget,
+                            minHeight: AppSpacing.minTarget,
+                          ),
+                          onPressed: () => _changePhoto(context),
+                          icon: const Icon(Icons.photo_camera_outlined),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
             ),
-            ViewEmpty<UserEntity>() => const _ProfileBody(user: null),
-            ViewError<UserEntity>(:final failure) => AppErrorWidget(
-              failure: failure,
-              onRetry: () => context.read<ProfileCubit>().load(),
+            const SizedBox(height: AppSpacing.lg),
+            Center(child: Text(name, style: theme.textTheme.headlineSmall)),
+            if (!guest && email.isNotEmpty)
+              Center(
+                child: Text(
+                  email,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+            if (guest) ...[
+              const SizedBox(height: AppSpacing.md),
+              Center(
+                child: FilledButton.icon(
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size(200, AppSpacing.minTarget),
+                  ),
+                  onPressed: () => context.push(Routes.login),
+                  icon: const Icon(Icons.login),
+                  label: const Text('Sign in'),
+                ),
+              ),
+            ],
+            const SizedBox(height: AppSpacing.xl),
+            const SyncStatusCard(),
+            const SizedBox(height: AppSpacing.lg),
+            Card(
+              child: Column(
+                children: [
+                  ListTile(
+                    leading: const Icon(Icons.favorite_outline),
+                    title: const Text('Favorite Meals'),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => context.go(Routes.favorites),
+                  ),
+                  const Divider(height: 1),
+                  ListTile(
+                    leading: const Icon(Icons.calendar_month_outlined),
+                    title: const Text('Planned Meals'),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => context.go(Routes.calendar),
+                  ),
+                  const Divider(height: 1),
+                  ListTile(
+                    leading: Icon(
+                      guest ? Icons.login : Icons.logout,
+                      color: theme.colorScheme.error,
+                    ),
+                    title: Text(
+                      guest ? 'Leave guest mode' : 'Logout',
+                      style: TextStyle(color: theme.colorScheme.error),
+                    ),
+                    onTap: () => performLogout(context),
+                  ),
+                ],
+              ),
             ),
-          },
+          ],
+        );
+      },
     );
   }
-}
 
-class _ProfileBody extends StatelessWidget {
-  const _ProfileBody({required this.user});
-
-  /// Null means guest.
-  final UserEntity? user;
-
-  @override
-  Widget build(BuildContext context) {
-    final ThemeData theme = Theme.of(context);
-    final bool isGuest = user == null || user!.isAnonymous;
-    final String name = isGuest ? 'Guest' : (user?.displayName ?? 'User');
-    final String? email = isGuest ? null : user?.email;
-
-    return ListView(
-      padding: const EdgeInsets.all(AppSpacing.lg),
-      children: <Widget>[
-        const SizedBox(height: AppSpacing.md),
-        Center(
-          child: CircleAvatar(
-            radius: 48,
-            backgroundColor: theme.colorScheme.primaryContainer,
-            child: Icon(
-              Icons.person,
-              size: 56,
-              color: theme.colorScheme.onPrimaryContainer,
+  Future<void> _changePhoto(BuildContext context) async {
+    final avatar = context.read<AvatarCubit>();
+    await showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (sheet) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.photo_library_outlined),
+              title: const Text('Choose from gallery'),
+              onTap: () {
+                Navigator.of(sheet).pop();
+                avatar.pick();
+              },
             ),
-          ),
+            ListTile(
+              leading: const Icon(Icons.person_outline),
+              title: const Text('Use default picture'),
+              onTap: () {
+                Navigator.of(sheet).pop();
+                avatar.reset();
+              },
+            ),
+          ],
         ),
-        const SizedBox(height: AppSpacing.md),
-        Text(
-          name,
-          style: theme.textTheme.headlineMedium,
-          textAlign: TextAlign.center,
-        ),
-        if (email != null) ...<Widget>[
-          const SizedBox(height: AppSpacing.xxs),
-          Text(email, textAlign: TextAlign.center),
-        ],
-        const SizedBox(height: AppSpacing.xl),
-        _ProfileButton(
-          icon: Icons.favorite_border,
-          label: 'Favorite Meals',
-          onTap: () => context.go(AppRoutes.favorites),
-        ),
-        const SizedBox(height: AppSpacing.sm),
-        _ProfileButton(
-          icon: Icons.calendar_month_outlined,
-          label: 'Planned Meals',
-          onTap: () => context.go(AppRoutes.planner),
-        ),
-        const SizedBox(height: AppSpacing.sm),
-        _ProfileButton(
-          icon: isGuest ? Icons.login : Icons.logout,
-          label: isGuest ? 'Sign In' : 'Logout',
-          color: isGuest ? theme.colorScheme.primary : theme.colorScheme.error,
-          onTap: () => requestLogout(context),
-        ),
-      ],
-    );
-  }
-}
-
-class _ProfileButton extends StatelessWidget {
-  const _ProfileButton({
-    required this.icon,
-    required this.label,
-    required this.onTap,
-    this.color,
-  });
-
-  final IconData icon;
-  final String label;
-  final VoidCallback onTap;
-  final Color? color;
-
-  @override
-  Widget build(BuildContext context) {
-    final Color tint = color ?? Theme.of(context).colorScheme.onSurface;
-    return Card(
-      child: ListTile(
-        minTileHeight: 56,
-        shape: const RoundedRectangleBorder(borderRadius: AppRadius.mdAll),
-        leading: Icon(icon, color: tint),
-        title: Text(
-          label,
-          style: Theme.of(context).textTheme.titleSmall?.copyWith(color: tint),
-        ),
-        trailing: Icon(Icons.chevron_right, color: tint),
-        onTap: onTap,
       ),
     );
   }
+}
+
+/// Shared by Profile and the Options menu: confirm, then run the logout flow.
+Future<void> performLogout(BuildContext context) async {
+  final flow = context.read<LogoutFlow>();
+  if (await confirmLogout(context)) await flow();
 }

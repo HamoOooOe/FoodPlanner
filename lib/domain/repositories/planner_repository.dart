@@ -1,22 +1,16 @@
+import '../models/meal.dart';
 import '../models/planned_meal.dart';
+import '../result.dart';
 
-/// Abstract contract for managing meal calendar planning.
-abstract interface class PlannerRepository {
-  /// Emits real-time planned meals for a given [date].
-  Stream<List<PlannedMeal>> watchMealsForDate(DateTime date);
-
-  /// Fetches planned meals scheduled on [date].
-  Future<List<PlannedMeal>> getMealsForDate(DateTime date);
-
-  /// Fetches planned meals scheduled within a 7-day window from [startDate].
-  Future<List<PlannedMeal>> getMealsForWeek(DateTime startDate);
-
-  /// Schedules a meal into the calendar plan.
-  Future<void> addMealToPlan(PlannedMeal meal);
-
-  /// Removes a scheduled meal entry by its plan [id].
-  Future<void> removeMealFromPlan(String id);
-
-  /// Clears all planned meals.
-  Future<void> clearPlan();
+abstract class PlannerRepository {
+  Stream<List<PlannedMeal>> watchRange(
+    String userId,
+    DateTime start,
+    DateTime end,
+  );
+  Future<List<PlannedMeal>> plannedFor(String userId, DateTime date);
+  Stream<PlannedMeal?> watchPlanFor(String userId, String mealId);
+  Future<Result<PlannedMeal>> add(String userId, Meal meal, DateTime date);
+  Future<void> remove(int id);
+  Future<void> setReminder(int id, DateTime? reminderAt);
 }
