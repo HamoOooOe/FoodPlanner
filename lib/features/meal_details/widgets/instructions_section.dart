@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'expandable_list_section.dart';
 import '../../../core/constants/app_sizes_utils.dart';
+import 'expandable_list_section.dart';
 
 /// Numbered steps, collapsed to the first four with "See more" / "See less".
 class InstructionsSection extends StatelessWidget {

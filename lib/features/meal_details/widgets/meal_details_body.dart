@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/constants/app_sizes_utils.dart';
 import '../../../domain/models/meal.dart';
 import '../../planner/widgets/plan_sheet.dart';
 import '../meal_details_cubit.dart';
@@ -10,7 +11,6 @@ import 'meal_details_app_bar.dart';
 import 'meal_meta_chips.dart';
 import 'offline_banner.dart';
 import 'video_section.dart';
-import '../../../core/constants/app_sizes_utils.dart';
 
 class MealDetailsBody extends StatelessWidget {
   const MealDetailsBody({

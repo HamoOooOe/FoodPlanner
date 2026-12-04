@@ -13,7 +13,7 @@ import '../../domain/models/planned_meal.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../../domain/repositories/planner_repository.dart';
 import '../../domain/services/reminder_service.dart';
-import '../reminders/widgets/reminder_sheet.dart';
+import '../reminders/reminder_sheet.dart';
 import 'plan_actions_cubit.dart';
 import 'planner_cubit.dart';
 import '../../core/constants/app_sizes_utils.dart';

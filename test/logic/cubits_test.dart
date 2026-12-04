@@ -18,7 +18,7 @@ import 'package:food_planner/features/home/cubit/meal_of_day_cubit.dart';
 import 'package:food_planner/features/meal_details/meal_details_cubit.dart';
 import 'package:food_planner/features/meal_list/meal_list_cubit.dart';
 import 'package:food_planner/features/planner/planner_cubit.dart';
-import 'package:food_planner/features/search/search_cubit.dart';
+import 'package:food_planner/features/search/cubit/search_cubit.dart';
 import 'package:food_planner/features/splash/cubit/splash_cubit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

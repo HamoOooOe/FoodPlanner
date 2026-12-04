@@ -1,10 +1,10 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../data/reminders/notification_helper.dart';
-import '../../domain/models/planned_meal.dart';
-import '../../domain/repositories/planner_repository.dart';
-import '../../domain/services/reminder_service.dart';
-import '../../domain/result.dart';
+import '../../../data/reminders/notification_helper.dart';
+import '../../../domain/models/planned_meal.dart';
+import '../../../domain/repositories/planner_repository.dart';
+import '../../../domain/services/reminder_service.dart';
+import '../../../domain/result.dart';
 
 /// Notification permission (Android 13+ POST_NOTIFICATIONS).
 abstract class NotificationPermission {
@@ -36,7 +36,6 @@ class AlwaysGrantedPermission implements NotificationPermission {
 DateTime reminderDateTime(DateTime day, int hour, int minute) =>
     DateTime(day.year, day.month, day.day, hour, minute);
 
-/// ViewModel behind the reminder sheet. State = busy flag.
 class ReminderCubit extends Cubit<bool> {
   ReminderCubit({
     required ReminderService reminders,
@@ -48,7 +47,6 @@ class ReminderCubit extends Cubit<bool> {
   final ReminderService _reminders;
   final PlannerRepository _planner;
 
-  /// Schedules (or reschedules) the reminder. Past times are rejected.
   Future<Result<void>> set(PlannedMeal plan, DateTime at) async {
     emit(true);
     try {

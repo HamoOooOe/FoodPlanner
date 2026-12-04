@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:food_planner/core/constants/app_sizes_utils.dart';
 import 'package:food_planner/features/splash/widgets/animation_image_splash.dart';
 import 'package:food_planner/features/splash/widgets/text_splash_screen.dart';
-import '../../../core/constants/app_sizes_utils.dart';
 
 class SplashViewBody extends StatelessWidget {
   const new({super.key});

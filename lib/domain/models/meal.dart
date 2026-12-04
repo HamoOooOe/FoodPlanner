@@ -1,7 +1,5 @@
 import 'dart:convert';
-
 import 'package:equatable/equatable.dart';
-
 import 'ingredient.dart';
 import 'meal_summary.dart';
 

@@ -16,7 +16,7 @@ import '../../features/meal_list/meal_list_screen.dart';
 import '../../features/options/about_screen.dart';
 import '../../features/planner/calendar_screen.dart';
 import '../../features/profile/profile_screen.dart';
-import '../../features/search/search_screen.dart';
+import '../../features/search/screen/search_screen.dart';
 import '../../features/splash/screen/splash_screen.dart';
 import '../auth/auth_cubit.dart';
 import '../theme/theme_gallery.dart';

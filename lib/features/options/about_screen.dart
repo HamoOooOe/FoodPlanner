@@ -4,11 +4,11 @@ import 'package:package_info_plus/package_info_plus.dart';
 import '../../core/constants/app_sizes_utils.dart';
 
 const _developers = <(String, String)>[
-  ('Mohamed', 'Tech Lead, Setup & Release'),
-  ('Amr', 'Discovery & QA'),
-  ('Youssef', 'Home, UI Kit & Planner'),
-  ('Abd Alrahman', 'Identity, Details & Reminders'),
-  ('Mina', 'API & Data'),
+  ('Mohamed', ''),
+  ('Amr', ''),
+  ('Youssef', ''),
+  ('Abd Alrahman', ''),
+  ('Mina', ''),
 ];
 
 class AboutScreen extends StatelessWidget {

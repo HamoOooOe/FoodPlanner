@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/constants/app_sizes_utils.dart';
 import '../../../core/widgets/app_network_image.dart';
 import '../../../domain/models/ingredient.dart';
 import 'expandable_list_section.dart';
-import '../../../core/constants/app_sizes_utils.dart';
 
 class IngredientsSection extends StatelessWidget {
   const IngredientsSection({super.key, required this.ingredients});

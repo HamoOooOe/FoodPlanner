@@ -14,8 +14,8 @@ import '../domain/repositories/sync_repository.dart';
 import '../domain/services/reminder_service.dart';
 import '../features/favorites/favorites_cubit.dart';
 import '../features/profile/avatar_cubit.dart';
-import '../features/reminders/reminder_cubit.dart';
-import '../features/search/search_cubit.dart';
+import '../features/reminders/bloc/reminder_cubit.dart';
+import '../features/search/cubit/search_cubit.dart';
 import '../features/sync/sync_cubit.dart';
 import 'app_dependencies.dart';
 
@@ -47,7 +47,9 @@ class AppProviders extends StatelessWidget {
         RepositoryProvider<PlannerRepository>.value(value: deps.planner),
         RepositoryProvider<SyncRepository>.value(value: deps.sync),
         RepositoryProvider<ReminderService>.value(value: deps.reminders),
-        RepositoryProvider<NotificationPermission>.value(value: deps.permission),
+        RepositoryProvider<NotificationPermission>.value(
+          value: deps.permission,
+        ),
         RepositoryProvider<LogoutFlow>.value(value: deps.logout),
         RepositoryProvider<AreaCatalog>.value(value: deps.areaCatalog),
       ],
@@ -56,7 +58,9 @@ class AppProviders extends StatelessWidget {
           BlocProvider<AuthCubit>.value(value: authCubit),
           BlocProvider<ConnectivityCubit>.value(value: connectivityCubit),
           BlocProvider(create: (_) => AvatarCubit(deps.auth, deps.avatarStore)),
-          BlocProvider(create: (_) => FavoritesCubit(deps.favorites, deps.auth)),
+          BlocProvider(
+            create: (_) => FavoritesCubit(deps.favorites, deps.auth),
+          ),
           BlocProvider(
             create: (_) => SyncCubit(
               auth: deps.auth,

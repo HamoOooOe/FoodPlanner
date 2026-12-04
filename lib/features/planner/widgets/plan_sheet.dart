@@ -10,7 +10,7 @@ import '../../../domain/models/planned_meal.dart';
 import '../../../domain/repositories/auth_repository.dart';
 import '../../../domain/repositories/planner_repository.dart';
 import '../../../domain/services/reminder_service.dart';
-import '../../reminders/widgets/reminder_sheet.dart';
+import '../../reminders/reminder_sheet.dart';
 import '../plan_actions_cubit.dart';
 
 /// Details "Calendar" button: guests get the sign-in gate, signed-in users get
